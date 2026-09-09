@@ -19,11 +19,15 @@ export async function generateMetadata({
     tr: "Seref Sahil | Saha & M&A Deneyimli Değişim Danışmanı",
   };
 
+  // Die Beschreibung muss zum sichtbaren Lebenslauf auf der Seite passen.
+  // Die frühere Fassung nannte „GF, Werksleiter“ und damit Positionen, die so
+  // nie bekleidet wurden. Sichtbar war das nirgends, in den Suchergebnissen
+  // und für KI-Zusammenfassungen aber schon.
   const description: Record<string, string> = {
-    de: "25 Jahre GF, Werksleiter, M&A-Verantwortung im produzierenden Mittelstand. Seref Sahil berät, weil er selbst umgebaut hat — nicht weil er es aus Fallstudien kennt.",
-    en: "25 years as operations leader, plant manager and M&A responsible in manufacturing. Seref Sahil advises because he's rebuilt companies himself — not from case studies.",
-    es: "25 años como director de operaciones, jefe de planta y responsable de M&A en industria. Seref Sahil asesora porque él mismo ha liderado transformaciones, no desde casos de estudio.",
-    tr: "Üretimde 25 yıl operasyon liderliği, fabrika müdürlüğü ve M&A sorumluluğu. Seref Sahil danışmanlık yapıyor çünkü kendisi şirketleri yeniden yapılandırdı — vaka çalışmalarından değil.",
+    de: "Vom Hilfsarbeiter am Band bis zur standortübergreifenden Bereichsleitung: 25 Jahre operative Erfahrung im produzierenden Mittelstand. Seref Sahil berät, weil er selbst umgebaut hat — nicht weil er es aus Fallstudien kennt.",
+    en: "From the assembly line to cross-site divisional management: 25 years of hands-on experience in manufacturing. Seref Sahil advises because he's rebuilt operations himself — not from case studies.",
+    es: "Desde la línea de montaje hasta la dirección de área multiplanta: 25 años de experiencia operativa en la industria. Seref Sahil asesora porque él mismo ha liderado transformaciones, no desde casos de estudio.",
+    tr: "Bantta işçilikten çok tesisli bölüm yöneticiliğine: üretimde 25 yıl operasyonel deneyim. Seref Sahil danışmanlık yapıyor çünkü dönüşümleri kendisi yönetti — vaka çalışmalarından değil.",
   };
 
   const ogLocale: Record<string, string> = {

@@ -18,6 +18,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 import LeadForm from "./LeadForm";
+import { trackFunnel } from "@/lib/uebergabe-check/funnel";
 import {
   PERSPECTIVE_CTA,
   PERSPECTIVE_CTA_HINT,
@@ -63,6 +64,9 @@ export function useStartComparison(assessmentId: string | null) {
         setPending(false);
         return;
       }
+      // Nur der Weg ohne Formular: Läuft der Einstieg über LeadForm, meldet
+      // die Komponente das Ereignis selbst, sonst zählte es doppelt.
+      trackFunnel("uc_comparison_started", { kontakt_bekannt: true });
       router.push(`/de/uebergabe-check/vergleich/${data.manageToken}`);
     } catch {
       setError("Der Vergleich konnte nicht angelegt werden. Bitte später erneut versuchen.");

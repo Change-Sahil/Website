@@ -23,6 +23,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
+import { trackFunnel } from "@/lib/uebergabe-check/funnel";
+
 type Status = "idle" | "sending" | "sent" | "error";
 
 export type LeadPurpose = "report" | "comparison";
@@ -178,6 +180,10 @@ export default function LeadForm({
         return;
       }
 
+      trackFunnel(
+        purpose === "comparison" ? "uc_comparison_started" : "uc_report_requested",
+        { marketing: consentMarketing }
+      );
       onSuccess?.();
 
       // Beim Vergleich geht es direkt weiter zur Verwaltungsseite. Eine

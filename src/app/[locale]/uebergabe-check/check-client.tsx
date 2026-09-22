@@ -37,6 +37,7 @@ import {
   type Answers,
   type LikertValue,
 } from "@/lib/uebergabe-check/items";
+import { trackFunnel, type FunnelMode } from "@/lib/uebergabe-check/funnel";
 import { buildDiscussionPoints } from "@/lib/uebergabe-check/report-blocks";
 import {
   answeredCount,
@@ -90,6 +91,9 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
    * Perspektivvergleich nicht erneut danach.
    */
   const [contactKnown, setContactKnown] = useState(false);
+
+  /** Unterscheidet Einzelcheck und Teilnahme in allen Trichter-Ereignissen. */
+  const modus: FunnelMode = invite ? "teilnahme" : "einzel";
 
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -149,6 +153,10 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
       return;
     }
     if (step < TOTAL_STEPS - 1) {
+      // Beim Erreichen der nächsten Dimension zählen, nicht beim Verlassen
+      // der alten: So entspricht die höchste gemeldete Nummer genau dem, was
+      // der Nutzer zuletzt gesehen hat.
+      trackFunnel("uc_step", { dimension: step + 2, modus });
       setStep((current) => current + 1);
       scrollToTop();
       return;
@@ -181,8 +189,13 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
       });
       const data = await response.json();
       if (data?.id) setAssessmentId(data.id as string);
+      trackFunnel("uc_complete", {
+        modus,
+        gespeichert: Boolean(data?.persisted),
+      });
     } catch {
       // Bewusst still: siehe oben.
+      trackFunnel("uc_complete", { modus, gespeichert: false });
     }
 
     setSubmitting(false);
@@ -196,6 +209,8 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
   }
 
   function restart() {
+    // Zeigt Abbrüche, die die Seite gar nicht verlassen.
+    trackFunnel("uc_restart", { modus, beantwortet: answeredCount(answers) });
     setAnswers({});
     setAssessmentId(null);
     setStep(0);
@@ -393,6 +408,8 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
             <button
               type="button"
               onClick={() => {
+                trackFunnel("uc_start", { modus });
+                trackFunnel("uc_step", { dimension: 1, modus });
                 setStage("questions");
                 scrollToTop();
               }}
@@ -521,6 +538,8 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
             <button
               type="button"
               onClick={() => {
+                trackFunnel("uc_start", { modus });
+                trackFunnel("uc_step", { dimension: 1, modus });
                 setStage("questions");
                 scrollToTop();
               }}

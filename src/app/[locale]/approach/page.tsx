@@ -43,8 +43,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/approach`,
         en: `${BASE_URL}/en/approach`,
-        es: `${BASE_URL}/es/approach`,
-        tr: `${BASE_URL}/tr/approach`,
       },
     },
     openGraph: {

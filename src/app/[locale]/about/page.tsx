@@ -47,8 +47,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/about`,
         en: `${BASE_URL}/en/about`,
-        es: `${BASE_URL}/es/about`,
-        tr: `${BASE_URL}/tr/about`,
       },
     },
     openGraph: {

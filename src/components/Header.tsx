@@ -92,32 +92,21 @@ export default function Header() {
 
   const hrefHome     = `/${locale}`;
   const hrefServices = `/${locale}/services`;
+  const hrefInterim  = `/${locale}/interim-management`;
   const hrefApproach = `/${locale}/approach`;
   const hrefAbout    = `/${locale}/about`;
   const hrefImpulse  = `/${locale}/impulse`;
-  const hrefSpeaking = `/${locale}/speaking`;
   const hrefContact  = `/${locale}/contact`;
 
   const navItems: { href: string; label: string }[] = [
     { href: hrefHome,     label: tNav("home") },
     { href: hrefServices, label: tNav("services") },
+    { href: hrefInterim,  label: tNav("interim") },
     { href: hrefApproach, label: tNav("approach") },
     { href: hrefAbout,    label: tNav("about") },
     { href: hrefImpulse,  label: tNav("impulse") },
-    { href: hrefSpeaking, label: tNav("speaking") },
     { href: hrefContact,  label: tNav("contact") },
   ];
-
-  // Der Übergabe-Check ist ein rein deutschsprachiges Angebot; andere Locales
-  // leiten auf /de um. Ein Menüpunkt in der englischen Navigation, der zu einer
-  // deutschen Seite führt, wäre eine Sackgasse. Deshalb nur auf Deutsch, und
-  // deshalb ohne Übersetzungsschlüssel.
-  if (locale === "de") {
-    navItems.splice(2, 0, {
-      href: `/${locale}/uebergabe-check`,
-      label: "Übergabe-Check",
-    });
-  }
 
   const activeBar = (
     <span
@@ -129,6 +118,9 @@ export default function Header() {
       }}
     />
   );
+
+  // Die Startseite bringt ihren eigenen Kopfbereich mit (home-client.tsx).
+  if (isHome) return null;
 
   return (
     <>

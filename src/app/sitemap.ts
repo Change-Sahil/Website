@@ -5,11 +5,12 @@ import { ARTICLES } from "@/lib/articles";
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://change-werkstatt-sahil.de";
 
-const locales = ["de", "en", "es", "tr"] as const;
+const locales = ["de", "en"] as const;
 
 const staticPages = [
   "",
   "/services",
+  "/interim-management",
   "/approach",
   "/about",
   "/contact",

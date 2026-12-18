@@ -3,14 +3,15 @@
     "cta": "Gespräch anfragen",
     "ctaShort": "Anfragen",
     "home": "Start",
-    "services": "Leistungen",
+    "services": "Beratung",
     "approach": "Vorgehen",
     "about": "Über mich",
     "impulse": "Impulse",
     "speaking": "Vorträge & Lehre",
     "contact": "Kontakt",
     "menuOpen": "Menü öffnen",
-    "menuClose": "Menü schließen"
+    "menuClose": "Menü schließen",
+    "interim": "Interim Management"
   },
   "impulse": {
     "eyebrow": "Fachbeiträge",
@@ -29,15 +30,15 @@
     "location": "Aalen · Deutschland",
     "imprint": "Impressum",
     "privacy": "Datenschutz",
-    "bottomLine": "Produzierender Mittelstand · Wenn Umsetzung nicht greift"
+    "bottomLine": "Unternehmensberatung & Interim Management · Mittelstand"
   },
   "home": {
     "blocks": [],
     "trust": [],
     "hero": {
-      "kicker": "Für Geschäftsführer und Werkleiter im produzierenden Mittelstand",
-      "title": "Ihre Entscheidung ist gefallen. Warum bewegt sich im Betrieb trotzdem zu wenig?",
-      "intro": "Ich werde nicht geholt, um Veränderung zu erklären.\nSondern wenn die wirksame Umsetzung in der Praxis ausbleibt."
+      "kicker": "Unternehmensberatung & Interim Management für den Mittelstand",
+      "title": "Unternehmen führen, entwickeln und verändern.",
+      "intro": "Ich unterstütze Unternehmen bei der Weiterentwicklung ihrer Organisation, der Verbesserung ihrer betrieblichen Leistungsfähigkeit und der Umsetzung von Veränderungen: als Unternehmensberater oder durch die Übernahme operativer Managementverantwortung auf Zeit.\n\nMeine Arbeit verbindet über 25 Jahre Industrie- und Managementerfahrung mit technischen, betriebswirtschaftlichen und wirtschaftspsychologischen Kompetenzen."
     },
     "pillars": {
       "title": "Was meine Arbeit unterscheidet",
@@ -76,7 +77,9 @@
         "die Übernahme abgeschlossen wurde, die Zusammenarbeit aber nicht in Gang kommt.",
         "die Unternehmensnachfolge ansteht, ein Teil der Organisation aber noch stark am bisherigen Inhaber hängt: bei Entscheidungen, Wissen, Kundenbeziehungen oder informellen Abläufen.",
         "neue Standards eingeführt wurden, die im Alltag wieder an Verbindlichkeit verlieren.",
-        "Entscheidungen getroffen sind, die Wirkung im Unternehmen jedoch ausbleibt."
+        "Entscheidungen getroffen sind, die Wirkung im Unternehmen jedoch ausbleibt.",
+        "eine operative Führungsposition kurzfristig unbesetzt ist.",
+        "das Wachstum mehr Führungskapazität verlangt, als intern verfügbar ist."
       ],
       "closing": "Dann sind Sie hier richtig."
     },
@@ -93,14 +96,31 @@
       "text": "Nicht jede Situation braucht sofort einen Workshop oder eine längere Begleitung. Mit dem Werkstattgespräch erhalten Sie in zwei Stunden eine externe Einordnung, Klarheit über die eigentliche Ursache und mögliche nächste Schritte.",
       "meta": "2 Stunden vor Ort · 990 € · Ergebnisprotokoll innerhalb von 48 Stunden",
       "cta": "Werkstattgespräch ansehen"
+    },
+    "twoWays": {
+      "title": "Zwei Wege der Zusammenarbeit",
+      "items": [
+        {
+          "title": "Beratung",
+          "text": "Für Entscheidungen, Organisation und Umsetzung. Die Verantwortung bleibt bei Ihrer Führung; ich arbeite mit den Verantwortlichen im Betrieb.",
+          "cta": "Beratung ansehen",
+          "path": "/services"
+        },
+        {
+          "title": "Interim Management",
+          "text": "Für Vakanzen, Wachstum, Standortaufbau, Leistungssteigerung und Transformation. Ich übernehme definierte operative Führungs- und Entscheidungsverantwortung auf Zeit.",
+          "cta": "Interim Management ansehen",
+          "path": "/interim-management"
+        }
+      ]
     }
   },
   "services": {
-    "title": "Nicht jede Situation braucht dieselbe Form der Zusammenarbeit.",
-    "intro": "Manche Situationen brauchen schnelle Entscheidungsklarheit.\nAndere erfordern operative Begleitung über Monate hinweg.\n\nDie Zusammenarbeit richtet sich nach Ausgangslage, Führungsrealität und Umsetzungsdynamik im Betrieb.",
+    "title": "Beratung für Entscheidungen, Organisation und Umsetzung.",
+    "intro": "Ich unterstütze Geschäftsführungen und Führungsteams dabei, Entscheidungen vorzubereiten und zu treffen, die Organisation weiterzuentwickeln und Veränderungen im Betrieb wirksam umzusetzen. Die Form der Zusammenarbeit richtet sich nach Ausgangslage und Aufgabe: von einzelnen Arbeitssitzungen bis zur Begleitung über mehrere Monate.",
     "labels": {
       "when": "Sinnvoll wenn",
-      "notWhen": "Nicht passend wenn"
+      "notWhen": "Andere Form passt besser, wenn"
     },
     "formats": [
       {
@@ -114,9 +134,16 @@
           "Führungsentscheidungen verlieren im Betrieb Verbindlichkeit"
         ],
         "notWhen": [
-          "Tiefgreifende strukturelle Neuausrichtung gefragt ist",
-          "Die Situation operative Dauerpräsenz erfordert",
-          "Entscheidungen bewusst vermieden werden sollen"
+          {
+            "text": "die Umsetzung über Monate begleitet werden soll",
+            "target": "Umsetzungspartnerschaft",
+            "href": "#format-2"
+          },
+          {
+            "text": "eine Entscheidung im kleinen Kreis der Geschäftsführung vorbereitet werden soll",
+            "target": "Entscheidungsklarheit",
+            "href": "#format-3"
+          }
         ]
       },
       {
@@ -130,9 +157,16 @@
           "Operative Spannungen wiederholen sich trotz Korrekturen"
         ],
         "notWhen": [
-          "Ein einmaliger Klärungsimpuls ausreicht",
-          "Führung Verantwortung nicht selbst tragen will",
-          "Die Situation strukturell neu ausgerichtet werden muss"
+          {
+            "text": "ein einmaliger Klärungsimpuls ausreicht",
+            "target": "Klärungsworkshop",
+            "href": "#format-1"
+          },
+          {
+            "text": "die eigentliche Ursache noch unklar ist",
+            "target": "Werkstattgespräch",
+            "href": "/werkstattgespraech"
+          }
         ]
       },
       {
@@ -146,9 +180,16 @@
           "Eine externe Perspektive ohne Eigeninteresse fehlt"
         ],
         "notWhen": [
-          "Operative Begleitung über Wochen oder Monate gefragt ist",
-          "Gruppenarbeit mit mehreren Bereichen gefragt ist",
-          "Die Situation noch nicht klar benannt werden kann"
+          {
+            "text": "mehrere Bereiche gemeinsam an einen Tisch sollen",
+            "target": "Klärungsworkshop",
+            "href": "#format-1"
+          },
+          {
+            "text": "die Umsetzung danach begleitet werden soll",
+            "target": "Umsetzungspartnerschaft",
+            "href": "#format-2"
+          }
         ]
       }
     ],
@@ -166,6 +207,19 @@
     "cta": {
       "kicker": "15 Minuten Orientierung",
       "text": "Viele Mandate beginnen mit einem Workshop oder Sparring und gehen dann, wenn Wirkung entstehen soll, in eine längere Begleitung über. Wenn Sie unsicher sind, wo Ihre Situation gerade steht, klären wir das in einem kurzen Gespräch."
+    },
+    "topics": {
+      "title": "Themen",
+      "items": [
+        "Entscheidungsfindung und Priorisierung auf Führungsebene",
+        "Organisation, Verantwortlichkeiten und Führungsstrukturen",
+        "Betriebliche Leistungsfähigkeit: Abläufe, Standards, Kennzahlen, Führungsrhythmus",
+        "Veränderungen umsetzen, besonders bei Unternehmensnachfolge, Integration nach Übernahmen und Restrukturierung"
+      ]
+    },
+    "interimHint": {
+      "text": "Operative Führung auf Zeit gesucht?",
+      "cta": "Interim Management"
     }
   },
   "approach": {
@@ -268,17 +322,17 @@
     "heroImageAlt": "Seref Sahil",
     "intro": [
       "Nicht aus Workshops, sondern aus Produktion, Verantwortung und Führung.",
-      "Heute begleite ich Führungskräfte und Organisationen im industriellen Mittelstand genau an diesen Punkten. Dort, wo die Umsetzung Klarheit, Führung und Verbindlichkeit braucht."
+      "Heute unterstütze ich Unternehmen im Mittelstand als Berater und übernehme als Interim Manager operative Führungsverantwortung auf Zeit."
     ],
     "profileTitle": "Profil",
     "profileText": "Ich komme nicht aus der Beratung, sondern aus operativer Verantwortung.\n\nProduktion, Führung, standortübergreifende Steuerung und Restrukturierung unter realem Druck waren meine Realität, lange bevor daraus Beratung wurde.\n\nDeshalb arbeite ich nicht mit idealisierten Organisationsbildern, sondern mit dem, was in Betrieben tatsächlich passiert: widersprüchliche Prioritäten, Führungsreibung und Entscheidungen, die im Alltag ihre Wirkung verlieren.",
     "clarityText": "",
     "bulletsEyebrow": "Fundament meiner Arbeit",
     "bullets": [
-      "Vom Hilfsarbeiter am Band bis zur standortübergreifenden Bereichsleitung: 25 Jahre operative Realität aus eigener Erfahrung auf jeder Ebene",
-      "Techniker Maschinenbau, Betriebswirt und Wirtschaftspsychologe: berufsbegleitend, immer nah an der Praxis",
-      "Laufende Promotion zu M&A-Integration und Umsetzung",
-      "Mehrsprachige Zusammenarbeit in Deutsch, Englisch, Türkisch, Spanisch und Arabisch"
+      "Vom Hilfsarbeiter am Band bis zur standortübergreifenden Bereichsleitung: über 25 Jahre Industrie- und Managementerfahrung auf unterschiedlichen Organisationsebenen.",
+      "Industriemechaniker, staatlich geprüfter Techniker Maschinentechnik, Betriebswirt (B.A.) und Wirtschaftspsychologe (M.Sc.), berufsbegleitend erworben",
+      "Laufende Promotion (DBA, Middlesex University London) zum Management von Unternehmenskultur und Unternehmensidentität bei Mergers & Acquisitions im Mittelstand.",
+      "Sprachen: Deutsch (Muttersprache), Englisch und Türkisch (C1), Spanisch und Arabisch (B2)"
     ],
     "linkedInLabel": "LinkedIn-Profil ansehen",
     "practiceEyebrow": "Projekterfahrung",
@@ -297,13 +351,6 @@
         "title": "Führungsklarheit und Verbindlichkeit in Restrukturierungsphasen stabilisieren",
         "text": "Begleitung von Restrukturierungsphasen mit Fokus auf Führungsklarheit, Kommunikation und nachhaltige Verankerung von Veränderungen im Arbeitsalltag."
       }
-    ],
-    "notForYouTitle": "Was Sie bei mir nicht bekommen",
-    "notForYou": [
-      "Begleitung, die neben dem Betrieb läuft statt darin",
-      "Externe Steuerung als Ersatz für Führungsverantwortung",
-      "Konzepte ohne gemeinsame Entscheidungsarbeit",
-      "Umsetzung ohne klare Verantwortungsübernahme"
     ],
     "testimonialsEyebrow": "Was andere sagen",
     "testimonialsTitle": "Stimmen aus der Zusammenarbeit",
@@ -328,7 +375,15 @@
     "cta": {
       "kicker": "Nächster Schritt",
       "text": "Theorie ist gut. Wirksame Umsetzung ist besser.\nWenn Sie eine Situation haben, in der genau das entscheidend wird, lassen Sie uns sprechen."
-    }
+    },
+    "speakingLink": "Vorträge & Lehre",
+    "workStyleTitle": "Wie ich arbeite",
+    "workStyle": [
+      "Am Anfang meiner Arbeit steht das Verständnis der jeweiligen Ausgangssituation. Dazu gehören die wirtschaftlichen und strategischen Rahmenbedingungen ebenso wie die betrieblichen Abläufe, Führungsstrukturen und die Zusammenarbeit innerhalb der Organisation.",
+      "Ich arbeite sowohl mit der Geschäftsführung und den Führungskräften als auch mit den Mitarbeitenden in den operativen Bereichen. Ihre Erfahrungen und Kenntnisse sind ein wesentlicher Bestandteil bei der Entwicklung tragfähiger Lösungen.",
+      "Ziele, Rolle, Verantwortung und Entscheidungsbefugnisse werden zu Beginn der Zusammenarbeit vereinbart. Die Umsetzung erfolgt mit klaren Zuständigkeiten und einer nachvollziehbaren Überprüfung der Ergebnisse.",
+      "Mein Anspruch ist es, die Organisation so weiterzuentwickeln, dass die erreichten Veränderungen auch nach Abschluss meines Mandats Bestand haben."
+    ]
   },
   "speaking": {
     "eyebrow": "Wissensweitergabe",
@@ -594,5 +649,278 @@
     "pdfLabel": "One-Pager herunterladen (PDF)",
     "ctaLabel": "Jetzt anfragen",
     "ctaNote": "Kein Abschlussdruck. Kein Honorar ohne klares Ergebnis."
+  },
+  "interim": {
+    "eyebrow": "Interim Management",
+    "title": "Operative Führung auf Zeit.",
+    "intro": "Wenn eine Führungsposition unbesetzt ist, ein Standort aufgebaut, ein Bereich neu geordnet oder ein Programm zum Ziel geführt werden muss, übernehme ich als Interim Manager die operative Verantwortung. Mit vereinbarter Rolle, festgelegten Befugnissen und einem definierten Ziel.",
+    "occasions": {
+      "title": "Typische Anlässe",
+      "items": [
+        "Eine Führungsposition ist frei, durch Ausscheiden, Krankheit oder bis zur Neubesetzung.",
+        "Das Unternehmen wächst schneller, als die bestehende Organisation mitwachsen kann.",
+        "Ein Standort wird aufgebaut, erweitert oder verlagert.",
+        "Produktivität, Kosten oder Liefertreue liegen dauerhaft unter Plan.",
+        "Ein Bereich muss neu organisiert oder ein Transformationsprogramm geführt werden.",
+        "Nachfolge, Integration nach einer Übernahme oder Restrukturierung verlangen zusätzliche operative Führung."
+      ]
+    },
+    "fields": {
+      "title": "Einsatzfelder",
+      "roles": {
+        "title": "Führungsrollen auf Zeit",
+        "items": [
+          "Werk- und Standortleitung",
+          "Produktionsleitung",
+          "Bereichsleitung",
+          "Head of Operations / Multi-Site Management",
+          "Operative Geschäftsführung / COO"
+        ]
+      },
+      "mandates": {
+        "title": "Aufgabenbezogene Managementmandate",
+        "items": [
+          "Operational Excellence",
+          "Operative Restrukturierung",
+          "Organisationsentwicklung und Reorganisation",
+          "Transformationsmanagement",
+          "Operative Post-Merger Integration",
+          "Standort- und Kapazitätsaufbau",
+          "Programm- und Projektleitung"
+        ]
+      }
+    },
+    "comparison": {
+      "title": "Beratung und Interim Management im Vergleich",
+      "columns": [
+        "",
+        "Beratung",
+        "Interim Management"
+      ],
+      "rows": [
+        [
+          "Verantwortung",
+          "bleibt bei Ihrer Führung",
+          "ich übernehme definierte Führungs- und Entscheidungsverantwortung auf Zeit"
+        ],
+        [
+          "Rolle",
+          "Sparringspartner, Moderation, Begleitung im Betrieb",
+          "Führungskraft in Ihrer Organisation, mit Team und Berichtslinie"
+        ],
+        [
+          "Umfang",
+          "punktuell bis mehrmonatig",
+          "Voll- oder Teilzeit für die Dauer des Mandats"
+        ]
+      ],
+      "common": "Gemeinsamer Anspruch: betriebliche Strukturen, die wirken und dauerhaft funktionieren."
+    },
+    "process": {
+      "title": "Ablauf eines Mandats",
+      "steps": [
+        {
+          "title": "Erstgespräch",
+          "text": "Ausgangslage, Aufgabe und zeitlicher Rahmen."
+        },
+        {
+          "title": "Mandatsklärung",
+          "text": "Ziele, Rolle, Befugnisse und Berichtslinie werden schriftlich vereinbart."
+        },
+        {
+          "title": "Einstieg und Übernahme der Verantwortung",
+          "text": "Lagebild in den ersten Wochen, Prioritäten mit der Geschäftsführung abgestimmt."
+        },
+        {
+          "title": "Operative Führung und Umsetzung",
+          "text": "Führung des Bereichs, regelmäßige Berichte an die Geschäftsführung."
+        },
+        {
+          "title": "Strukturierte Übergabe und Mandatsabschluss",
+          "text": "Übergabe an die Nachfolge oder Abschluss mit Erreichen der vereinbarten Ziele."
+        }
+      ]
+    },
+    "experience": {
+      "title": "Erfahrung aus eigener Managementverantwortung",
+      "items": [
+        {
+          "title": "Standortübergreifende Bereichsleitung",
+          "sector": "Industrielle Fertigung für die Telekommunikationsinfrastruktur",
+          "text": "Verantwortung für Produktion, Arbeitsvorbereitung, Qualitätssicherung, Logistik, Facility Management und betriebliches Verbesserungswesen an zwei Standorten mit 30–50 Mitarbeitenden und vier direkt berichtenden Führungskräften. Direkte Berichtslinie an die Geschäftsführung, Mitglied im unternehmerischen Lenkungskreis. Aufbau eines zusätzlichen Produktionsstandorts, Integration einer eigenen Metallfertigung, Skalierung der Produktionskapazitäten in einer starken Wachstumsphase und Reorganisation der betrieblichen Strukturen. Sechsstellige Budget- und Investitionsverantwortung.",
+          "facts": [
+            "2 Standorte",
+            "30–50 Mitarbeitende",
+            "4 direkt berichtende Führungskräfte"
+          ]
+        },
+        {
+          "title": "Value Stream Management",
+          "sector": "Medizintechnik",
+          "text": "Verantwortung für einen Wertstrom der medizinischen Serienfertigung mit rund 70 Mitarbeitenden und sechs direkt berichtenden Führungskräften. Mitglied des Management-Teams, Leitung einer funktionsübergreifenden Matrixorganisation. Wertstromoptimierung, Kostenreduzierung, Automatisierung, Budget- und Kostenstellenverantwortung.",
+          "facts": [
+            "rund 70 Mitarbeitende",
+            "6 direkt berichtende Führungskräfte",
+            "Management-Team"
+          ]
+        },
+        {
+          "title": "Fertigungsleitung und Prozesstechnik",
+          "sector": "Optische Industrie",
+          "text": "Langjährige Tätigkeit in technisch-operativen Funktionen bis hin zur disziplinarischen Führung eines Fertigungsbereichs mit bis zu 40 Mitarbeitenden im Vier-Schicht-Betrieb. Produktionssteuerung, Prozessoptimierung, Lean Management, Six Sigma und Automatisierung.",
+          "facts": [
+            "bis zu 40 Mitarbeitende",
+            "Vier-Schicht-Betrieb"
+          ]
+        }
+      ],
+      "linkedInText": "Den vollständigen beruflichen Werdegang finden Sie auf LinkedIn.",
+      "linkedInLabel": "LinkedIn-Profil"
+    },
+    "conditions": {
+      "title": "Rahmen",
+      "items": [
+        "Mandatsdauer flexibel, je nach Aufgabe",
+        "Voll- oder Teilzeit nach Vereinbarung",
+        "Einsätze in Deutschland und international",
+        "Sprachen: Deutsch (Muttersprache), Englisch und Türkisch (C1), Spanisch und Arabisch (B2)",
+        "Konditionen im persönlichen Gespräch"
+      ]
+    },
+    "cta": {
+      "text": "Sie benötigen kurzfristig operative Führungskapazität oder suchen einen erfahrenen Manager für eine zeitlich begrenzte Aufgabe? Gerne bespreche ich mit Ihnen die Ausgangslage und die Möglichkeiten einer Zusammenarbeit.",
+      "profile": "Interim-Manager-Profil herunterladen (PDF)"
+    },
+    "facts": [
+      {
+        "value": "25+",
+        "label": "Jahre Industrie- und Managementerfahrung"
+      },
+      {
+        "value": "rund 70",
+        "label": "Mitarbeitende im größten Verantwortungsbereich"
+      },
+      {
+        "value": "2",
+        "label": "Standorte standortübergreifend geleitet"
+      },
+      {
+        "value": "5",
+        "label": "Sprachen"
+      }
+    ]
+  },
+  "start": {
+    "logoAlt": "Change-Werkstatt Sahil. Effizienz und Kultur im Einklang",
+    "navLabel": "Hauptnavigation",
+    "skip": "Zum Inhalt springen",
+    "hero": {
+      "kicker": "Unternehmensberatung & Interim Management für den Mittelstand",
+      "title": [
+        "Unternehmen führen,",
+        "entwickeln und",
+        "verändern."
+      ],
+      "next": "Weiter ↓"
+    },
+    "profile": {
+      "portraitAlt": "Porträt im industriellen Umfeld",
+      "number": "25+",
+      "numberText": "Jahre Industrie- und Managementerfahrung",
+      "title": "Technik, Wirtschaft und Psychologie.",
+      "text": "Meine berufliche Entwicklung führte mich von der Maschinentechnik über das Studium der Betriebswirtschaftslehre zur Wirtschaftspsychologie. Alle drei Disziplinen bilden heute die fachliche Grundlage meiner Arbeit. In meiner Promotion an der Middlesex University London befasse ich mich mit Unternehmensidentität und Unternehmenskultur bei M&A im Mittelstand."
+    },
+    "offers": {
+      "label": "Beratung und Interim Management",
+      "consulting": {
+        "title": "Beratung",
+        "text": "Für Entscheidungen, Organisation und Umsetzung. Die Verantwortung bleibt bei Ihrer Führung. Ich begleite Sie und Ihre Organisation bei der Umsetzung."
+      },
+      "interim": {
+        "title": [
+          "Interim",
+          "Management"
+        ],
+        "text": "Für Vakanzen, Wachstum, Standortaufbau, Leistungssteigerung und Transformation. Ich übernehme definierte operative Führungs- und Entscheidungsverantwortung auf Zeit."
+      }
+    },
+    "situations": {
+      "title": [
+        "Wenn Sie gerade",
+        "hier sind, weil …"
+      ],
+      "tabsLabel": "Situationen",
+      "tabs": [
+        "Restrukturierung",
+        "M&A",
+        "Nachfolge",
+        "Prozesse",
+        "Zusammenarbeit",
+        "Führungsvakanz",
+        "Wachstum"
+      ],
+      "texts": [
+        "Sie Ihr Unternehmen neu ausrichten oder bestehende Strukturen an veränderte Rahmenbedingungen anpassen müssen.",
+        "Sie eine Unternehmensübernahme vorbereiten oder zwei Unternehmen mit ihrer jeweils eigenen Identität und Kultur zusammenführen wollen.",
+        "die Unternehmensnachfolge ansteht, ein Teil der Organisation aber noch stark am bisherigen Inhaber hängt.",
+        "Sie die Produktivität steigern, die Qualität verbessern und betriebliche Abläufe effizienter und verlässlicher gestalten wollen.",
+        "die Zusammenarbeit zwischen Abteilungen, Führungsebenen oder Standorten nicht so funktioniert, wie sie sollte.",
+        "eine operative Führungsposition unbesetzt ist und vorübergehend Managementverantwortung übernommen werden muss.",
+        "Ihr Unternehmen wächst und die vorhandenen Kapazitäten, Strukturen und Abläufe zunehmend an ihre Grenzen stoßen."
+      ],
+      "close": "Dann sind Sie hier richtig.",
+      "closeLink": "dann sollten wir miteinander sprechen.",
+      "prev": "Vorherige Situation",
+      "next": "Nächste Situation"
+    },
+    "check": {
+      "title": "Wie übergabefähig ist Ihr Unternehmen?",
+      "text": "Machen Sie den kostenlosen Schnellcheck und erfahren Sie in etwa fünf Minuten, wie gut Ihr Unternehmen auf eine Übergabe vorbereitet ist. Laden Sie auch Mitgesellschafter, Führungskräfte oder potenzielle Nachfolger zum Perspektivvergleich ein. Die Ergebnisse werden direkt miteinander verglichen und ausgewertet. So erkennen Sie, wo Ihre Einschätzungen übereinstimmen, wo sie voneinander abweichen und wo Handlungsbedarf besteht.",
+      "dimensions": "Dimensionen",
+      "minutes": "Minuten",
+      "free": "Kostenlos",
+      "demoLabel": "Beispielfrage",
+      "legend": "Beispielantwort auswählen",
+      "cta": "Jetzt Schnellcheck starten ↗"
+    },
+    "practice": {
+      "title": [
+        "Umsetzung statt",
+        "Konzeptlast."
+      ],
+      "text": "Ich arbeite mit den Menschen im Betrieb, analysiere Abläufe, entwickle Lösungen und gestalte deren Umsetzung auf allen Ebenen.",
+      "points": [
+        {
+          "title": "Den Betrieb verstehen.",
+          "text": "Wer Abläufe verändern will, muss sie kennen. Dazu gehören die Gespräche mit den Menschen im Betrieb ebenso wie der Blick auf Zahlen, Prozesse und Strukturen."
+        },
+        {
+          "title": "Verantwortung übernehmen.",
+          "text": "Als Berater erarbeite ich Lösungen gemeinsam mit den Verantwortlichen. Als Interim Manager übernehme ich selbst operative Verantwortung."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "Kurz klären.",
+        "Fundiert entscheiden."
+      ],
+      "texts": [
+        "Was ungeklärt bleibt, kostet Zeit, bindet Ressourcen und erschwert die Umsetzung von Entscheidungen.",
+        "In einem unverbindlichen Erstgespräch klären wir, wo Sie stehen und ob eine Zusammenarbeit sinnvoll ist."
+      ],
+      "cta": "Gespräch anfragen ↗"
+    },
+    "footer": {
+      "name": "Change-Werkstatt Sahil",
+      "lines": [
+        "Unternehmensberatung & Interim Management · Mittelstand",
+        "Aalen · Deutschland"
+      ],
+      "check": "Übergabe-Check",
+      "top": "Nach oben ↑"
+    },
+    "menu": "Menü",
+    "menuClose": "Schließen"
   }
 }

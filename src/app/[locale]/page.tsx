@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import HomeClient from "./home-client";
+import "./home-design.css";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
@@ -14,14 +15,14 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Change-Beratung & Shopfloor-Umsetzung | Produzierender Mittelstand",
+    de: "Unternehmensberatung & Interim Management | Seref Sahil · Change-Werkstatt",
     en: "Hands-on Change Management & Shop Floor Execution | Manufacturing SMEs",
     es: "Consultoría de cambio operativo en planta | Pymes industriales",
     tr: "Operasyonel Değişim Danışmanlığı & Saha Uygulaması | Üretim KOBİ'leri",
   };
 
   const description: Record<string, string> = {
-    de: "Wenn Umsetzung im Betrieb nicht greift: Ich arbeite direkt mit Führung und Teams am Shopfloor – für operative Change-Beratung, Post-Merger Integration und Lean-Umsetzung im produzierenden Mittelstand.",
+    de: "Beratung und Interim Management für den Mittelstand: Organisation weiterentwickeln, betriebliche Leistungsfähigkeit verbessern, Veränderungen umsetzen. Über 25 Jahre Industrie- und Managementerfahrung.",
     en: "When execution stalls: I work directly with leadership and teams on the shop floor – hands-on change management, post-merger integration and lean execution for manufacturing SMEs.",
     es: "Cuando la ejecución no avanza: trabajo directamente con líderes y equipos en planta – gestión del cambio operativo, integración post-fusión y lean para pymes industriales.",
     tr: "Uygulama durduğunda: Liderlik ve ekiplerle doğrudan sahada çalışıyorum – üretim KOBİ'leri için operasyonel değişim yönetimi, birleşme sonrası entegrasyon ve lean uygulaması.",
@@ -44,8 +45,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de`,
         en: `${BASE_URL}/en`,
-        es: `${BASE_URL}/es`,
-        tr: `${BASE_URL}/tr`,
       },
     },
     openGraph: {
@@ -55,7 +54,7 @@ export async function generateMetadata({
       siteName: "Change-Werkstatt Sahil",
       type: "website",
       locale: ogLocale[locale] ?? "de_DE",
-      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil – Change-Werkstatt Sahil" }],
+      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil, Change-Werkstatt Sahil" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -69,7 +68,8 @@ export async function generateMetadata({
 export default function Page() {
   return (
     <Suspense fallback={null}>
-      <HomeClient />
+      {/* Freigegebene Gestaltung C2 (DESIGN.md) */}
+      <HomeClient variant="c" className="cw-v-c2" />
     </Suspense>
   );
 }

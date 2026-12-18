@@ -43,8 +43,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/speaking`,
         en: `${BASE_URL}/en/speaking`,
-        es: `${BASE_URL}/es/speaking`,
-        tr: `${BASE_URL}/tr/speaking`,
       },
     },
     openGraph: {

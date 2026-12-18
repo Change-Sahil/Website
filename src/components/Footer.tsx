@@ -3,12 +3,17 @@
 
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { usePathname } from "next/navigation";
 
 export default function Footer() {
   const locale   = useLocale();
   const tNav     = useTranslations("nav");
   const tFooter  = useTranslations("footer");
   const year     = new Date().getFullYear();
+  const pathname = usePathname();
+
+  // Die Startseite bringt ihren eigenen Fußbereich mit (home-client.tsx).
+  if (pathname === `/${locale}` || pathname === `/${locale}/`) return null;
 
   return (
     <footer className="mt-auto" style={{ background: "rgb(248,247,243)" }}>
@@ -66,9 +71,16 @@ export default function Footer() {
               className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-500 sm:justify-end"
             >
               <Link href={`/${locale}/services`}  className="hover:text-slate-900 transition-colors duration-150">{tNav("services")}</Link>
+              <Link href={`/${locale}/interim-management`} className="hover:text-slate-900 transition-colors duration-150">{tNav("interim")}</Link>
               <Link href={`/${locale}/approach`}  className="hover:text-slate-900 transition-colors duration-150">{tNav("approach")}</Link>
               <Link href={`/${locale}/about`}     className="hover:text-slate-900 transition-colors duration-150">{tNav("about")}</Link>
               <Link href={`/${locale}/speaking`}  className="hover:text-slate-900 transition-colors duration-150">{tNav("speaking")}</Link>
+              {/* Der Übergabe-Check ist ein rein deutschsprachiges Angebot (andere
+                  Locales leiten auf /de um), deshalb nur auf Deutsch und ohne
+                  Übersetzungsschlüssel. Im Hauptmenü steht er bewusst nicht. */}
+              {locale === "de" && (
+                <Link href="/de/uebergabe-check" className="hover:text-slate-900 transition-colors duration-150">Übergabe-Check</Link>
+              )}
             </nav>
 
             <p className="text-xs text-slate-400 tracking-wide">{tFooter("bottomLine")}</p>

@@ -23,7 +23,7 @@ export default function AboutClient() {
   const intro         = asArray<string>(t.raw("intro"));
   const practiceItems = asArray<PracticeItem>(t.raw("practiceItems"));
   const testimonials  = asArray<TestimonialItem>(t.raw("testimonials"));
-  const notForYou     = asArray<string>(t.raw("notForYou"));
+  const workStyle     = asArray<string>(t.has("workStyle") ? t.raw("workStyle") : []);
 
   const hasPractice    = !!t("practiceTitle", { defaultValue: "" }) && practiceItems.length > 0;
   const hasTestimonials = !!t("testimonialsTitle", { defaultValue: "" }) && testimonials.length > 0;
@@ -59,7 +59,7 @@ export default function AboutClient() {
                 <p
                   key={i}
                   className="text-[15px] leading-[1.80]"
-                  style={{ color: "rgba(255,255,255,.56)" }}
+                  style={{ color: "rgba(255,255,255,.74)" }}
                 >
                   {p}
                 </p>
@@ -126,14 +126,26 @@ export default function AboutClient() {
                   </li>
                 ))}
               </ul>
+              {t.has("speakingLink") && (
+                <div className="mt-6 pt-5 border-t border-[rgba(14,20,32,.07)]">
+                  <Link
+                    href={`/${locale}/speaking`}
+                    className="group inline-flex items-center gap-2 text-[14.5px] font-[680]"
+                    style={{ color: "rgb(var(--accent))" }}
+                  >
+                    {t("speakingLink")}
+                    <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+                  </Link>
+                </div>
+              )}
             </div>
           </div>
         </section>
       </Reveal>
 
 
-      {/* ── WAS SIE BEI MIR NICHT BEKOMMEN ── */}
-      {notForYou.length > 0 && (
+      {/* ── WIE ICH ARBEITE ── */}
+      {workStyle.length > 0 && (
         <Reveal>
           <section className="hero-bleed py-20 md:py-28" style={{ background: "rgb(237,236,231)" }}>
             <div className="page-wrap">
@@ -141,19 +153,15 @@ export default function AboutClient() {
               <div className="lg:col-span-4">
                 <h2 className="text-[1.3rem] font-[720] tracking-[-0.018em] leading-[1.25]"
                     style={{ color: "rgba(var(--ink),.78)" }}>
-                  {t("notForYouTitle")}
+                  {t("workStyleTitle")}
                 </h2>
               </div>
-              <div className="lg:col-span-7 lg:col-start-6">
-                <ul className="space-y-7">
-                  {notForYou.map((item, i) => (
-                    <li key={i} className="flex gap-4 text-[15px] leading-[1.78]"
-                        style={{ color: "rgba(var(--ink),.65)" }}>
-                      <span className="shrink-0 select-none mt-px" style={{ color: "rgba(var(--ink),.30)" }}>—</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
+              <div className="lg:col-span-7 lg:col-start-6 space-y-5">
+                {workStyle.map((p, i) => (
+                  <p key={i} className="text-[15px] leading-[1.82]" style={{ color: "rgba(var(--ink),.70)" }}>
+                    {p}
+                  </p>
+                ))}
               </div>
             </div>
             </div>
@@ -290,8 +298,8 @@ export default function AboutClient() {
                   {t("cta.kicker")}
                 </p>
                 <p
-                  className="mt-4 max-w-lg text-[15px] leading-[1.80] whitespace-pre-line"
-                  style={{ color: "rgba(255,255,255,.52)" }}
+                  className="mt-4 max-w-lg text-[15.5px] leading-[1.75] whitespace-pre-line"
+                  style={{ color: "rgba(255,255,255,.74)" }}
                 >
                   {t("cta.text")}
                 </p>

@@ -12,14 +12,14 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Shopfloor-Beratung & Workshops | Operative Umsetzung Mittelstand",
+    de: "Beratung für Entscheidungen, Organisation und Umsetzung | Mittelstand",
     en: "Shop Floor Consulting & Workshops | Operational Execution for SMEs",
     es: "Consultoría en planta & talleres | Ejecución operativa para pymes",
     tr: "Saha Danışmanlığı & Atölyeler | KOBİ'lerde Operasyonel Uygulama",
   };
 
   const description: Record<string, string> = {
-    de: "Wenn internes Klären nicht mehr reicht: drei Formate vom ersten Klärungsgespräch bis zur mehrmonatigen Begleitung direkt am Shopfloor — für Geschäftsführer im produzierenden Mittelstand.",
+    de: "Beratung für Geschäftsführungen im Mittelstand: Entscheidungsklarheit, Klärungsworkshop und Umsetzungspartnerschaft, von einzelnen Arbeitssitzungen bis zur Begleitung über mehrere Monate.",
     en: "When internal clarification no longer suffices: three formats from a first working session to months of direct shop floor partnership — for manufacturing SME leaders under pressure.",
     es: "Cuando la clarificación interna ya no basta: tres formatos desde la primera sesión hasta meses de acompañamiento en planta — para directivos de pymes industriales.",
     tr: "İç netleştirme artık yeterli olmadığında: ilk çalışma oturumundan aylarca süren saha ortaklığına kadar üç format — üretim KOBİ'lerindeki yöneticiler için.",
@@ -42,8 +42,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/services`,
         en: `${BASE_URL}/en/services`,
-        es: `${BASE_URL}/es/services`,
-        tr: `${BASE_URL}/tr/services`,
       },
     },
     openGraph: {

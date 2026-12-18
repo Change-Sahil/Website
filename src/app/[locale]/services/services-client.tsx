@@ -5,7 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Reveal } from "@/components/Reveal";
-import { blurDataURL } from "@/lib/blur";
+import { Icon, type IconName } from "@/components/Icon";
+
+// Symbole der Themen in der Reihenfolge der Einträge (gleich in allen Sprachen)
+const THEMEN_SYMBOLE: IconName[] = ["ziel", "ebenen", "kennzahlen", "zusammenfuehren"];
 import type { ServiceFormat, ServiceCta } from "@/types/i18n";
 
 function asArray<T = unknown>(value: unknown): T[] {
@@ -19,37 +22,25 @@ export default function ServicesClient() {
 
   const formats = asArray<ServiceFormat>(t.raw("formats"));
   const cta     = t.raw("cta") as ServiceCta;
+  const topics  = t.raw("topics") as { title?: string; items?: string[] } | undefined;
+  const topicItems = asArray<string>(topics?.items);
+  const hasInterimHint = t.has("interimHint.text");
 
   return (
     <div>
 
-      {/* ── HERO ── */}
-      <section className="hero-bleed relative flex flex-col" style={{ marginTop: "-6rem", minHeight: "calc(52vh + 6rem)" }}>
-        <Image
-          src="/services2.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ filter: "grayscale(1) contrast(1.05) brightness(0.97)", objectPosition: "50% 55%" }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to right, rgba(10,15,26,0.90) 0%, rgba(10,15,26,0.80) 50%, rgba(10,15,26,0.60) 100%)",
-          }}
-          aria-hidden
-        />
-        <div className="relative z-10 page-wrap flex flex-col flex-1 pt-28 pb-14 md:pt-32 md:pb-16">
-          <div className="flex-1 flex flex-col justify-center max-w-3xl">
+      {/* ── HERO — geteilt: dunkle Fläche links, Foto rechts ── */}
+      <section className="hero-bleed relative" style={{ marginTop: "-6rem" }}>
+        <div className="grid lg:grid-cols-2" style={{ minHeight: "calc(60vh + 6rem)" }}>
+          <div
+            className="flex flex-col justify-center pt-28 pb-14 px-6 sm:px-10 lg:px-16 xl:px-20 md:pt-32 md:pb-16"
+            style={{ background: "rgb(10,15,26)" }}
+          >
             <h1
               style={{
-                fontSize: "clamp(2rem, 4vw, 3.4rem)",
+                fontSize: "clamp(2rem, 3.6vw, 3.2rem)",
                 fontWeight: 840,
-                lineHeight: 1.12,
+                lineHeight: 1.1,
                 letterSpacing: "-0.032em",
                 color: "rgba(255,255,255,.95)",
               }}
@@ -57,14 +48,54 @@ export default function ServicesClient() {
               {t("title")}
             </h1>
             <p
-              className="mt-6 text-[15.5px] leading-[1.82] whitespace-pre-line max-w-xl"
-              style={{ color: "rgba(255,255,255,.50)" }}
+              className="mt-6 text-[16px] leading-[1.75] whitespace-pre-line max-w-xl"
+              style={{ color: "rgba(255,255,255,.74)" }}
             >
               {t("intro")}
             </p>
           </div>
+          <div className="relative overflow-hidden" style={{ minHeight: "360px" }}>
+            <Image
+              src="/images/seref-beratung.png"
+              alt="Seref Sahil"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              style={{ objectPosition: "45% 30%" }}
+            />
+          </div>
         </div>
       </section>
+
+
+      {/* ── THEMEN als Kacheln ── */}
+      {topicItems.length > 0 && (
+        <Reveal>
+          <section className="py-16 md:py-20">
+            <h2 className="text-[1.7rem] md:text-[2rem] font-[780] leading-[1.15] tracking-[-0.025em]" style={{ color: "rgba(14,20,32,.92)" }}>
+              {topics?.title}
+            </h2>
+            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {topicItems.map((item, i) => (
+                <li
+                  key={i}
+                  className="rounded-[14px] p-6"
+                  style={{ background: "#fff", border: "1px solid rgba(14,20,32,.08)" }}
+                >
+                  <span
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full"
+                    style={{ background: "rgba(0,168,165,.10)", color: "rgb(0,128,135)" }}
+                  >
+                    <Icon name={THEMEN_SYMBOLE[i] ?? "ziel"} size={21} />
+                  </span>
+                  <p className="mt-4 text-[15.5px] leading-[1.6]" style={{ color: "rgba(14,20,32,.80)" }}>{item}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+      )}
 
 
       {/* ── WERKSTATTGESPRÄCH HINT ── */}
@@ -93,8 +124,8 @@ export default function ServicesClient() {
                     {t("werkstattHint.text")}
                   </h2>
                   <p
-                    className="text-[13px] leading-[1.7] max-w-lg"
-                    style={{ color: "rgba(14,20,32,.50)" }}
+                    className="text-[15px] leading-[1.65] max-w-lg"
+                    style={{ color: "rgba(14,20,32,.70)" }}
                   >
                     {t("werkstattHint.subtext")}
                   </p>
@@ -152,16 +183,18 @@ export default function ServicesClient() {
           const isDark      = i % 2 === 1;
           const bg          = isDark ? "rgb(10,15,26)" : i === 0 ? "rgb(237,236,231)" : "rgb(248,247,243)";
           const textPrimary = isDark ? "rgba(255,255,255,.92)" : "rgba(14,20,32,.88)";
-          const textMuted   = isDark ? "rgba(255,255,255,.46)" : "rgba(14,20,32,.52)";
+          const textMuted   = isDark ? "rgba(255,255,255,.72)" : "rgba(14,20,32,.72)";
           const borderCol   = isDark ? "rgba(255,255,255,.08)" : "rgba(14,20,32,.08)";
           const dotWhen     = "rgb(var(--accent))";
-          const dotNotWhen   = isDark ? "rgba(220,90,90,.50)" : "rgba(160,35,35,.42)";
-          const labelNotWhen = isDark ? "rgba(220,90,90,.72)" : "rgba(160,35,35,.65)";
+          // Verweise auf andere Formate: neutral statt rot, sie sortieren niemanden aus
+          const dotNotWhen   = isDark ? "rgba(255,255,255,.30)" : "rgba(14,20,32,.28)";
+          const labelNotWhen = isDark ? "rgba(255,255,255,.55)" : "rgba(14,20,32,.50)";
+          const linkCol      = isDark ? "rgba(255,255,255,.85)" : "rgb(var(--accent))";
           const numLabel    = `${String(i + 1).padStart(2, "0")} / ${String(formats.length).padStart(2, "0")}`;
 
           return (
             <Reveal key={i}>
-              <div className="py-20 md:py-28 px-4 sm:px-6 lg:px-8" style={{ background: bg }}>
+              <div id={`format-${i + 1}`} className="scroll-mt-24 py-20 md:py-28 px-4 sm:px-6 lg:px-8" style={{ background: bg }}>
                 <div className="max-w-4xl mx-auto">
 
                   {/* Formatnummer */}
@@ -200,7 +233,7 @@ export default function ServicesClient() {
 
                   {/* Beschreibung */}
                   <p
-                    className="mt-8 text-[15px] leading-[1.84] max-w-2xl"
+                    className="mt-8 text-[16px] leading-[1.75] max-w-2xl"
                     style={{ color: textMuted }}
                   >
                     {f.description}
@@ -222,7 +255,7 @@ export default function ServicesClient() {
                         {f.when.map((item, j) => (
                           <li
                             key={j}
-                            className="flex gap-3 text-[13.5px] leading-[1.74]"
+                            className="flex gap-3 text-[15px] leading-[1.65]"
                             style={{ color: textMuted }}
                           >
                             <span
@@ -246,14 +279,27 @@ export default function ServicesClient() {
                         {f.notWhen.map((item, j) => (
                           <li
                             key={j}
-                            className="flex gap-3 text-[13.5px] leading-[1.74]"
+                            className="flex gap-3 text-[15px] leading-[1.65]"
                             style={{ color: textMuted }}
                           >
                             <span
                               className="mt-[7px] h-1.5 w-1.5 flex-none rounded-full shrink-0"
                               style={{ background: dotNotWhen }}
                             />
-                            {item}
+                            {typeof item === "string" ? (
+                              item
+                            ) : (
+                              <span>
+                                {item.text}{" "}
+                                <Link
+                                  href={item.href.startsWith("#") ? item.href : `/${locale}${item.href}`}
+                                  className="whitespace-nowrap font-[650] underline-offset-2 hover:underline"
+                                  style={{ color: linkCol }}
+                                >
+                                  → {item.target}
+                                </Link>
+                              </span>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -266,6 +312,29 @@ export default function ServicesClient() {
           );
         })}
       </section>
+
+
+      {/* ── HINWEIS INTERIM MANAGEMENT ── */}
+      {hasInterimHint && (
+        <Reveal>
+          <section className="py-10 md:py-12">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-[14px] px-7 py-6 sm:px-10"
+                 style={{ background: "rgb(237,236,231)", border: "1px solid rgba(14,20,32,.09)" }}>
+              <p className="text-[1.1rem] font-[720] tracking-[-0.014em]" style={{ color: "rgba(14,20,32,.84)" }}>
+                {t("interimHint.text")}
+              </p>
+              <Link
+                href={`/${locale}/interim-management`}
+                className="group inline-flex items-center gap-2 text-[15.5px] font-[700] tracking-[-0.01em]"
+                style={{ color: "rgb(var(--accent))" }}
+              >
+                {t("interimHint.cta")}
+                <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
+          </section>
+        </Reveal>
+      )}
 
 
       {/* ── CTA ── */}
@@ -281,8 +350,8 @@ export default function ServicesClient() {
                   {cta?.kicker ?? ""}
                 </p>
                 <p
-                  className="mt-4 max-w-lg text-[15px] leading-[1.80]"
-                  style={{ color: "rgba(255,255,255,.50)" }}
+                  className="mt-4 max-w-lg text-[15.5px] leading-[1.75]"
+                  style={{ color: "rgba(255,255,255,.74)" }}
                 >
                   {cta?.text ?? ""}
                 </p>

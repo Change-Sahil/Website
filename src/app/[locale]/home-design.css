@@ -1,0 +1,144 @@
+/* Gestaltung der Startseite (freigegebene Variante C2, 18.12.2026).
+ * Verbindliche Regeln: DESIGN.md im Projektordner.
+ * Ergänzt home.css und home-ergaenzungen.css (Aufbau, Grafiken, Videos) um Farben,
+ * Schriften und Schriftgrößen. Alle Regeln gelten unter .cw-home.cw-v.
+ * Der Würfelabschnitt hat #EAEBEC; die Videos sind exakt auf diesen Ton zusammengesetzt. */
+
+/* ── Farbsätze ─────────────────────────────────────────────────────────────── */
+.cw-home.cw-v-c{
+  --v-bg:#fff;--v-bg2:#e5e5e5;--v-ink:#171717;--v-muted:#4f4f4f;--v-line:#d6d6d6;
+  --v-head:Georgia,serif;--v-head-w:400;
+  --v-copper:#b56b39;
+  --v-hero:#171717;--v-hero-rgb:23,23,23;--v-hero-hi:#fff;
+  --v-cta-bg:#171717;--v-cta-ink:#fff;
+  --v-off:#171717;--v-off-rgb:23,23,23;--v-off-accent:#e5e5e5;
+  --cw-wave:229,229,229;--cw-wave-hi:rgba(255,255,255,.75);--cw-wave-a:.5;
+  --v-tab:#005d63;--v-link:#005d63;--v-link-line:#005d63;
+  --v-prac:#fff;--v-prac-rgb:255,255,255;--v-prac-ink:#171717;--v-prac-soft:#171717;
+  --cw-topo:#005d63;--cw-topo-hi:#005d63;
+  --v-check:#fff;--v-check-ink:#171717;--v-check-soft:#171717;--v-check-num:#005d63;
+  --v-go-bg:#171717;--v-go-ink:#fff;--v-demo-border:#3d3d3d;
+  --v-contact:#fff;--v-contact-ink:#171717;--v-contact-link:#005d63;
+  --v-foot:#171717;--v-foot-line:#005d63;
+}
+
+/* ── Grundschrift und Grundflächen ─────────────────────────────────────────── */
+.cw-home.cw-v{background:var(--v-bg);color:var(--v-ink);font-family:var(--font-inter),Inter,Arial,sans-serif}
+.cw-home.cw-v :is(.hero h1,.intro h2,.intro .number,.offer .choice,.org h2,.org-statement h3,.practice-lead h2,.practice-points h3,.ed h2,.checkdemo h3,.checkfacts b,.menupanel a){font-family:var(--v-head);font-weight:var(--v-head-w)}
+.cw-home.cw-v :is(.org-tabs button,.org-controls,.checkdemo label,.checkdemo .checkgo,.menubtn,.choice span,.lang){font-family:var(--font-inter),Inter,Arial,sans-serif}
+
+/* ── Kopfzeile ─────────────────────────────────────────────────────────────── */
+.cw-home.cw-v header{background:#fff;color:var(--v-ink)}
+.cw-home.cw-v header[data-scrolled=true]{border-bottom-color:var(--v-line)}
+.cw-home.cw-v nav{font-size:15px;gap:26px}
+.cw-home.cw-v nav a{color:var(--v-ink)}
+.cw-home.cw-v header .cta{background:var(--v-cta-bg);color:var(--v-cta-ink);border:0;border-radius:0;padding:12px 18px;font-weight:600}
+.cw-home.cw-v .lang{color:var(--v-muted)}
+.cw-home.cw-v .lang a[aria-current=true]{color:var(--v-ink)}
+.cw-home.cw-v .menubtn{font-size:15px;font-weight:600;color:var(--v-ink);border-bottom-color:var(--v-ink)}
+.cw-home.cw-v .menupanel{background:#fff;border-bottom-color:var(--v-line);box-shadow:none}
+.cw-home.cw-v .menupanel a{color:var(--v-ink);border-bottom-color:var(--v-line)}
+.cw-home.cw-v .menupanel a:hover,.cw-home.cw-v .menupanel a:focus-visible{color:var(--v-tab)}
+
+/* ── Titelbild: Foto, Ausschnitt und Diagonale unverändert ─────────────────── */
+.cw-home.cw-v .sequence,.cw-home.cw-v .hero{background:var(--v-hero)}
+.cw-home.cw-v .hero{color:#fff}
+.cw-home.cw-v .kicker{color:#fff;font-size:clamp(16px,1.2vw,18px)}
+.cw-home.cw-v .hero h1 span:last-child{color:var(--v-hero-hi)}
+.cw-home.cw-v .track{background:rgba(255,255,255,.35)}
+.cw-home.cw-v .track i{background:var(--v-hero-hi)}
+.cw-home.cw-v .wipe{background:var(--v-bg)}
+@media(min-width:851px){
+  .cw-home.cw-v .shade{background:linear-gradient(90deg,rgb(var(--v-hero-rgb)) 0%,rgb(var(--v-hero-rgb)) 30%,rgba(var(--v-hero-rgb),.94) 40%,rgba(var(--v-hero-rgb),.55) 54%,transparent 73%)}
+}
+@media(max-width:850px){
+  .cw-home.cw-v .shade{background:linear-gradient(90deg,rgba(var(--v-hero-rgb),.91),rgba(var(--v-hero-rgb),.4)),linear-gradient(0deg,rgb(var(--v-hero-rgb)),transparent 50%)}
+}
+
+/* ── Persönliche Vorstellung: reinweiß ─────────────────────────────────────── */
+.cw-home.cw-v .intro{background:#fff}
+.cw-home.cw-v .intro .number{background:#fff;color:var(--v-copper)}
+.cw-home.cw-v .intro p{font-size:18px;color:var(--v-ink)}
+.cw-home.cw-v .intro .experience p{font-size:17px}
+@media(max-width:850px){.cw-home.cw-v .intro p{font-size:16px}.cw-home.cw-v .intro .experience p{font-size:15px}}
+
+/* ── Beratung und Interim Management ───────────────────────────────────────── */
+.cw-home.cw-v .services,.cw-home.cw-v .stage{background:var(--v-off)}
+.cw-home.cw-v .offer .choice{color:rgba(255,255,255,.9);text-shadow:0 2px 22px rgb(var(--v-off-rgb))}
+.cw-home.cw-v .offer .choice.active,.cw-home.cw-v .offer .choice:hover{color:#fff}
+.cw-home.cw-v .offer .choice span{color:var(--v-off-accent)}
+.cw-home.cw-v .offer p{color:rgba(255,255,255,.92);font-size:clamp(17px,1.25vw,18px);text-shadow:0 1px 5px rgb(var(--v-off-rgb)),0 0 12px rgb(var(--v-off-rgb))}
+.cw-home.cw-v .offer.selected p{color:#fff}
+.cw-home.cw-v .offer p:before{background:radial-gradient(closest-side,rgba(var(--v-off-rgb),.91) 0%,rgba(var(--v-off-rgb),.82) 45%,rgba(var(--v-off-rgb),.5) 72%,rgba(var(--v-off-rgb),0) 100%)}
+@media(max-width:850px){.cw-home.cw-v .offer p{font-size:16px}}
+
+
+/* ── Würfelszenarien ──────────────────────────────────────────────────────── */
+.cw-home.cw-v .org{color:var(--v-ink)}
+.cw-home.cw-v .org-tabs{gap:8px 20px}
+.cw-home.cw-v .org-tabs button{font-size:15px;color:var(--v-ink);opacity:.78}
+.cw-home.cw-v .org-tabs button:hover{opacity:1}
+.cw-home.cw-v .org-tabs button[aria-pressed=true]{opacity:1;color:var(--v-ink);font-weight:600;border-bottom:2px solid var(--v-tab)}
+.cw-home.cw-v .org-statement p{font-size:18px}
+.cw-home.cw-v .org-close{color:var(--v-link);text-decoration:none;border-bottom:2px solid var(--v-link-line);padding-bottom:3px;font-weight:600}
+.cw-home.cw-v .org-close:hover{border-bottom-color:var(--v-ink)}
+.cw-home.cw-v .org-controls{font-size:14px;color:var(--v-ink)}
+.cw-home.cw-v .org-controls button{border-radius:0;border-color:var(--v-ink);color:var(--v-ink)}
+.cw-home.cw-v .org button:focus-visible,.cw-home.cw-v .org-close:focus-visible{outline:2px solid var(--v-ink);outline-offset:4px}
+
+/* ── Umsetzung statt Konzeptlast ───────────────────────────────────────────── */
+.cw-home.cw-v .practice.practice11{background:var(--v-prac);color:var(--v-prac-ink)}
+.cw-home.cw-v .practice11:before{background:linear-gradient(0deg,rgb(var(--v-prac-rgb)) 2%,transparent 65%),linear-gradient(90deg,rgb(var(--v-prac-rgb)) 10%,transparent 85%)}
+.cw-home.cw-v .practice-lead p{color:var(--v-prac-soft);font-size:18px}
+.cw-home.cw-v .practice-points h3{color:var(--v-prac-ink)}
+.cw-home.cw-v .practice-points p{color:var(--v-prac-soft);font-size:17px}
+@media(max-width:850px){.cw-home.cw-v .practice-lead p,.cw-home.cw-v .practice-points p{font-size:16px}}
+
+/* ── Übergabe-Check ────────────────────────────────────────────────────────── */
+.cw-home.cw-v .check.check9{background:var(--v-check);color:var(--v-check-ink)}
+.cw-home.cw-v .check.check9 p{color:var(--v-check-soft);font-size:18px}
+.cw-home.cw-v .checkfacts{color:var(--v-check-soft);font-size:15px}
+.cw-home.cw-v .checkfacts b{color:var(--v-check-num)}
+.cw-home.cw-v .checkdemo{background:#fff;color:var(--v-ink);border:1px solid var(--v-demo-border);border-radius:0;box-shadow:none}
+.cw-home.cw-v .check.check9 .checkdemo .demo-label{color:var(--v-muted);font-size:14px}
+.cw-home.cw-v .checkdemo h3{color:var(--v-ink)}
+.cw-home.cw-v .checkdemo label{font-size:17px;border-bottom-color:var(--v-line)}
+.cw-home.cw-v .checkdemo input{accent-color:var(--v-go-bg)}
+.cw-home.cw-v .checkdemo .checkgo{background:var(--v-go-bg);color:var(--v-go-ink);font-size:15px;font-weight:600;border-radius:0}
+@media(max-width:850px){.cw-home.cw-v .check.check9 p{font-size:16px}.cw-home.cw-v .checkdemo label{font-size:16px}}
+
+/* ── Gesprächsanfrage ──────────────────────────────────────────────────────── */
+.cw-home.cw-v .contact{background:var(--v-contact);color:var(--v-contact-ink)}
+.cw-home.cw-v .contact p{color:var(--v-contact-ink);font-size:18px}
+.cw-home.cw-v .contact .ed-link{color:var(--v-contact-link);font-size:20px;font-weight:700;border-bottom-width:2px}
+@media(max-width:850px){.cw-home.cw-v .contact p{font-size:16px}}
+
+/* ── Fußbereich ────────────────────────────────────────────────────────────── */
+.cw-home.cw-v .endfoot{background:var(--v-foot);color:#e5e5e5;border-top-color:var(--v-foot-line);font-size:14px}
+.cw-home.cw-v .endfoot a{color:#fff}
+
+/* ── C2: Übergabe-Check dunkel, Leitlinie bei Beratung/Interim in Petrol für dunkle Flächen ── */
+.cw-home.cw-v-c.cw-v-c2{
+  --cw-wave-hi:#329fa3;--cw-wave-hi-w:2.05;
+  --v-foot-line:#329fa3;
+  --v-check:#171717;--v-check-ink:#fff;--v-check-soft:#e5e5e5;--v-check-num:#72c5c6;
+  --v-go-bg:#005d63;--v-go-ink:#fff;
+}
+.cw-home.cw-v-c2 .check.check9 h2{color:#fff}
+.cw-home.cw-v-c2 .checkdemo{color:#171717}
+.cw-home.cw-v-c2 .checkdemo h3{color:#171717}
+
+/* ── Würfelabschnitt: Hintergrund #EAEBEC (Videos exakt darauf zusammengesetzt) und mehr Präsenz ── */
+/* Gemessen über alle Schleifen und Übergänge: Würfel liegen in 10–90 % der Bildbreite und 16–84 % der Höhe.
+   Die Vergrößerung verändert nur die Darstellung, nicht Kamera, Material oder Bewegung. */
+.cw-home.cw-v .org{background:#eaebec}
+.cw-home.cw-v .org-visual .org-vid{transform:scale(1.18)}
+@media(max-width:850px){
+  /* Fläche niedriger (Sektion wird nicht höher), Würfel 24 % größer; oben und unten laufen die
+     Videos innerhalb der Fläche weich aus (nichts ragt in Überschrift oder Reiter), seitlich wie bisher 3 % */
+  .cw-home.cw-v .org-visual{height:min(330px,calc(88vw * .785))}
+  .cw-home.cw-v .org-visual .org-vid{transform:scale(1.24)}
+  .cw-home.cw-v .org-visual .org-vid video,.cw-home.cw-v .org-visual .org-vid img{
+    -webkit-mask-image:linear-gradient(#0000 0%,#0000 10%,#000 16%,#000 84%,#0000 90%,#0000 100%),linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);
+    mask-image:linear-gradient(#0000 0%,#0000 10%,#000 16%,#000 84%,#0000 90%,#0000 100%),linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000)}
+}

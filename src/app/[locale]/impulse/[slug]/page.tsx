@@ -6,7 +6,7 @@ import ArticleClient from "./article-client";
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
 
-const locales = ["de", "en", "es", "tr"];
+const locales = ["de", "en"];
 
 export function generateStaticParams() {
   return ARTICLES.flatMap((article) =>

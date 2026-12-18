@@ -39,8 +39,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/werkstattgespraech`,
         en: `${BASE_URL}/en/werkstattgespraech`,
-        es: `${BASE_URL}/es/werkstattgespraech`,
-        tr: `${BASE_URL}/tr/werkstattgespraech`,
       },
     },
     openGraph: {

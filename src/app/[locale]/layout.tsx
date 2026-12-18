@@ -16,6 +16,7 @@ const inter = Inter({
 
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MainShell from "@/components/MainShell";
 
 import { locales, isLocale, type Locale } from "@/i18n/config";
 
@@ -39,14 +40,14 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const titles: Record<string, string> = {
-    de: "Change-Beratung & Shopfloor-Umsetzung | Produzierender Mittelstand",
+    de: "Unternehmensberatung & Interim Management | Seref Sahil · Change-Werkstatt",
     en: "Hands-on Change Management & Shop Floor Execution | Manufacturing SMEs",
     es: "Consultoría de cambio operativo en planta | Pymes industriales",
     tr: "Operasyonel Değişim Danışmanlığı & Saha Uygulaması | Üretim KOBİ'leri",
   };
 
   const descriptions: Record<string, string> = {
-    de: "Merger läuft, aber die Integration stockt. Restrukturierung beschlossen, aber die Teams ziehen nicht mit. Seref Sahil begleitet Geschäftsführer im produzierenden Mittelstand direkt im Betrieb.",
+    de: "Beratung und Interim Management für den Mittelstand: Organisation weiterentwickeln, betriebliche Leistungsfähigkeit verbessern, Veränderungen umsetzen. Über 25 Jahre Industrie- und Managementerfahrung.",
     en: "Post-merger integration stalling. Restructuring announced but not landing. Seref Sahil works directly with leadership teams on the shop floor — for manufacturing SMEs when execution fails.",
     es: "La integración post-fusión no avanza. La reestructuración no aterriza. Seref Sahil acompaña a directivos en planta cuando la ejecución no funciona — pymes industriales.",
     tr: "Birleşme sonrası entegrasyon durdu. Yeniden yapılanma sonuç vermiyor. Seref Sahil, üretim KOBİ'lerinde uygulama işe yaramadığında doğrudan sahada yöneticilere eşlik ediyor.",
@@ -75,8 +76,6 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de`,
         en: `${BASE_URL}/en`,
-        es: `${BASE_URL}/es`,
-        tr: `${BASE_URL}/tr`,
       },
     },
 
@@ -140,11 +139,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 name: "Seref Sahil",
                 url: `${BASE_URL}/de/about`,
                 image: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
-                jobTitle: "Transformationsberater",
-                description: "Transformationsberater mit 25+ Jahren operativer Erfahrung in Produktion und Führung. Spezialist für M&A-Integration, Restrukturierung, Führungswechsel und Umsetzungsbegleitung im produzierenden Mittelstand.",
+                jobTitle: "Unternehmensberater und Interim Manager",
+                description: "Unternehmensberater und Interim Manager mit über 25 Jahren Industrie- und Managementerfahrung. Beratung zu Entscheidungen, Organisation und Umsetzung sowie operative Führung auf Zeit, mit Schwerpunkt Unternehmensnachfolge und M&A im Mittelstand.",
                 worksFor: { "@id": `${BASE_URL}/#organization` },
                 knowsAbout: [
                   "Transformationsberatung",
+                  "Interim Management",
+                  "Operations Management",
                   "M&A-Integration",
                   "Restrukturierung",
                   "Führungsentwicklung",
@@ -172,7 +173,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 logo: `${BASE_URL}/apple-touch-icon.png`,
                 image: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
                 founder: { "@id": `${BASE_URL}/#person` },
-                description: "Beratung für Transformations-, Restrukturierungs- und M&A-Situationen im produzierenden Mittelstand. Fokus auf wirksame Umsetzung, Führungsklarheit und nachhaltige Verankerung — direkt im Betrieb, nicht im Besprechungsraum.",
+                description: "Unternehmensberatung und Interim Management für den Mittelstand: Entscheidungen, Organisation und Umsetzung sowie operative Führung auf Zeit in Werk-, Produktions- und Operations-Leitung.",
                 slogan: "Wenn Umsetzung nicht greift",
                 priceRange: "€€€",
                 areaServed: [
@@ -190,6 +191,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                   "Werkstatt-Workshops",
                   "Umsetzungsbegleitung",
                   "Unternehmensberatung",
+                  "Interim Management",
                 ],
                 knowsAbout: [
                   "Transformationsberatung produzierender Mittelstand",
@@ -226,7 +228,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 url: BASE_URL,
                 name: "Change-Werkstatt Sahil",
                 publisher: { "@id": `${BASE_URL}/#organization` },
-                inLanguage: ["de", "en", "tr", "es"],
+                inLanguage: ["de", "en"],
                 potentialAction: {
                   "@type": "SearchAction",
                   target: `${BASE_URL}/de/contact`,
@@ -294,9 +296,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       />
 
       <Header />
-      <main id="main-content" className="page-wrap pt-24 pb-10 sm:pt-24 sm:pb-12">
-        <div className="page-stack">{children}</div>
-      </main>
+      <MainShell>{children}</MainShell>
       <Footer />
     </NextIntlClientProvider>
     <Analytics />

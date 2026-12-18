@@ -1,401 +1,450 @@
 // src/app/[locale]/home-client.tsx
+//
+// Startseite nach der abgestimmten Vorlage change-werkstatt-startseite-final.html.
+// Gestaltung, Texte und Animationen sind 1:1 übernommen. Kopf- und Fußbereich
+// gehören hier zur Seite selbst; die globalen Komponenten Header/Footer blenden
+// sich auf der Startseite aus (siehe Header.tsx, Footer.tsx, MainShell.tsx).
 "use client";
 
+import "./home.css";
+import "./home-ergaenzungen.css";
+
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Reveal } from "@/components/Reveal";
-import { blurDataURL } from "@/lib/blur";
-import type { HomeHero, HomePillars, HomeAudience } from "@/types/i18n";
 
-function asArray<T = unknown>(value: unknown): T[] {
-  return Array.isArray(value) ? (value as T[]) : [];
-}
+import { DIMENSIONS } from "@/lib/uebergabe-check/content";
+import { ITEMS, LIKERT_SCALE } from "@/lib/uebergabe-check/items";
+import { initHome } from "./home-scenes";
+import { initPracticeField } from "./practice-field";
 
-export default function HomeClient() {
+/** Beispielfrage aus dem echten Schnellcheck, Wortlaut unverändert aus items.ts. */
+const SAMPLE_ITEM = ITEMS.find((item) => item.id === "1.3")!;
+
+type Point = { title: string; text: string };
+
+/**
+ * variant: Gestaltungsvariante. Die Startseite nutzt "c" mit className "cw-v-c2"
+ * (freigegebene Gestaltung, siehe DESIGN.md und home-design.css). Ohne Angabe
+ * erscheint der frühere Stand vor der Farbüberarbeitung.
+ */
+export default function HomeClient({ variant, className }: { variant?: "a" | "b" | "c"; className?: string } = {}) {
   const locale = useLocale();
-  const t      = useTranslations("home");
-  const nav    = useTranslations("nav");
+  const t = useTranslations("start");
+  const nav = useTranslations("nav");
+  const footer = useTranslations("footer");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const hero     = t.raw("hero")     as HomeHero;
-  const pillars  = t.raw("pillars")  as HomePillars;
-  const audience = t.raw("audience") as HomeAudience;
+  const heroTitle = t.raw("hero.title") as string[];
+  const interimTitle = t.raw("offers.interim.title") as string[];
+  const sitTitle = t.raw("situations.title") as string[];
+  const tabs = t.raw("situations.tabs") as string[];
+  // In den Vorschauen enden die Szenariotexte mit Komma und führen in den anklickbaren Abschlusssatz
+  const sitTexts = (t.raw("situations.texts") as string[]).map((text) =>
+    variant ? text.replace(/\.$/, ",") : text,
+  );
+  const practiceTitle = t.raw("practice.title") as string[];
+  const points = t.raw("practice.points") as Point[];
+  const contactTitle = t.raw("contact.title") as string[];
+  const contactTexts = t.raw("contact.texts") as string[];
+  const footLines = t.raw("footer.lines") as string[];
 
-  const pillarItems = asArray<{ title: string; text: string }>(pillars?.items);
-  const triggers    = asArray<string>(audience?.triggers);
+  const href = (path: string) => `/${locale}${path}`;
 
+  const navItems = [
+    { path: "/services", label: nav("services") },
+    { path: "/interim-management", label: nav("interim") },
+    { path: "/approach", label: nav("approach") },
+    { path: "/about", label: nav("about") },
+    { path: "/impulse", label: nav("impulse") },
+    { path: "/speaking", label: nav("speaking") },
+  ];
 
-  const titleRaw  = hero?.title ?? "";
-  const splitAt   = titleRaw.indexOf(". ");
-  const heroPartA = splitAt > 0 ? titleRaw.slice(0, splitAt + 1) : titleRaw;
-  const heroPartB = splitAt > 0 ? titleRaw.slice(splitAt + 2)    : "";
+  const langSwitch = (
+    <span className="lang">
+      {(["de", "en"] as const).map((code, i) => (
+        <span key={code}>
+          {i > 0 && "· "}
+          <Link
+            href={`/${code}`}
+            hrefLang={code}
+            lang={code}
+            aria-current={locale === code ? "true" : undefined}
+            aria-label={code === "de" ? "Deutsch" : "English"}
+          >
+            {code.toUpperCase()}
+          </Link>
+        </span>
+      ))}
+    </span>
+  );
+  const year = new Date().getFullYear();
+
+  // Trennlinie unter der mitlaufenden Kopfzeile, sobald gescrollt wurde
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Bewegte Höhenlinien im Bereich „Vorgehen“
+  const practiceRef = useRef<HTMLElement>(null);
+  const fieldRef = useRef<HTMLCanvasElement>(null);
+  const fieldImgRef = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    if (!practiceRef.current || !fieldRef.current) return;
+    return initPracticeField(practiceRef.current, fieldRef.current, () => {
+      fieldImgRef.current?.classList.add("is-off");
+    });
+  }, []);
+
+  // Höhe der festen Kopfzeile an den Platzhalter weitergeben
+  useEffect(() => {
+    const root = rootRef.current;
+    const head = root?.querySelector("header");
+    if (!root || !head) return;
+    const obs = new ResizeObserver(() => {
+      root.style.setProperty("--cw-head", `${head.getBoundingClientRect().height}px`);
+    });
+    obs.observe(head);
+    return () => obs.disconnect();
+  }, []);
+
+  // Menü mit Escape schließen
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const root = rootRef.current;
+    const stop2d = initHome(root, sitTexts);
+
+    // Organisationsmodell als vorab berechnete Videos (org-video.ts): werden erst
+    // geladen, wenn der Abschnitt in die Nähe des sichtbaren Bereichs kommt.
+    // Bis dahin (und als Rückfall) läuft die 2D-Fassung aus home-scenes.ts.
+    let stop3d: (() => void) | null = null;
+    let cancelled = false;
+    const canvas2d = root.querySelector<HTMLCanvasElement>("#orgcanvas");
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting || !canvas2d) return;
+        io.disconnect();
+        import("./org-video")
+          .then(({ initOrgVideo }) => {
+            if (!cancelled) stop3d = initOrgVideo(root, canvas2d);
+          })
+          .catch(() => {
+            /* 2D bleibt */
+          });
+      },
+      { rootMargin: "600px 0px" },
+    );
+    if (canvas2d) io.observe(canvas2d);
+
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      stop3d?.();
+      stop2d();
+    };
+    // Die Texte ändern sich nur mit der Sprache; dann wird die Seite neu aufgebaut.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [locale]);
 
   return (
-    <div>
+    <div className={["cw-home", variant && `cw-v cw-v-${variant}`, className].filter(Boolean).join(" ")} ref={rootRef}>
+      <a href="#main-content" className="skip-link">
+        {t("skip")}
+      </a>
 
-      {/* ════════════════════════════════════════════
-          HERO — Vollbild, Bild im Hintergrund, Text oben
-      ════════════════════════════════════════════ */}
-      <section className="hero-bleed relative flex flex-col" style={{ marginTop: "-6rem", minHeight: "100dvh" }}>
-
-        {/* Hintergrundbild */}
-        <Image
-          src="/images/services-hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          placeholder="blur"
-          blurDataURL={blurDataURL}
-          className="object-cover object-center"
-          aria-hidden
-        />
-
-        {/* Warmer Overlay — lässt das Bild durchscheinen, hält Text lesbar */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(248,247,243,0.74) 0%, rgba(248,247,243,0.52) 55%, rgba(248,247,243,0.70) 100%)",
-          }}
-          aria-hidden
-        />
-
-        {/* Inhalt */}
-        <div className="relative z-10 page-wrap flex flex-col flex-1 pt-28 pb-10 md:pt-32 md:pb-14">
-
-
-          {/* Typografie — Das Gap */}
-          <div className="flex-1 flex flex-col justify-center">
-            <h1
-              aria-label={titleRaw}
-              style={{
-                textShadow:
-                  "0 0 28px rgba(248,247,243,1), 0 0 56px rgba(248,247,243,0.85), 0 0 90px rgba(248,247,243,0.60)",
-              }}
-            >
-              <span className="home-display home-display--thin">
-                {heroPartA}
-              </span>
-
-              <span className="block mt-16 mb-12 md:mt-20 md:mb-16" aria-hidden="true" />
-<span className="home-display home-display--heavy">
-                {heroPartB}
-              </span>
-            </h1>
-          </div>
-
-          {/* Scroll-Hinweis */}
-          <div className="pb-4">
-            <span
-              className="text-[11px] tracking-[0.20em] uppercase"
-              style={{ color: "rgba(var(--ink), .28)" }}
-            >
-              ↓
-            </span>
-          </div>
-
+      <header data-scrolled={scrolled ? "true" : "false"}>
+        <Link href={href("")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img alt={t("logoAlt")} src="/Change-Werkstatt_Vector.svg" width={794} height={178} />
+        </Link>
+        <nav aria-label={t("navLabel")}>
+          {navItems.map((item) => (
+            <Link key={item.path} href={href(item.path)}>
+              {item.label}
+            </Link>
+          ))}
+          {langSwitch}
+          <Link className="cta" href={href("/contact")}>
+            {t("contact.cta")}
+          </Link>
+        </nav>
+        <button
+          type="button"
+          className="menubtn"
+          aria-expanded={menuOpen}
+          aria-controls="cw-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? t("menuClose") : t("menu")}
+        </button>
+        <div id="cw-menu" className="menupanel" hidden={!menuOpen}>
+          {navItems.map((item) => (
+            <Link key={item.path} href={href(item.path)} onClick={() => setMenuOpen(false)}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href={href("/contact")} onClick={() => setMenuOpen(false)}>
+            {t("contact.cta")}
+          </Link>
+          {langSwitch}
         </div>
-      </section>
+      </header>
+      <div className="headspace" aria-hidden="true" />
 
-
-      {/* ════════════════════════════════════════════
-          INTRO — Text links, Seref-Foto rechts
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="py-12 md:py-16">
-          <div className="grid gap-10 items-center lg:grid-cols-2">
-            <div>
-              <p className="text-lg leading-[1.85] muted whitespace-pre-line">
-                {hero?.intro}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href={`/${locale}/contact`} className="btn-primary">
-                  {nav("cta")}
-                </Link>
-                <Link href={`/${locale}/services`} className="btn-secondary">
-                  {nav("services")}
-                </Link>
+      <main id="main-content">
+        <div className="sequence">
+          <section className="hero">
+            <div className="photo">
+              <Image
+                src="/images/services-hero.jpg"
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 850px) 100vw, 65vw"
+              />
+            </div>
+            <div className="shade" />
+            <div className="copy">
+              <p className="kicker">{t("hero.kicker")}</p>
+              <h1>
+                {heroTitle.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </h1>
+            </div>
+            <div className="rail">
+              <a href="#profil">{t("hero.next")}</a>
+              <div className="track">
+                <i />
               </div>
             </div>
-            <div className="relative overflow-hidden" style={{ height: "520px" }}>
-              <Image
-                src="/Seref_home.png"
-                alt="Seref Sahil"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-top"
-              />
+            <div className="wipe" />
+          </section>
+        </div>
+
+        <section className="intro" id="profil">
+          <Image
+            className="portrait"
+            src="/Seref_home.png"
+            alt={t("profile.portraitAlt")}
+            width={1254}
+            height={1254}
+            sizes="(max-width: 850px) min(100vw, 520px), 45vw"
+          />
+          <div className="profile-copy">
+            <div className="experience">
+              <div className="number">{t("profile.number")}</div>
+              <p>{t("profile.numberText")}</p>
+            </div>
+            <h2>{t("profile.title")}</h2>
+            <p>{t("profile.text")}</p>
+          </div>
+        </section>
+
+        <section aria-label={t("offers.label")} className="services" id="leistungen">
+          <div className="stage">
+            <canvas aria-hidden="true" />
+            <div className="choices">
+              <article className="offer" id="beratung">
+                <h3>
+                  <Link className="choice active" data-mode="0" href={href("/services")}>
+                    {t("offers.consulting.title")} <span aria-hidden="true">↘</span>
+                  </Link>
+                </h3>
+                <p>{t("offers.consulting.text")}</p>
+              </article>
+              <article className="offer" id="interim">
+                <h3>
+                  <Link className="choice" data-mode="1" href={href("/interim-management")}>
+                    {interimTitle[0]}
+                    <br />
+                    {interimTitle[1]} <span aria-hidden="true">↘</span>
+                  </Link>
+                </h3>
+                <p>{t("offers.interim.text")}</p>
+              </article>
             </div>
           </div>
         </section>
-      </Reveal>
 
-
-      {/* ════════════════════════════════════════════
-          DIE SITUATION — Trigger
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="hero-bleed py-14 md:py-18" style={{ background: "rgb(237,236,231)" }}>
-          <div className="page-wrap">
-            <div className="grid gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-4 lg:pt-1">
-                <p
-                  className="text-[11px] tracking-[0.24em] uppercase"
-                  style={{ color: "rgba(var(--ink), .40)" }}
-                >
-                  {audience?.subtitle}
-                </p>
-                <h2 className="mt-3 text-[1.6rem] font-[760] leading-[1.2] tracking-[-0.02em]">
-                  {audience?.title}
-                </h2>
-              </div>
-              <div className="lg:col-span-8">
-                {triggers.map((text, i) => (
-                  <div
-                    key={i}
-                    className={`flex gap-6 ${
-                      i > 0 ? "mt-8 pt-8 border-t border-[rgba(14,20,32,.09)]" : ""
-                    }`}
-                  >
-                    <span
-                      className="shrink-0 text-[15px] font-[500] mt-[1px] select-none"
-                      style={{ color: "rgb(var(--accent))" }}
-                    >
-                      …
-                    </span>
-                    <p className="text-[15px] leading-[1.78] text-slate-700">{text}</p>
-                  </div>
+        <section className="org" id="situationen">
+          <div className="org-head">
+            <h2>
+              {sitTitle[0]}
+              <br />
+              {sitTitle[1]}
+            </h2>
+          </div>
+          <div className="org-body">
+            <div className="org-visual">
+              <canvas id="orgcanvas" aria-hidden="true" />
+            </div>
+            <div className="org-copy">
+              <div className="org-tabs" role="group" aria-label={t("situations.tabsLabel")}>
+                {tabs.map((label, i) => (
+                  <button key={label} data-scene={i} aria-pressed={i === 0 ? "true" : "false"}>
+                    {label}
+                  </button>
                 ))}
-                {audience?.closing && (
-                  <p
-                    className="mt-10 pt-8 text-[15px] font-[680] tracking-[-0.01em] border-t border-[rgba(14,20,32,.09)]"
-                    style={{ color: "rgba(14,20,32,.88)" }}
-                  >
-                    {audience.closing}
+              </div>
+              <div className="org-statement" aria-live="polite">
+                <h3 id="orgtext">{sitTexts[0]}</h3>
+                {variant ? (
+                  <p>
+                    <Link className="org-close" href={href("/contact")}>
+                      {t("situations.closeLink")}
+                    </Link>
                   </p>
+                ) : (
+                  <p>{t("situations.close")}</p>
                 )}
               </div>
+              <div className="org-controls">
+                <button id="orgprev" aria-label={t("situations.prev")}>
+                  ←
+                </button>
+                <span id="orgcount">01 / 07</span>
+                <button id="orgnext" aria-label={t("situations.next")}>
+                  →
+                </button>
+              </div>
             </div>
           </div>
         </section>
-      </Reveal>
 
+        <section className="ed practice practice11" id="vorgehen" ref={practiceRef}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={fieldImgRef} className="practice-field" src="/images/practice-field.svg" alt="" aria-hidden="true" />
+          <canvas ref={fieldRef} className="practice-field" aria-hidden="true" />
+          <div className="practice-lead">
+            <h2>
+              {practiceTitle[0]}
+              <br />
+              {practiceTitle[1]}
+            </h2>
+            <p>{t("practice.text")}</p>
+          </div>
+          <div className="practice-points">
+            {points.map((point) => (
+              <article key={point.title}>
+                <h3>{point.title}</h3>
+                <p>{point.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-      {/* ════════════════════════════════════════════
-          ÜBERGABE-CHECK — dezenter Teaser, nur Deutsch
-
-          Steht direkt unter den typischen Situationen, weil die
-          Nachfolge-Situation dort unmittelbar davor genannt wird. Bewusst
-          zurückhaltend gesetzt: ein Angebot am Ende eines Gedankens, kein
-          Werbeblock zwischen zwei Abschnitten.
-
-          Nur auf Deutsch, weil der Check ein deutschsprachiges Angebot ist
-          und andere Locales auf /de umleiten. Deshalb auch ohne
-          Übersetzungsschlüssel.
-      ════════════════════════════════════════════ */}
-      {locale === "de" && (
-        <Reveal>
-          {/* Anker, damit sich der Teaser direkt verlinken lässt, etwa aus
-              einem LinkedIn-Beitrag heraus. */}
-          <section id="uebergabe-check" className="scroll-mt-24 py-12 md:py-14">
-            <div className="page-wrap">
-              <div
-                className="rounded-2xl border p-7 sm:p-9"
-                style={{
-                  borderColor: "rgba(0,168,165,0.30)",
-                  background: "rgba(0,168,165,0.05)",
-                }}
-              >
-                <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-                  <div>
-                    <h2 className="text-[1.35rem] font-[760] leading-[1.25] tracking-[-0.02em]">
-                      Wie übergabefähig ist Ihr Unternehmen?
-                    </h2>
-                    <p className="mt-3 max-w-2xl text-[15px] leading-[1.78] text-slate-700">
-                      Mit dem kostenlosen Schnellcheck erhalten Sie in etwa
-                      fünf Minuten eine erste Einschätzung über sechs
-                      Dimensionen der organisationalen Übergabefähigkeit.
-                    </p>
-                  </div>
-                  <div className="md:justify-self-end">
-                    <Link
-                      href="/de/uebergabe-check"
-                      className="group inline-flex items-center gap-2 text-[15px] font-[680] tracking-[-0.01em]"
-                      style={{ color: "rgb(0,112,125)" }}
-                    >
-                      Übergabefähigkeit prüfen
-                      <span
-                        aria-hidden
-                        className="transition-transform duration-200 group-hover:translate-x-1"
-                      >
-                        →
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
+        <section className="ed check check9" id="check">
+          <div>
+            <h2>{t("check.title")}</h2>
+            <p>{t("check.text")}</p>
+            <div className="checkfacts">
+              <span>
+                <b>{DIMENSIONS.length}</b> {t("check.dimensions")}
+              </span>
+              <span>
+                <b>5</b> {t("check.minutes")}
+              </span>
+              <span>{t("check.free")}</span>
             </div>
-          </section>
-        </Reveal>
-      )}
-
-
-      {/* ════════════════════════════════════════════
-          WAS UNTERSCHEIDET — Bild + Säulen
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="py-14 md:py-18">
-          <div className="grid lg:grid-cols-2 lg:items-stretch gap-0">
-            <div className="overflow-hidden">
-              <Image
-                src="/images/home-02.jpg"
-                alt="Zusammenarbeit in der Umsetzung"
-                width={1600}
-                height={900}
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                placeholder="blur"
-                blurDataURL={blurDataURL}
-                className="home-img-pillar"
-              />
-            </div>
-            <div className="py-10 lg:pl-14 flex flex-col justify-center">
-              {pillarItems.slice(0, 3).map((p, i) => (
-                <div
-                  key={i}
-                  className={i > 0 ? "mt-8 pt-8 border-t border-[rgba(14,20,32,.07)]" : ""}
-                >
-                  <h3
-                    className="text-[1.05rem] font-[740] leading-[1.3] tracking-[-0.01em]"
-                    style={{ color: "rgba(var(--ink), .90)" }}
-                  >
-                    {p.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.78] text-slate-600">
-                    {p.text}
-                  </p>
-                </div>
+          </div>
+          <div className="checkdemo">
+            <p className="demo-label">{t("check.demoLabel")}</p>
+            <h3>{SAMPLE_ITEM.text}</h3>
+            <fieldset>
+              <legend className="sr-only">{t("check.legend")}</legend>
+              {LIKERT_SCALE.map((option) => (
+                <label key={option.value}>
+                  <input type="radio" name="demo" value={option.value} /> {option.label}
+                </label>
               ))}
-            </div>
+            </fieldset>
+            <Link className="checkgo" href="/de/uebergabe-check">
+              {t("check.cta")}
+            </Link>
           </div>
         </section>
-      </Reveal>
 
+        <section className="ed contact" id="kontakt">
+          <h2>
+            {contactTitle[0]}
+            <br />
+            {contactTitle[1]}
+          </h2>
+          {contactTexts.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <Link className="ed-link" href={href("/contact")}>
+            {t("contact.cta")}
+          </Link>
+        </section>
+      </main>
 
-      {/* ════════════════════════════════════════════
-          WERKSTATTGESPRÄCH — Einstiegsformat-Karte
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="py-10 md:py-14">
-          <div
-            className="rounded-[16px] px-7 py-8 sm:px-10 sm:py-9"
-            style={{
-              background: "rgb(237,236,231)",
-              border: "1px solid rgba(14,20,32,.09)",
-            }}
+      <footer className="endfoot">
+        <div>
+          <strong>{t("footer.name")}</strong>
+          <p>
+            {footLines[0]}
+            <br />
+            {footLines[1]}
+          </p>
+        </div>
+        <div>
+          <Link href={href("/services")}>{nav("services")}</Link> ·{" "}
+          <Link href={href("/interim-management")}>{nav("interim")}</Link> ·{" "}
+          <Link href={href("/approach")}>{nav("approach")}</Link> ·{" "}
+          <Link href={href("/about")}>{nav("about")}</Link>
+          <p>
+            <Link href={href("/speaking")}>{nav("speaking")}</Link> ·{" "}
+            {/* Der Übergabe-Check ist ein rein deutschsprachiges Angebot. */}
+            {locale === "de" && (
+              <>
+                <Link href="/de/uebergabe-check">{t("footer.check")}</Link> ·{" "}
+              </>
+            )}
+            <Link href={href("/impressum")}>{footer("imprint")}</Link> ·{" "}
+            <Link href={href("/datenschutz")}>{footer("privacy")}</Link>
+          </p>
+        </div>
+        <div className="footseals">
+          <a
+            className="plate"
+            href="https://www.bvmw.de"
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex-1">
-                <p
-                  className="text-[10px] tracking-[0.28em] uppercase font-[700] mb-4"
-                  style={{ color: "rgb(var(--accent))" }}
-                >
-                  {t("werkstattTeaser.eyebrow")}
-                </p>
-                <h2
-                  className="text-[1.25rem] font-[760] leading-[1.25] tracking-[-0.018em] mb-3"
-                  style={{ color: "rgba(var(--ink),.88)" }}
-                >
-                  {t("werkstattTeaser.question")}
-                </h2>
-                <p
-                  className="text-[14px] leading-[1.76] max-w-lg"
-                  style={{ color: "rgba(var(--ink),.54)" }}
-                >
-                  {t("werkstattTeaser.text")}
-                </p>
-                <p
-                  className="mt-4 text-[12px] font-[640] tracking-[0.01em]"
-                  style={{ color: "rgba(var(--ink),.36)" }}
-                >
-                  {t("werkstattTeaser.meta")}
-                </p>
-              </div>
-              <div className="shrink-0 sm:pb-0.5">
-                <Link
-                  href={`/${locale}/werkstattgespraech`}
-                  className="inline-flex items-center gap-2 text-[15.5px] font-[700] tracking-[-0.01em] transition-colors hover:opacity-80"
-                  style={{ color: "rgba(var(--ink),.68)" }}
-                >
-                  {t("werkstattTeaser.cta")} →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-
-      {/* ════════════════════════════════════════════
-          CTA — dunkler Abschluss
-      ════════════════════════════════════════════ */}
-      <Reveal>
-        <section className="hero-bleed py-14 md:py-20" style={{ background: "rgb(10,15,26)" }}>
-          <div className="page-wrap">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-8">
-                <h2
-                  className="whitespace-pre-line"
-                  style={{
-                    fontSize: "clamp(2rem, 4.6vw, 3.8rem)",
-                    fontWeight: 840,
-                    lineHeight: 1.1,
-                    letterSpacing: "-0.036em",
-                    color: "rgba(255,255,255,.92)",
-                  }}
-                >
-                  {t("orientation.title")}
-                </h2>
-                <p
-                  className="mt-6 max-w-lg text-[15px] leading-[1.80] whitespace-pre-line"
-                  style={{ color: "rgba(255,255,255,.52)" }}
-                >
-                  {t("orientation.text")}
-                </p>
-              </div>
-              <div className="lg:col-span-4 lg:flex lg:justify-end">
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href={`/${locale}/contact`}
-                    className="inline-flex items-center justify-center font-semibold px-5 py-3"
-                    style={{
-                      borderRadius: "5px",
-                      background: "rgba(255,255,255,.96)",
-                      color: "rgb(10,15,26)",
-                      boxShadow: "0 2px 10px rgba(0,0,0,.15)",
-                    }}
-                  >
-                    {nav("cta")}
-                  </Link>
-                  <Link
-                    href={`/${locale}/services`}
-                    className="inline-flex items-center justify-center font-semibold px-5 py-3"
-                    style={{
-                      borderRadius: "5px",
-                      color: "rgba(255,255,255,.82)",
-                      border: "1px solid rgba(255,255,255,.32)",
-                      background: "transparent",
-                    }}
-                  >
-                    {nav("services")}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/bvmw-mitgliedsunternehmen.jpg" alt="Mitgliedsunternehmen Der Mittelstand. BVMW e.V." width={657} height={373} />
+          </a>
+          <a
+            className="seal"
+            href="https://beratungsnetzwerkmittelstand.de/berater/seref-sahil/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png" alt="Zertifizierter Berater für mittelständische Unternehmen, BVMW" width={641} height={641} />
+          </a>
+        </div>
+        <div className="preview-note">
+          © {year} Change-Werkstatt Sahil <a href="#">{t("footer.top")}</a>
+        </div>
+      </footer>
     </div>
   );
 }

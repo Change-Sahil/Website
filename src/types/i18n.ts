@@ -27,12 +27,24 @@ export interface HomeAudience {
   closing?: string;
 }
 
+export interface HomeTwoWays {
+  title: string;
+  items: { title: string; text: string; cta: string; path: string }[];
+}
+
+/** Verweis auf ein anderes Format: href ist ein Anker (#format-2) oder ein Pfad ohne Locale. */
+export interface ServiceAlternative {
+  text: string;
+  target: string;
+  href: string;
+}
+
 export interface ServiceFormat {
   trigger: string;
   name: string;
   description: string;
   when: string[];
-  notWhen: string[];
+  notWhen: (string | ServiceAlternative)[];
 }
 
 export interface ServiceCta {

@@ -6,15 +6,13 @@ import { useEffect, useTransition, Suspense } from "react";
 import { useLocale } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-type Locale = "de" | "en" | "tr" | "es";
+type Locale = "de" | "en";
 
-const LOCALES: Locale[] = ["de", "en", "tr", "es"];
+const LOCALES: Locale[] = ["de", "en"];
 
 const LOCALE_META: Record<Locale, { label: string; flag: string }> = {
   de: { label: "Deutsch", flag: "/flags/de.svg" },
   en: { label: "English", flag: "/flags/gb.svg" },
-  tr: { label: "Türkçe", flag: "/flags/tr.svg" },
-  es: { label: "Español", flag: "/flags/es.svg" },
 };
 
 const SCROLL_KEY = "locale-switch-scrollY";

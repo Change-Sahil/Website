@@ -274,3 +274,34 @@
   .cw-page .ab-quotes figure{grid-template-columns:1fr;gap:18px}
   .cw-page .ab-quotes figure:nth-child(2){padding-left:0}
 }
+
+/* ══ Vorträge & Lehre ═══════════════════════════════════════════════════════ */
+.cw-page .sp-head{position:relative;background:#0b0b0b;color:#fff;min-height:clamp(420px,46vw,720px);display:flex;align-items:flex-end;overflow:hidden}
+.cw-page .sp-head img{opacity:.92}
+.cw-page .sp-head:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,11,.75),rgba(11,11,11,0) 55%);pointer-events:none}
+.cw-page .sp-head-copy{position:relative;z-index:1;padding:var(--pad-y) var(--pad-x) clamp(48px,5vw,88px)}
+.cw-page .sp-head .kicker{color:var(--petrol-dl)}
+.cw-page .sp-head h1{color:#fff;max-width:8ch}
+.cw-page .sp-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:6vw;align-items:end}
+.cw-page .sp-intro .statement{max-width:22ch}
+.cw-page .sp-hint{margin-top:18px}
+.cw-page .sp-acc{border-top:2px solid var(--ink)}
+.cw-page .sp-item{border-bottom:1px solid var(--line)}
+.cw-page .sp-item button{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:12px;align-items:start;width:100%;text-align:left;background:none;border:0;padding:24px 0;cursor:pointer;color:inherit;font:inherit}
+.cw-page .sp-n{font-family:Georgia,serif;font-size:20px;line-height:1.5;color:var(--petrol);font-variant-numeric:lining-nums}
+.cw-page .sp-title{display:block;font-family:Georgia,serif;font-size:clamp(23px,2.1vw,32px);line-height:1.2;letter-spacing:-.02em}
+.cw-page .sp-sub{display:block;margin-top:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.cw-page .sp-plus{font-size:28px;line-height:1.1;font-weight:300;color:var(--muted);transition:transform .2s}
+.cw-page .sp-item.open .sp-plus{transform:rotate(45deg);color:var(--petrol)}
+.cw-page .sp-item button:hover .sp-title{color:var(--petrol)}
+.cw-page .sp-panel{padding:0 40px 30px 68px}
+.cw-page .sp-panel p{max-width:600px;font-size:17px;line-height:1.65}
+.cw-page .sp-fsub{margin-top:24px;color:#e5e5e5}
+@media(prefers-reduced-motion:reduce){.cw-page .sp-plus{transition:none}}
+@media(max-width:850px){
+  .cw-page .sp-head{min-height:440px}
+  .cw-page .sp-head:after{background:linear-gradient(0deg,rgba(11,11,11,.85),rgba(11,11,11,0) 70%)}
+  .cw-page .sp-intro{grid-template-columns:1fr;gap:28px}
+  .cw-page .sp-item button{grid-template-columns:40px minmax(0,1fr) 24px}
+  .cw-page .sp-panel{padding:0 0 26px 52px}
+}

@@ -206,3 +206,30 @@
   .cw-page .im-linkedin{margin-left:0}
   .cw-page .im-exp-title{font-size:min(36px,7.6vw)}
 }
+
+/* ══ Vorgehen ═══════════════════════════════════════════════════════════════ */
+.cw-page .ap-head h1{font-size:clamp(64px,10vw,170px);line-height:.9;letter-spacing:-.06em}
+.cw-page .ap-lead{margin:clamp(28px,3vw,48px) 0 0 auto;max-width:560px}
+.cw-page .ap-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:clamp(56px,7vw,110px);border-top:2px solid var(--ink)}
+.cw-page .ap-index>li{padding-top:18px;font-family:Georgia,serif;font-size:clamp(19px,1.6vw,24px);line-height:1.25;letter-spacing:-.015em}
+.cw-page .ap-index span{display:block;font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:15px;font-weight:600;color:var(--petrol);margin-bottom:8px}
+.cw-page .ap-band{height:clamp(240px,32vw,520px)}
+.cw-page .ap-step{padding-top:var(--pad-y)!important}
+.cw-page .ap-step-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start}
+.cw-page .ap-step-head{position:sticky;top:calc(var(--cw-head,96px) + 32px)}
+.cw-page .ap-num{display:block;font-family:Georgia,serif;font-size:clamp(80px,9vw,150px);line-height:.85;letter-spacing:-.06em;color:var(--petrol);margin-bottom:28px;font-variant-numeric:lining-nums}
+.cw-page .dark .ap-num{color:var(--petrol-d)}
+.cw-page .ap-intro{margin-top:24px}
+.cw-page .ap-items>li{font-size:17px;line-height:1.55;padding:18px 0}
+.cw-page .dark .ap-items,.cw-page .dark .ap-items>li{border-color:#3a3a3a}
+.cw-page .ap-note{margin-top:40px;padding-left:22px;border-left:3px solid var(--petrol);font-family:Georgia,serif;font-size:clamp(19px,1.5vw,23px);line-height:1.45;letter-spacing:-.01em;max-width:560px}
+.cw-page .dark .ap-note{border-left-color:var(--petrol-d);color:#fff}
+.cw-page .ap-step:not(.dark)+.ap-step:not(.dark){border-top:1px solid var(--line)}
+.cw-page .ap-cta .statement{font-size:clamp(24px,2.4vw,38px);max-width:30ch}
+@media(max-width:850px){
+  .cw-page .ap-index{grid-template-columns:1fr;gap:0}
+  .cw-page .ap-lead{margin-left:0}
+  .cw-page .ap-index>li{padding:14px 0;border-bottom:1px solid var(--line)}
+  .cw-page .ap-step-grid{grid-template-columns:1fr;gap:36px}
+  .cw-page .ap-step-head{position:static}
+}

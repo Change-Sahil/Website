@@ -220,6 +220,108 @@
     "interimHint": {
       "text": "Operative Führung auf Zeit gesucht?",
       "cta": "Interim Management"
+    },
+    "page": {
+      "heroLabel": "Beratung",
+      "hero": [
+        "Schneller.",
+        "Besser.",
+        "Günstiger.",
+        "Einfacher.",
+        "Zufriedener."
+      ],
+      "photoAlt": "Seref Sahil mit Notizbuch im Sessel",
+      "perspectives": {
+        "title": "Drei Perspektiven auf den Betrieb.",
+        "items": [
+          {
+            "title": "Technik",
+            "text": "Optimierung von Maschinen, Anlagen und Fertigungsprozessen hinsichtlich Störungen, Qualität und Leistungsfähigkeit."
+          },
+          {
+            "title": "Wirtschaft",
+            "text": "Beurteilung von Lösungsalternativen hinsichtlich Produktivität, Kosten, Ressourceneinsatz und Investitionsbedarf."
+          },
+          {
+            "title": "Psychologie",
+            "text": "Analyse von Führungsstrukturen, Kommunikations- und Verhaltensmustern sowie deren Einfluss auf Unternehmenskultur und Zusammenarbeit."
+          }
+        ]
+      },
+      "work": {
+        "title": "So arbeite ich.",
+        "label": "Arbeitsweise erkunden",
+        "visualAlt": "Vier lose platzierte Würfel aus Petrolglas, Rauchglas und Kupfer.",
+        "items": [
+          {
+            "title": "Hinterfragen",
+            "text": "Auch etablierte Abläufe, Strukturen und bisherige Entscheidungen stelle ich in Frage. Ich prüfe, welche Vorgaben tatsächlich erforderlich sind und welche verändert werden können."
+          },
+          {
+            "title": "Perspektiven einbeziehen",
+            "text": "Ich spreche mit Menschen auf allen Hierarchieebenen und beobachte die Arbeit dort, wo sie stattfindet. So gleiche ich unterschiedliche Sichtweisen mit der betrieblichen Realität ab."
+          },
+          {
+            "title": "Alternativen entwickeln",
+            "text": "Aus Gesprächen, Beobachtungen und betrieblichen Daten entwickle ich gemeinsam mit den Beteiligten Lösungsvarianten. Dabei prüfe ich technische Machbarkeit, wirtschaftliche Folgen und Auswirkungen auf die Organisation."
+          },
+          {
+            "title": "Veränderungen umsetzen",
+            "text": "Ich begleite die Umsetzung auf allen Ebenen und prüfe, ob die angestrebten Verbesserungen unter laufenden betrieblichen Bedingungen erreicht werden."
+          }
+        ]
+      },
+      "fields": {
+        "title": "Beratungsschwerpunkte",
+        "label": "Beratungsschwerpunkt auswählen",
+        "items": [
+          {
+            "a": "Prozesse",
+            "b": "Leistung",
+            "h1": "Woran ich arbeite",
+            "p1": "Produktivität und Qualität verbessern, Durchlaufzeiten und Bestände reduzieren, Arbeitsabläufe vereinfachen. Je nach Aufgabe mit Lean, Six Sigma, REFA oder Automatisierung.",
+            "h2": "Aus eigener Praxis",
+            "p2": "Wertstromoptimierung, Reduzierung von Rüst- und Stillstandszeiten, Automatisierung von Teilen der Produktion und der Qualitätskontrolle."
+          },
+          {
+            "a": "Wachstum",
+            "b": "Strukturen",
+            "h1": "Woran ich arbeite",
+            "p1": "Kapazitäten planen, Fertigungstiefe und Investitionen beurteilen, Produktions- und Standortstrukturen auf steigende Anforderungen ausrichten. Planung und Koordination mitentwickeln.",
+            "h2": "Aus eigener Praxis",
+            "p2": "Aufbau eines zusätzlichen Produktionsstandorts und einer eigenen Metallfertigung. Skalierung von Produktionskapazitäten innerhalb eines stark wachsenden Unternehmens."
+          },
+          {
+            "a": "Organisation",
+            "b": "Strategie",
+            "h1": "Woran ich arbeite",
+            "p1": "Aufbau- und Ablauforganisation überprüfen, Entscheidungswege und Verantwortlichkeiten neu ordnen, betriebliche Strategien entwickeln und Funktionen aufeinander abstimmen.",
+            "h2": "Aus eigener Praxis",
+            "p2": "Neugestaltung einer Produktionsorganisation, standortübergreifende Standardisierung von Prozessen und Verantwortung für eine funktionsübergreifende Matrixorganisation."
+          },
+          {
+            "a": "Führung",
+            "b": "Zusammenarbeit",
+            "h1": "Woran ich arbeite",
+            "p1": "Führungsstrukturen untersuchen, Konflikte bearbeiten und die Zusammenarbeit zwischen Hierarchieebenen, Abteilungen oder Standorten verbessern.",
+            "h2": "Aus eigener Praxis",
+            "p2": "Leitung von Fertigungsbereichen und Matrixorganisationen, Führungskräfteentwicklung sowie Konzeption, Durchführung und Umsetzung betrieblicher Verbesserungsworkshops."
+          },
+          {
+            "a": "Transformation",
+            "b": "M&A",
+            "h1": "Woran ich arbeite",
+            "p1": "Organisatorische Veränderungen gestalten und bei Unternehmenstransaktionen die Auswirkungen auf Identität, Kultur, Führung und Zusammenarbeit in allen M&A-Phasen berücksichtigen.",
+            "h2": "Managementpraxis und Forschung",
+            "p2": "Erfahrung in der Neugestaltung betrieblicher Strukturen. Laufende Promotion zum Management von Unternehmensidentität und Unternehmenskultur bei M&A im deutschen Mittelstand."
+          }
+        ]
+      },
+      "contact": {
+        "title": "Was steht bei\nIhnen an?",
+        "text": "Schildern Sie mir, was sich in Ihrem Unternehmen verändern soll.",
+        "cta": "Gespräch anfragen"
+      }
     }
   },
   "approach": {

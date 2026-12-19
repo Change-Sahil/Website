@@ -32,7 +32,17 @@ function keyNav(e: KeyboardEvent, i: number, n: number, horizontal: boolean): nu
   return undefined;
 }
 
-/** Scrollabhängiger Übergang: setzt --bt-k von 1 (Abschnitt tritt unten ins Bild) bis 0 (Ruhelage). */
+/** Scrollabhängiger Übergang Graphit → Hellgrau.
+ * Fortschritt P (0 = Abschnitt tritt unten ins Bild, 1 = Ruhelage) über rund 360 px Scrollstrecke,
+ * weich nachgeführt. Jeder Bereich (linke und rechte Fläche, Überschrift, Auswahl, Text, Würfel)
+ * bekommt einen eigenen, zeitlich versetzten Verlauf als CSS-Variable. Beim Hochscrollen kehrt
+ * sich alles um. Bei reduzierter Bewegung bleibt die Ruhelage (statische, verzahnte Komposition). */
+const PHASEN: [string, number, number][] = [
+  ["--e-l", 0, 0.7], ["--e-r", 0.3, 1], ["--e-h", 0.1, 0.8],
+  ["--e-t", 0.15, 0.85], ["--e-x", 0.3, 1], ["--e-v", 0.4, 1],
+];
+const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
 function useSectionDrift() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -44,15 +54,20 @@ function useSectionDrift() {
     const target = () => {
       const top = el.getBoundingClientRect().top;
       const vh = window.innerHeight || 1;
-      return Math.min(1, Math.max(0, (top - vh * 0.35) / (vh * 0.65)));
+      const strecke = window.innerWidth <= 600 ? 260 : 360;
+      return Math.min(1, Math.max(0, (vh * 0.95 - top) / strecke));
     };
-    const apply = (k: number) => el.style.setProperty("--bt-k", k.toFixed(4));
+    const apply = (p: number) => {
+      for (const [name, a, b] of PHASEN) {
+        el.style.setProperty(name, ease(Math.min(1, Math.max(0, (p - a) / (b - a)))).toFixed(4));
+      }
+    };
     const step = () => {
       raf = 0;
-      if (reduce.matches) { apply(0); return; }
+      if (reduce.matches) { apply(1); return; }
       const t = target();
       if (cur < 0) cur = t;                       // erster Aufruf: ohne Anlauf in die richtige Lage
-      cur += (t - cur) * 0.12;                    // weich nachführen, auch bei gerastertem Mausrad
+      cur += (t - cur) * 0.1;                     // weich nachführen, auch bei gerastertem Mausrad
       if (Math.abs(t - cur) < 0.0008) cur = t;
       apply(cur);
       if (cur !== t) raf = requestAnimationFrame(step);
@@ -128,42 +143,40 @@ export default function ServicesClient() {
         </div>
       </section>
 
-      {/* So arbeite ich: Auswahl links, Würfelstandbild rechts; nur der Text wechselt */}
+      {/* So arbeite ich: Auswahl links, erklärender Text daneben, Würfel klein rechts unten; nur der Text wechselt */}
       <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title" ref={workRef}>
         <div className="bt-work-inner">
           <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
-          <div className="bt-work-controls">
-            <div className="bt-work-tabs" role="group" aria-label={t("work.label")}>
-              {work.map((w, i) => (
-                <button
-                  key={i}
-                  ref={(b) => { workBtns.current[i] = b; }}
-                  type="button"
-                  className="bt-work-tab"
-                  id={`bt-work-tab-${i}`}
-                  aria-expanded={workIdx === i}
-                  aria-controls={`bt-work-panel-${i}`}
-                  onClick={() => setWorkIdx(i)}
-                  onKeyDown={(e) => onWorkKey(e, i)}
-                >
-                  {w.title}
-                </button>
-              ))}
-            </div>
-            <div className="bt-work-context" aria-live="polite">
-              {work.map((w, i) => (
-                <p
-                  key={i}
-                  className="bt-work-panel"
-                  id={`bt-work-panel-${i}`}
-                  aria-labelledby={`bt-work-tab-${i}`}
-                  data-active={workIdx === i}
-                  aria-hidden={workIdx !== i}
-                >
-                  {w.text}
-                </p>
-              ))}
-            </div>
+          <div className="bt-work-tabs" role="group" aria-label={t("work.label")}>
+            {work.map((w, i) => (
+              <button
+                key={i}
+                ref={(b) => { workBtns.current[i] = b; }}
+                type="button"
+                className="bt-work-tab"
+                id={`bt-work-tab-${i}`}
+                aria-expanded={workIdx === i}
+                aria-controls={`bt-work-panel-${i}`}
+                onClick={() => setWorkIdx(i)}
+                onKeyDown={(e) => onWorkKey(e, i)}
+              >
+                {w.title}
+              </button>
+            ))}
+          </div>
+          <div className="bt-work-context" aria-live="polite">
+            {work.map((w, i) => (
+              <p
+                key={i}
+                className="bt-work-panel"
+                id={`bt-work-panel-${i}`}
+                aria-labelledby={`bt-work-tab-${i}`}
+                data-active={workIdx === i}
+                aria-hidden={workIdx !== i}
+              >
+                {w.text}
+              </p>
+            ))}
           </div>
           <figure className="bt-work-visual">
             {/* Standbild auf exakt #EAEBEC gerechnet; bewusst ohne Bildoptimierung, damit kein Farbversatz zur Fläche entsteht */}
@@ -171,8 +184,8 @@ export default function ServicesClient() {
             <img
               src="/images/beratung-wuerfel.webp"
               alt={t("work.visualAlt")}
-              width={1440}
-              height={1008}
+              width={900}
+              height={465}
               loading="lazy"
               decoding="async"
             />

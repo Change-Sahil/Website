@@ -2,9 +2,9 @@
 //
 // Beratung nach Entwurf B12 (Gestaltung C2). Styles in beratung.css.
 // Aufbau: Frage und fünf Ziele in drei Zeilen über dem Foto, drei Perspektiven auf Graphit,
-// danach eine gemeinsame hellgraue Fläche: „So arbeite ich.“ als ruhige Komposition aus
-// vier Begriffen und gestreuten Würfeln, „Meine Beratungsfelder.“ als typografische Auswahl.
-// Die Felder öffnen sich nur auf Klick; der erste Plus dreht sich einmal als Hinweis.
+// darunter als ruhige Zeile die Arbeitsweise; auf Hellgrau „Meine Beratungsfelder.“ mit den
+// gestreuten Würfeln links und den fünf großen Begriffen rechts als typografische Auswahl.
+// Die Felder öffnen sich nur auf Klick; der erste Begriff leuchtet einmal als Hinweis auf.
 
 "use client";
 
@@ -13,7 +13,6 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import "./beratung.css";
-import { initBeratungLines } from "./beratung-lines";
 
 /** Pixelmaße des Würfelbilds */
 const BILD = { w: 662, h: 545 };
@@ -89,12 +88,6 @@ export default function ServicesClient() {
   const fieldsTitle = t("fields.title");
   const cut = fieldsTitle.indexOf(" ");
   const hint = useHint();
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    if (!bodyRef.current || !linesRef.current) return;
-    return initBeratungLines(bodyRef.current, linesRef.current);
-  }, []);
   const chooseField = (i: number) => { hint.stop(); setFieldIdx((v) => (v === i ? null : i)); };
 
   const onFieldKey = (e: KeyboardEvent, i: number) => {
@@ -136,22 +129,27 @@ export default function ServicesClient() {
           {perspectives.map((p, i) => (
             <div key={i}><h3>{p.title}</h3><p>{p.text}</p></div>
           ))}
+          {/* Arbeitsweise als ruhige Zeile am Ende der Graphitfläche */}
+          <div className="bt-method" id="arbeitsweise">
+            <h3 className="bt-method-label">{t("work.title")}</h3>
+            <ul className="bt-method-terms">
+              {work.map((w, i) => <li key={i}>{w.title}</li>)}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* So arbeite ich und Beratungsfelder: eine gemeinsame hellgraue Fläche ohne Grenze */}
-      <div className="bt-body" ref={bodyRef}>
-        {/* Linienband von den Würfeln durch den Freiraum nach links unten, verwandt mit der Welle der Startseite; rein dekorativ */}
-        <canvas className="bt-lines" ref={linesRef} aria-hidden="true" />
-        <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
-          <div className="bt-work-inner">
-            <div className="bt-work-copy">
-              <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
-              <ul className="bt-work-terms">
-                {work.map((w, i) => <li key={i}>{w.title}</li>)}
-              </ul>
-            </div>
-            <figure className="bt-work-visual">
+      {/* Beratungsfelder: links Kupferüberschrift, Hinweis und Würfel, rechts die fünf großen Begriffe */}
+      <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
+        <div className="bt-fields-inner">
+          <div className="bt-fields-head">
+            <h2 className="bt-fields-lead" id="bt-fields-title">
+              {cut > 0
+                ? <><span>{fieldsTitle.slice(0, cut)}</span> <span>{fieldsTitle.slice(cut + 1)}</span></>
+                : fieldsTitle}
+            </h2>
+            <p className="bt-fields-hint">{t("fields.hint")}</p>
+            <figure className="bt-fields-visual">
               {/* Standbild exakt auf #EAEBEC gesetzt, verlustfrei; ohne Bildoptimierung, damit kein Farbversatz zur Fläche entsteht */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -164,19 +162,6 @@ export default function ServicesClient() {
               />
             </figure>
           </div>
-        </section>
-
-        {/* Beratungsfelder: Kupferüberschrift links, fünf große Begriffe rechts */}
-        <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
-          <div className="bt-fields-inner">
-            <div className="bt-fields-head">
-            <h2 className="bt-fields-lead" id="bt-fields-title">
-              {cut > 0
-                ? <><span>{fieldsTitle.slice(0, cut)}</span> <span>{fieldsTitle.slice(cut + 1)}</span></>
-                : fieldsTitle}
-            </h2>
-            <p className="bt-fields-hint">{t("fields.hint")}</p>
-            </div>
           <div className="bt-poster" role="group" aria-labelledby="bt-fields-title" ref={hint.ref}>
             {fields.map((f, i) => {
               const open = fieldIdx === i;
@@ -218,8 +203,6 @@ export default function ServicesClient() {
           </div>
         </div>
       </section>
-
-      </div>
 
       {/* Gesprächsanfrage */}
       <section className="bt-contact" id="kontakt" aria-labelledby="bt-contact-title">

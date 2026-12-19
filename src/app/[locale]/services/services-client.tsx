@@ -1,7 +1,7 @@
 // src/app/[locale]/services/services-client.tsx
 //
 // Beratung nach Entwurf B12 (Gestaltung C2). Styles in beratung.css.
-// Aufbau: Titel mit fünf Begriffen über dem Foto, drei Perspektiven auf Graphit,
+// Aufbau: Frage und fünf Ziele in drei Zeilen über dem Foto, drei Perspektiven auf Graphit,
 // danach eine gemeinsame hellgraue Fläche: „So arbeite ich.“ als ruhige Komposition aus
 // vier Begriffen und gestreuten Würfeln, „Meine Beratungsfelder.“ als typografische Auswahl.
 // Die Felder öffnen sich nur auf Klick; der erste Plus dreht sich einmal als Hinweis.
@@ -35,9 +35,10 @@ function keyNav(e: KeyboardEvent, i: number, n: number, horizontal: boolean): nu
   return undefined;
 }
 
-/** Hinweis: Sind die Beratungsfelder etwa 1,5 Sekunden ruhig im Blick, dreht sich das erste
- * Pluszeichen einmal um 45 Grad und zurück. Nur einmal pro Seitenaufruf, nie bei reduzierter
- * Bewegung, und nicht mehr, sobald jemand selbst ein Feld gewählt hat. Öffnet nichts. */
+/** Hinweis: Ist das erste Beratungsfeld etwa 1,5 Sekunden vollständig im Blick, leuchtet der
+ * ganze Begriff kurz in Petrol auf, die Kupferlinie zieht sich darunter, das Plus dreht sich;
+ * danach geht alles weich zurück. Einmal pro Seitenaufruf, nie bei reduzierter Bewegung,
+ * und sofort beendet, sobald jemand selbst ein Feld wählt. Öffnet nichts. */
 function useHint() {
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(false);
@@ -49,13 +50,16 @@ function useHint() {
     const visible = () => {
       const first = el.firstElementChild?.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      return !!first && first.top < vh * 0.8 && first.bottom > vh * 0.08;
+      return !!first && first.top >= 0 && first.bottom <= vh;
     };
     const arm = () => {
       window.clearTimeout(timer);
       if (done.current) return;
       if (visible()) timer = window.setTimeout(() => {
-        if (!done.current && visible()) { done.current = true; setHint(true); }
+        if (!done.current && visible()) {
+          done.current = true; setHint(true);
+          timer = window.setTimeout(() => setHint(false), 2700);
+        }
       }, 1500);
     };
     arm();
@@ -106,9 +110,15 @@ export default function ServicesClient() {
               sizes="(max-width: 600px) 89vw, 65vw"
             />
           </div>
-          <h1 className="bt-statement">
-            {hero.map((w, i) => <span key={i}>{w}</span>)}
-          </h1>
+          {/* Frage klein und serifenlos, darunter die fünf Ziele in drei Zeilen */}
+          <div className="bt-copy">
+            <p className="bt-kicker"><span>{t("heroQuestion")}</span></p>
+            <h1 className="bt-statement">
+              {[hero.slice(0, 2), hero.slice(2, 4), hero.slice(4)].map((line, i) => (
+                <span key={i}>{line.join(" ")}</span>
+              ))}
+            </h1>
+          </div>
         </div>
       </section>
 
@@ -124,6 +134,9 @@ export default function ServicesClient() {
 
       {/* So arbeite ich und Beratungsfelder: eine gemeinsame hellgraue Fläche ohne Grenze */}
       <div className="bt-body">
+        {/* feine Höhenlinien von den Würfeln durch den Freiraum nach links unten; rein dekorativ */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="bt-lines" src="/images/beratung-linien.svg" alt="" aria-hidden="true" />
         <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
           <div className="bt-work-inner">
             <div>
@@ -150,11 +163,14 @@ export default function ServicesClient() {
         {/* Beratungsfelder: Kupferüberschrift links, fünf große Begriffe rechts */}
         <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
           <div className="bt-fields-inner">
+            <div className="bt-fields-head">
             <h2 className="bt-fields-lead" id="bt-fields-title">
               {cut > 0
                 ? <><span>{fieldsTitle.slice(0, cut)}</span> <span>{fieldsTitle.slice(cut + 1)}</span></>
                 : fieldsTitle}
             </h2>
+            <p className="bt-fields-hint">{t("fields.hint")}</p>
+            </div>
           <div className="bt-poster" role="group" aria-labelledby="bt-fields-title" ref={hint.ref}>
             {fields.map((f, i) => {
               const open = fieldIdx === i;
@@ -162,6 +178,7 @@ export default function ServicesClient() {
                 <div key={i} className="bt-item" data-open={open}>
                   <div className="bt-row">
                     <button
+                      data-hint={i === 0 && hint.hint ? "" : undefined}
                       ref={(b) => { fieldBtns.current[i] = b; }}
                       type="button"
                       className="bt-choice"
@@ -171,8 +188,8 @@ export default function ServicesClient() {
                       onClick={() => chooseField(i)}
                       onKeyDown={(e) => onFieldKey(e, i)}
                     >
-                      <span>{f.a} <i>&amp;</i> {f.b}</span>
-                      <span className={i === 0 && hint.hint ? "bt-toggle hint" : "bt-toggle"} aria-hidden="true" />
+                      <span><span className="bt-term">{f.a} <i>&amp;</i> {f.b}</span></span>
+                      <span className="bt-toggle" aria-hidden="true" />
                     </button>
                   </div>
                   <div

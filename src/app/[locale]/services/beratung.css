@@ -14,20 +14,25 @@
 
 /* ── Titel ──────────────────────────────────────────────────────────────────── */
 .pg-beratung .bt-hero{background:var(--surface);position:relative;z-index:1}
-.pg-beratung .bt-composition{max-width:1680px;margin:auto;position:relative;min-height:clamp(510px,44.5vw,715px);display:flex;align-items:center;isolation:isolate;padding:30px 0}
-.pg-beratung .bt-portrait{position:absolute;top:30px;right:0;bottom:-62px;width:65%;z-index:-1}
+.pg-beratung .bt-composition{max-width:1680px;margin:auto;position:relative;min-height:clamp(470px,41vw,660px);display:flex;align-items:center;isolation:isolate;padding:30px 0}
+/* Foto rund 8 % kleiner als zuvor, gleicher Ausschnitt; ragt weiter in die Graphitfläche */
+.pg-beratung .bt-portrait{position:absolute;top:30px;right:0;bottom:-62px;width:60%;z-index:-1}
 .pg-beratung .bt-portrait img{object-fit:cover;object-position:55% 48%}
-.pg-beratung h1.bt-statement{font-family:Georgia,'Times New Roman',serif;font-size:clamp(74px,7.65vw,122px);font-weight:400;line-height:.98;letter-spacing:-.052em;margin:0 0 0 5.2%;display:flex;flex-direction:column;align-items:flex-start;max-width:71%;padding:0}
+.pg-beratung .bt-copy{margin:0 0 0 5.2%;max-width:72%}
+.pg-beratung .bt-kicker{margin:0 0 clamp(18px,1.9vw,30px);font-size:clamp(15px,1.15vw,19px);line-height:1.5;color:var(--ink)}
+.pg-beratung .bt-kicker span{background:var(--surface);padding:0 .6em .2em 0}
+/* drei Zeilen, etwa 27 % kleiner als die frühere fünfzeilige Fassung, Einrückungen dezenter */
+.pg-beratung h1.bt-statement{font-family:Georgia,'Times New Roman',serif;font-size:clamp(54px,5.6vw,89px);font-weight:400;line-height:1.02;letter-spacing:-.05em;margin:0;display:flex;flex-direction:column;align-items:flex-start;padding:0}
 .pg-beratung .bt-statement span{display:block;width:max-content;background:var(--surface);padding:0 .18em .075em 0;white-space:nowrap}
-.pg-beratung .bt-statement span:nth-child(2){margin-left:.72em}
-.pg-beratung .bt-statement span:nth-child(4){margin-left:1.04em}
-.pg-beratung .bt-statement span:last-child{color:var(--petrol)}
+.pg-beratung .bt-statement span:nth-child(2){margin-left:.38em}
+.pg-beratung .bt-statement span:nth-child(3){margin-left:.7em;color:var(--petrol)}
 
 /* ── Drei Perspektiven ──────────────────────────────────────────────────────── */
 .pg-beratung .bt-expertise{background:var(--dark);color:#f5f5f3}
 /* etwas breiter und weiter auseinander; unten Platz für die hineinragende hellgraue Fläche */
-.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:100px var(--px) 57px;display:grid;grid-template-columns:1.13fr 1fr 1fr 1.12fr;gap:clamp(24px,4.6vw,104px);align-items:start}
-.pg-beratung .bt-expertise h2{font:400 clamp(38px,3.45vw,55px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.04em;margin:0;color:#f5f5f3}
+/* Überschrift einzeilig über drei gleich breiten Spalten; oben Platz für das hineinragende Foto */
+.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:clamp(96px,7.4vw,118px) var(--px) clamp(56px,5vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,5vw,96px);align-items:start}
+.pg-beratung .bt-expertise h2{grid-column:1/-1;font:400 clamp(34px,3.2vw,50px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em;margin:0 0 clamp(30px,3vw,50px);color:#f5f5f3}
 .pg-beratung .bt-expertise h3{font:400 clamp(25px,2.1vw,33px)/1.18 Georgia,'Times New Roman',serif;color:#9ad5d5;letter-spacing:-.025em;margin:2px 0 12px}
 .pg-beratung .bt-expertise p{font-size:clamp(15px,1.10vw,17px);line-height:1.62;color:#e0e2e0;margin:0}
 
@@ -37,7 +42,9 @@
 /* ── So arbeite ich und Beratungsfelder ─────────────────────────
  * Eine gemeinsame hellgraue Fläche ohne Sektionsgrenze (Entwurf B12).
  * „So arbeite ich.“: vier ruhige Begriffe, rechts das gestreute Würfelstillleben. */
-.pg-beratung .bt-body{background:var(--surface);color:var(--ink)}
+.pg-beratung .bt-body{background:var(--surface);color:var(--ink);position:relative;isolation:isolate}
+/* Höhenlinien liegen hinter allem und laufen über die Ränder; über Text per Maske im SVG stark gedämpft */
+.pg-beratung .bt-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;user-select:none}
 .pg-beratung .bt-work-inner{max-width:1680px;margin:auto;padding:clamp(62px,6.1vw,104px) var(--px) clamp(65px,6.5vw,112px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);align-items:center;gap:clamp(20px,4vw,70px)}
 .pg-beratung h2.bt-work-title{font:400 clamp(42px,4.2vw,69px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 30px}
 .pg-beratung .bt-work-terms{margin:0;padding:0;list-style:none;font:400 clamp(29px,3.15vw,50px)/1.22 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#363b3b}
@@ -45,13 +52,16 @@
 .pg-beratung .bt-work-terms li:nth-child(3){margin-left:12%}
 .pg-beratung .bt-work-terms li:nth-child(4){margin-left:3%}
 .pg-beratung .bt-work-visual{margin:0;min-width:0;width:100%;max-width:580px;justify-self:end}
-.pg-beratung .bt-work-visual img{display:block;width:100%;height:auto}
+/* darken: der hellgraue Bildgrund verschwindet über den Linien, keine Bildkanten */
+.pg-beratung .bt-work-visual img{display:block;width:100%;height:auto;mix-blend-mode:darken}
 
 /* Beratungsfelder: Kupferüberschrift links, fünf große Begriffe rechts; höchstens ein Feld offen.
  * Graphit inaktiv, Petrol aktiv, Plus und Unterstreichung in Kupfer. Kein seitliches Verschieben. */
 .pg-beratung .bt-fields-inner{max-width:1680px;margin:auto;padding:16px var(--px) clamp(76px,7.5vw,130px);display:grid;grid-template-columns:minmax(0,.31fr) minmax(0,1fr);column-gap:clamp(24px,3.5vw,60px);align-items:start}
 .pg-beratung h2.bt-fields-lead{font:400 clamp(28px,2.7vw,45px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.038em;color:#946344;margin:7px 0 18px}
 .pg-beratung .bt-fields-lead span{display:block}
+.pg-beratung .bt-fields-head h2.bt-fields-lead{margin-bottom:12px}
+.pg-beratung .bt-fields-hint{margin:0;font-size:14px;line-height:1.4;color:#5b6262;letter-spacing:.01em}
 .pg-beratung .bt-poster{--poster-font:clamp(38px,4.2vw,69px);--dur:.36s;--ease:ease;display:grid;min-width:0}
 .pg-beratung .bt-item{--indent:0%;min-width:0}
 .pg-beratung .bt-item:nth-child(2){--indent:8%}
@@ -60,15 +70,19 @@
 .pg-beratung .bt-item:nth-child(5){--indent:13%}
 .pg-beratung .bt-choice{font:400 var(--poster-font)/1.12 Georgia,'Times New Roman',serif;letter-spacing:-.052em;display:flex;align-items:baseline;gap:.22em;padding:.065em 0 .11em;background:none;border:0;color:var(--ink);cursor:pointer;text-align:left;max-width:calc(100% - var(--indent));margin-left:var(--indent);transition:color .25s ease}
 .pg-beratung .bt-choice>span:first-child{min-width:0}
-.pg-beratung .bt-choice[aria-expanded=true],.pg-beratung .bt-choice:hover{color:var(--petrol)}
-.pg-beratung .bt-choice[aria-expanded=true]>span:first-child{text-decoration:underline;text-decoration-color:#AB7958;text-decoration-thickness:1px;text-underline-offset:.14em}
+.pg-beratung .bt-term{background:linear-gradient(#946344,#946344) no-repeat 0 92%/0% 1.5px;transition:background-size .45s cubic-bezier(.3,.7,.2,1),color .3s ease;padding-bottom:.08em}
+.pg-beratung .bt-choice[aria-expanded=true],.pg-beratung .bt-choice:hover,.pg-beratung .bt-choice:focus-visible{color:var(--petrol)}
+.pg-beratung .bt-choice[aria-expanded=true] .bt-term,.pg-beratung .bt-choice:hover .bt-term,.pg-beratung .bt-choice:focus-visible .bt-term{background-size:100% 1.5px}
+/* einmaliger Hinweis am ersten Begriff, ca. 2,6 s: aufleuchten, Linie wächst, Plus dreht, weich zurück */
+.pg-beratung .bt-choice[data-hint] .bt-term{animation:bt-hint-term 2.6s ease both}
+.pg-beratung .bt-choice[data-hint] .bt-toggle{animation:bt-hint-plus 2.6s cubic-bezier(.45,0,.25,1) both}
+@keyframes bt-hint-term{0%{color:var(--ink);background-size:0% 1.5px}25%,68%{color:var(--petrol);background-size:100% 1.5px}100%{color:var(--ink);background-size:0% 1.5px;background-position:100% 92%}}
+@keyframes bt-hint-plus{0%,100%{transform:translateY(-.05em) rotate(0)}25%,68%{transform:translateY(-.05em) rotate(45deg)}}
 .pg-beratung .bt-choice:focus-visible{outline:2px solid var(--petrol);outline-offset:5px}
-.pg-beratung .bt-toggle{flex:0 0 .58em;width:.58em;height:.58em;position:relative;color:#946344;display:inline-block;transform:translateY(-.05em)}
-.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after{content:'';position:absolute;left:50%;top:50%;height:1.5px;width:.31em;background:currentColor;transform:translate(-50%,-50%);transition:transform .28s,opacity .28s}
+.pg-beratung .bt-toggle{flex:0 0 .78em;width:.78em;height:.78em;position:relative;color:#7f4f31;display:inline-block;transform:translateY(-.05em)}
+.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after{content:'';position:absolute;left:50%;top:50%;height:2px;width:.42em;background:currentColor;transform:translate(-50%,-50%);transition:transform .28s,opacity .28s}
 .pg-beratung .bt-toggle::after{transform:translate(-50%,-50%) rotate(90deg)}
 .pg-beratung .bt-choice[aria-expanded=true] .bt-toggle::after{transform:translate(-50%,-50%) rotate(0deg);opacity:0}
-.pg-beratung .bt-toggle.hint{animation:bt-hint .8s ease-in-out}
-@keyframes bt-hint{0%,100%{transform:translateY(-.05em) rotate(0)}50%{transform:translateY(-.05em) rotate(45deg)}}
 .pg-beratung .bt-drawer{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;margin-left:var(--indent);max-width:calc(100% - var(--indent));
   transition:grid-template-rows var(--dur) var(--ease),opacity .22s ease,visibility 0s linear var(--dur)}
 .pg-beratung .bt-item[data-open=true] .bt-drawer{grid-template-rows:1fr;opacity:1;visibility:visible;
@@ -92,18 +106,18 @@
 
 /* ── Breakpoints wie im Entwurf ─────────────────────────────────────────────── */
 @media(max-width:1120px){
-  .pg-beratung .bt-expertise-inner{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:25px;padding-top:91px}
-  .pg-beratung .bt-expertise h2{grid-column:1/-1;font-size:43px}
 }
 @media(max-width:1100px){
-  .pg-beratung h1.bt-statement{font-size:clamp(68px,8.2vw,91px)}
-  .pg-beratung .bt-composition{min-height:490px}
+  .pg-beratung h1.bt-statement{font-size:clamp(50px,6vw,66px)}
+  .pg-beratung .bt-composition{min-height:450px}
 }
 @media(max-width:900px){
-  .pg-beratung .bt-composition{min-height:460px}
-  .pg-beratung h1.bt-statement{font-size:clamp(60px,8.8vw,78px)}
-  .pg-beratung .bt-portrait{width:67%}
-  .pg-beratung .bt-expertise-inner{padding-top:70px;padding-bottom:48px}
+  .pg-beratung .bt-composition{min-height:420px}
+  .pg-beratung h1.bt-statement{font-size:clamp(44px,6.4vw,57px)}
+  .pg-beratung .bt-portrait{width:62%}
+  .pg-beratung .bt-copy{max-width:80%}
+  .pg-beratung .bt-expertise-inner{padding-top:84px;padding-bottom:48px}
+  .pg-beratung .bt-expertise h2{font-size:36px}
   .pg-beratung .bt-contact-inner{gap:24px}
 }
 @media(min-width:601px) and (max-width:900px){
@@ -114,12 +128,15 @@
   .pg-beratung .bt-composition{min-height:0;display:block;padding:18px 0 0}
   .pg-beratung .bt-portrait{position:relative;top:auto;bottom:auto;right:auto;margin-left:auto;width:89%;aspect-ratio:1.2}
   .pg-beratung .bt-portrait img{object-position:53% 40%}
-  .pg-beratung h1.bt-statement{position:relative;margin:-35px 0 0 6%;max-width:94%;font-size:clamp(43px,12.5vw,72px);line-height:1.01}
+  .pg-beratung .bt-copy{position:relative;margin:-30px 0 0 6%;max-width:94%}
+  .pg-beratung .bt-kicker{font-size:15px;margin-bottom:12px}
+  .pg-beratung .bt-kicker span{padding:.35em .6em .2em 0}
+  .pg-beratung h1.bt-statement{font-size:clamp(32px,9.2vw,56px);line-height:1.04}
   .pg-beratung .bt-statement span{padding-right:.2em}
-  .pg-beratung .bt-statement span:nth-child(2){margin-left:.65em}
-  .pg-beratung .bt-statement span:nth-child(4){margin-left:.82em}
+  .pg-beratung .bt-statement span:nth-child(2){margin-left:.3em}
+  .pg-beratung .bt-statement span:nth-child(3){margin-left:.55em}
   .pg-beratung .bt-expertise-inner{padding:42px 23px 42px;grid-template-columns:1fr;gap:19px}
-  .pg-beratung .bt-expertise h2{font-size:39px;margin-bottom:4px}
+  .pg-beratung .bt-expertise h2{font-size:32px;margin-bottom:8px}
   .pg-beratung .bt-expertise h3{margin:0 0 5px;font-size:26px}
   .pg-beratung .bt-expertise p{font-size:15px;line-height:1.55}
   .pg-beratung .bt-contact-inner{grid-template-columns:1fr;gap:10px;padding:52px 23px 35px}
@@ -154,7 +171,9 @@
   .pg-beratung .bt-choice{line-height:1.12;padding:.12em 0 .13em;letter-spacing:-.045em}
   /* umbrechende Begriffe: Plus folgt dem letzten Wort statt am rechten Rand zu hängen */
   .pg-beratung .bt-choice{display:block}
-  .pg-beratung .bt-toggle{margin-left:.22em;vertical-align:baseline}
+  .pg-beratung .bt-toggle{margin-left:.18em;vertical-align:baseline;width:.62em;height:.62em}
+  .pg-beratung .bt-item:nth-child(2){--indent:4%}
+  .pg-beratung .bt-lines{opacity:.65}
   .pg-beratung .bt-panel{grid-template-columns:1fr;gap:0}
   .pg-beratung .bt-panel>div{padding:12px 0 4px}
   .pg-beratung .bt-panel>div:last-child{padding-bottom:16px}
@@ -163,5 +182,6 @@
 
 @media(prefers-reduced-motion:reduce){
   .pg-beratung .bt-choice,.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after,.pg-beratung .bt-drawer,.pg-beratung .bt-item[data-open=true] .bt-drawer,.pg-beratung .bt-cta{transition:none}
-  .pg-beratung .bt-toggle.hint{animation:none}
+  .pg-beratung .bt-term{transition:none}
+  .pg-beratung .bt-choice[data-hint] .bt-term,.pg-beratung .bt-choice[data-hint] .bt-toggle{animation:none}
 }

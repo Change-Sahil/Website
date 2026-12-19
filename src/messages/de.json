@@ -223,6 +223,7 @@
     },
     "page": {
       "heroLabel": "Beratung",
+      "heroQuestion": "Was soll sich in Ihrem Unternehmen verändern?",
       "hero": [
         "Schneller.",
         "Besser.",
@@ -273,6 +274,7 @@
       },
       "fields": {
         "title": "Meine Beratungsfelder.",
+        "hint": "Thema auswählen",
         "label": "Beratungsschwerpunkt auswählen",
         "items": [
           {

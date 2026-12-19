@@ -1,12 +1,11 @@
 // src/app/[locale]/services/services-client.tsx
 //
-// Beratung nach dem abgestimmten Entwurf B11b (Gestaltung C2). Styles in beratung.css.
+// Beratung nach Entwurf B12 (Gestaltung C2). Styles in beratung.css.
 // Aufbau: Titel mit fünf Begriffen über dem Foto, drei Perspektiven auf Graphit,
-// „So arbeite ich“ mit Würfelstandbild auf Hellgrau, Beratungsschwerpunkte als
-// typografische Auswahl auf Graphit, Gesprächsanfrage.
-// „So arbeite ich“: Auswahl, Text und rechts ein ruhiges Stillleben aus vier Würfeln.
-// „Beratungsschwerpunkte“ steht in Kupfer über den großen Begriffen;
-// dort öffnet sich die Erklärung direkt unter dem gewählten Begriff.
+// danach eine gemeinsame hellgraue Fläche: „So arbeite ich.“ als ruhige Komposition aus
+// vier Begriffen und gestreuten Würfeln, „Meine Beratungsfelder.“ als typografische Auswahl.
+// Die Felder öffnen sich nur auf Klick; der erste Plus dreht sich einmal als Hinweis.
+
 "use client";
 
 import Link from "next/link";
@@ -36,28 +35,27 @@ function keyNav(e: KeyboardEvent, i: number, n: number, horizontal: boolean): nu
   return undefined;
 }
 
-/** Schwerpunkte: einmal pro Seitenaufruf öffnet sich der erste Begriff von selbst, wenn die
- * Begriffe etwa 1,5 Sekunden ruhig im Blick sind (Scrollen startet die Wartezeit neu).
- * Eine eigene Auswahl hat immer Vorrang und beendet die Automatik. */
-function useAutoOpen(open: () => void) {
+/** Hinweis: Sind die Beratungsfelder etwa 1,5 Sekunden ruhig im Blick, dreht sich das erste
+ * Pluszeichen einmal um 45 Grad und zurück. Nur einmal pro Seitenaufruf, nie bei reduzierter
+ * Bewegung, und nicht mehr, sobald jemand selbst ein Feld gewählt hat. Öffnet nichts. */
+function useHint() {
   const ref = useRef<HTMLDivElement>(null);
   const done = useRef(false);
-  const openRef = useRef(open);
-  openRef.current = open;
+  const [hint, setHint] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let timer = 0;
     const visible = () => {
       const first = el.firstElementChild?.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      return !!first && first.top < vh * 0.72 && first.bottom > vh * 0.08;
+      return !!first && first.top < vh * 0.8 && first.bottom > vh * 0.08;
     };
     const arm = () => {
       window.clearTimeout(timer);
       if (done.current) return;
       if (visible()) timer = window.setTimeout(() => {
-        if (!done.current && visible()) { done.current = true; openRef.current(); }
+        if (!done.current && visible()) { done.current = true; setHint(true); }
       }, 1500);
     };
     arm();
@@ -69,7 +67,7 @@ function useAutoOpen(open: () => void) {
       window.removeEventListener("resize", arm);
     };
   }, []);
-  return { ref, stop: () => { done.current = true; } };
+  return { ref, hint, stop: () => { done.current = true; setHint(false); } };
 }
 
 export default function ServicesClient() {
@@ -81,18 +79,13 @@ export default function ServicesClient() {
   const work = asArray<Item>(t.raw("work.items"));
   const fields = asArray<Field>(t.raw("fields.items"));
 
-  const [workIdx, setWorkIdx] = useState(0);
   const [fieldIdx, setFieldIdx] = useState<number | null>(null);
-  const workBtns = useRef<(HTMLButtonElement | null)[]>([]);
   const fieldBtns = useRef<(HTMLButtonElement | null)[]>([]);
-  const auto = useAutoOpen(() => setFieldIdx((v) => (v === null ? 0 : v)));
-  const chooseField = (i: number) => { auto.stop(); setFieldIdx((v) => (v === i ? null : i)); };
+  const fieldsTitle = t("fields.title");
+  const cut = fieldsTitle.indexOf(" ");
+  const hint = useHint();
+  const chooseField = (i: number) => { hint.stop(); setFieldIdx((v) => (v === i ? null : i)); };
 
-  const onWorkKey = (e: KeyboardEvent, i: number) => {
-    const n = keyNav(e, i, work.length, false);
-    if (n === undefined) return;
-    e.preventDefault(); setWorkIdx(n); workBtns.current[n]?.focus();
-  };
   const onFieldKey = (e: KeyboardEvent, i: number) => {
     const n = keyNav(e, i, fields.length, true);
     if (n === undefined) return;
@@ -129,61 +122,40 @@ export default function ServicesClient() {
         </div>
       </section>
 
-      {/* So arbeite ich: Auswahl links, erklärender Text daneben, Würfel klein rechts unten; nur der Text wechselt */}
-      <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
-        <div className="bt-work-inner">
-          <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
-          <div className="bt-work-tabs" role="group" aria-label={t("work.label")}>
-            {work.map((w, i) => (
-              <button
-                key={i}
-                ref={(b) => { workBtns.current[i] = b; }}
-                type="button"
-                className="bt-work-tab"
-                id={`bt-work-tab-${i}`}
-                aria-expanded={workIdx === i}
-                aria-controls={`bt-work-panel-${i}`}
-                onClick={() => setWorkIdx(i)}
-                onKeyDown={(e) => onWorkKey(e, i)}
-              >
-                {w.title}
-              </button>
-            ))}
+      {/* So arbeite ich und Beratungsfelder: eine gemeinsame hellgraue Fläche ohne Grenze */}
+      <div className="bt-body">
+        <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
+          <div className="bt-work-inner">
+            <div>
+              <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
+              <ul className="bt-work-terms">
+                {work.map((w, i) => <li key={i}>{w.title}</li>)}
+              </ul>
+            </div>
+            <figure className="bt-work-visual">
+              {/* Standbild exakt auf #EAEBEC gesetzt, verlustfrei; ohne Bildoptimierung, damit kein Farbversatz zur Fläche entsteht */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/beratung-wuerfel.webp"
+                alt={t("work.visualAlt")}
+                width={BILD.w}
+                height={BILD.h}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
-          <div className="bt-work-context" aria-live="polite">
-            {work.map((w, i) => (
-              <p
-                key={i}
-                className="bt-work-panel"
-                id={`bt-work-panel-${i}`}
-                aria-labelledby={`bt-work-tab-${i}`}
-                data-active={workIdx === i}
-                aria-hidden={workIdx !== i}
-              >
-                {w.text}
-              </p>
-            ))}
-          </div>
-          <figure className="bt-work-visual">
-            {/* Standbild exakt auf #EAEBEC gesetzt, verlustfrei; ohne Bildoptimierung, damit kein Farbversatz zur Fläche entsteht */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/beratung-wuerfel.webp"
-              alt={t("work.visualAlt")}
-              width={BILD.w}
-              height={BILD.h}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </section>
+        </section>
 
-      {/* Beratungsschwerpunkte als typografische Auswahl */}
-      <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
-        <div className="bt-fields-inner">
-          <h2 className="bt-fields-lead" id="bt-fields-title">{t("fields.title")}</h2>
-          <div className="bt-poster" role="group" aria-labelledby="bt-fields-title" ref={auto.ref}>
+        {/* Beratungsfelder: Kupferüberschrift links, fünf große Begriffe rechts */}
+        <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
+          <div className="bt-fields-inner">
+            <h2 className="bt-fields-lead" id="bt-fields-title">
+              {cut > 0
+                ? <><span>{fieldsTitle.slice(0, cut)}</span> <span>{fieldsTitle.slice(cut + 1)}</span></>
+                : fieldsTitle}
+            </h2>
+          <div className="bt-poster" role="group" aria-labelledby="bt-fields-title" ref={hint.ref}>
             {fields.map((f, i) => {
               const open = fieldIdx === i;
               return (
@@ -200,7 +172,7 @@ export default function ServicesClient() {
                       onKeyDown={(e) => onFieldKey(e, i)}
                     >
                       <span>{f.a} <i>&amp;</i> {f.b}</span>
-                      <span className="bt-toggle" aria-hidden="true" />
+                      <span className={i === 0 && hint.hint ? "bt-toggle hint" : "bt-toggle"} aria-hidden="true" />
                     </button>
                   </div>
                   <div
@@ -223,6 +195,8 @@ export default function ServicesClient() {
           </div>
         </div>
       </section>
+
+      </div>
 
       {/* Gesprächsanfrage */}
       <section className="bt-contact" id="kontakt" aria-labelledby="bt-contact-title">

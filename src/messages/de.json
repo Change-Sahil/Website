@@ -251,7 +251,7 @@
       "work": {
         "title": "So arbeite ich.",
         "label": "Arbeitsweise erkunden",
-        "visualAlt": "Vier lose platzierte Würfel aus Petrolglas, Rauchglas und Kupfer.",
+        "visualAlt": "Locker verteilte Glas- und Kupferwürfel.",
         "items": [
           {
             "title": "Hinterfragen",
@@ -272,14 +272,14 @@
         ]
       },
       "fields": {
-        "title": "Beratungsschwerpunkte",
+        "title": "Meine Beratungsfelder.",
         "label": "Beratungsschwerpunkt auswählen",
         "items": [
           {
             "a": "Prozesse",
             "b": "Leistung",
             "h1": "Woran ich arbeite",
-            "p1": "Produktivität und Qualität verbessern, Durchlaufzeiten und Bestände reduzieren, Arbeitsabläufe vereinfachen. Je nach Aufgabe mit Lean, Six Sigma, REFA oder Automatisierung.",
+            "p1": "Produktivität und Qualität verbessern, Durchlaufzeiten und Bestände reduzieren. Je nach Aufgabe mit Lean, Six Sigma, REFA oder Automatisierung.",
             "h2": "Aus eigener Praxis",
             "p2": "Wertstromoptimierung, Reduzierung von Rüst- und Stillstandszeiten, Automatisierung von Teilen der Produktion und der Qualitätskontrolle."
           },
@@ -287,23 +287,23 @@
             "a": "Wachstum",
             "b": "Strukturen",
             "h1": "Woran ich arbeite",
-            "p1": "Kapazitäten planen, Fertigungstiefe und Investitionen beurteilen, Produktions- und Standortstrukturen auf steigende Anforderungen ausrichten. Planung und Koordination mitentwickeln.",
+            "p1": "Kapazitäten planen, Fertigungstiefe und Investitionen beurteilen, Produktions- und Standortstrukturen auf Wachstum ausrichten.",
             "h2": "Aus eigener Praxis",
-            "p2": "Aufbau eines zusätzlichen Produktionsstandorts und einer eigenen Metallfertigung. Skalierung von Produktionskapazitäten innerhalb eines stark wachsenden Unternehmens."
+            "p2": "Aufbau eines zusätzlichen Produktionsstandorts und einer eigenen Metallfertigung. Skalierung von Produktionskapazitäten."
           },
           {
             "a": "Organisation",
             "b": "Strategie",
             "h1": "Woran ich arbeite",
-            "p1": "Aufbau- und Ablauforganisation überprüfen, Entscheidungswege und Verantwortlichkeiten neu ordnen, betriebliche Strategien entwickeln und Funktionen aufeinander abstimmen.",
+            "p1": "Organisationsstrukturen, Entscheidungswege und Verantwortlichkeiten neu ordnen. Betriebliche Strategien entwickeln und Funktionen abstimmen.",
             "h2": "Aus eigener Praxis",
-            "p2": "Neugestaltung einer Produktionsorganisation, standortübergreifende Standardisierung von Prozessen und Verantwortung für eine funktionsübergreifende Matrixorganisation."
+            "p2": "Neugestaltung einer Produktionsorganisation, standortübergreifende Prozessstandardisierung und Verantwortung für eine Matrixorganisation."
           },
           {
             "a": "Führung",
             "b": "Zusammenarbeit",
             "h1": "Woran ich arbeite",
-            "p1": "Führungsstrukturen untersuchen, Konflikte bearbeiten und die Zusammenarbeit zwischen Hierarchieebenen, Abteilungen oder Standorten verbessern.",
+            "p1": "Führungsstrukturen untersuchen, Konflikte bearbeiten und die Zusammenarbeit über Hierarchieebenen, Abteilungen und Standorte hinweg verbessern.",
             "h2": "Aus eigener Praxis",
             "p2": "Leitung von Fertigungsbereichen und Matrixorganisationen, Führungskräfteentwicklung sowie Konzeption, Durchführung und Umsetzung betrieblicher Verbesserungsworkshops."
           },
@@ -311,9 +311,9 @@
             "a": "Transformation",
             "b": "M&A",
             "h1": "Woran ich arbeite",
-            "p1": "Organisatorische Veränderungen gestalten und bei Unternehmenstransaktionen die Auswirkungen auf Identität, Kultur, Führung und Zusammenarbeit in allen M&A-Phasen berücksichtigen.",
+            "p1": "Organisatorische Veränderungen gestalten und bei M&A Auswirkungen auf Identität, Kultur, Führung und Zusammenarbeit berücksichtigen.",
             "h2": "Managementpraxis und Forschung",
-            "p2": "Erfahrung in der Neugestaltung betrieblicher Strukturen. Laufende Promotion zum Management von Unternehmensidentität und Unternehmenskultur bei M&A im deutschen Mittelstand."
+            "p2": "Neugestaltung betrieblicher Strukturen. Laufende Promotion zum Management von Unternehmensidentität und Unternehmenskultur bei M&A im deutschen Mittelstand."
           }
         ]
       },

@@ -4,18 +4,19 @@
 // Aufbau: Titel mit fünf Begriffen über dem Foto, drei Perspektiven auf Graphit,
 // „So arbeite ich“ mit Würfelstandbild auf Hellgrau, Beratungsschwerpunkte als
 // typografische Auswahl auf Graphit, Gesprächsanfrage.
-// Die vier Würfel stehen auf der Grenze zwischen Hellgrau und Graphit und gleiten beim Scrollen
-// ein Stück an ihr entlang. Schwerpunkte: Erklärung öffnet sich direkt unter dem gewählten Begriff.
+// „So arbeite ich“: Auswahl, Text und rechts ein ruhiges Stillleben aus vier Würfeln.
+// „Beratungsschwerpunkte“ steht in Kupfer über den großen Begriffen;
+// dort öffnet sich die Erklärung direkt unter dem gewählten Begriff.
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import "./beratung.css";
 
-/** Würfelbild auf der Sektionsgrenze: Pixelmaße und Lage der Kante (Anteil der Bildhöhe von oben). */
-const KANTE = { w: 1259, h: 510, kante: 0.3324 };
+/** Pixelmaße des Würfelbilds */
+const BILD = { w: 662, h: 545 };
 
 type Item = { title: string; text: string };
 type Field = { a: string; b: string; h1: string; p1: string; h2: string; p2: string };
@@ -33,48 +34,6 @@ function keyNav(e: KeyboardEvent, i: number, n: number, horizontal: boolean): nu
   if (e.key === "Home") return 0;
   if (e.key === "End") return n - 1;
   return undefined;
-}
-
-/** Würfel auf der Sektionsgrenze: waagerechte Verschiebung abhängig davon, wo die Grenze im
- * Fenster steht (unten: ganz rechts versetzt, obere Hälfte: Ruhelage). Weich nachgeführt, damit
- * auch ein gerastertes Mausrad keine Sprünge erzeugt; bei reduzierter Bewegung statisch. */
-function useCubeDrift() {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let cur = -1;
-    let raf = 0;
-    const target = () => {
-      const edge = el.getBoundingClientRect().bottom;      // Grenze zum Graphitabschnitt
-      const vh = window.innerHeight || 1;
-      return Math.min(1, Math.max(0, (vh - edge) / (vh * 0.55)));
-    };
-    const step = () => {
-      raf = 0;
-      if (reduce.matches) { el.style.setProperty("--cd", "1"); return; }
-      const t = target();
-      if (cur < 0) cur = t;
-      cur += (t - cur) * 0.1;
-      if (Math.abs(t - cur) < 0.0008) cur = t;
-      const e = cur < 0.5 ? 4 * cur * cur * cur : 1 - Math.pow(-2 * cur + 2, 3) / 2;
-      el.style.setProperty("--cd", e.toFixed(4));
-      if (cur !== t) raf = requestAnimationFrame(step);
-    };
-    const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
-    wake();
-    window.addEventListener("scroll", wake, { passive: true });
-    window.addEventListener("resize", wake);
-    reduce.addEventListener("change", wake);
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", wake);
-      window.removeEventListener("resize", wake);
-      reduce.removeEventListener("change", wake);
-    };
-  }, []);
-  return ref;
 }
 
 /** Schwerpunkte: einmal pro Seitenaufruf öffnet sich der erste Begriff von selbst, wenn die
@@ -126,7 +85,6 @@ export default function ServicesClient() {
   const [fieldIdx, setFieldIdx] = useState<number | null>(null);
   const workBtns = useRef<(HTMLButtonElement | null)[]>([]);
   const fieldBtns = useRef<(HTMLButtonElement | null)[]>([]);
-  const workRef = useCubeDrift();
   const auto = useAutoOpen(() => setFieldIdx((v) => (v === null ? 0 : v)));
   const chooseField = (i: number) => { auto.stop(); setFieldIdx((v) => (v === i ? null : i)); };
 
@@ -172,13 +130,7 @@ export default function ServicesClient() {
       </section>
 
       {/* So arbeite ich: Auswahl links, erklärender Text daneben, Würfel klein rechts unten; nur der Text wechselt */}
-      <section
-        className="bt-work"
-        id="arbeitsweise"
-        aria-labelledby="bt-work-title"
-        ref={workRef}
-        style={{ "--ar": (KANTE.h / KANTE.w).toFixed(4), "--kf": KANTE.kante } as CSSProperties}
-      >
+      <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
         <div className="bt-work-inner">
           <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
           <div className="bt-work-tabs" role="group" aria-label={t("work.label")}>
@@ -212,31 +164,31 @@ export default function ServicesClient() {
               </p>
             ))}
           </div>
+          <figure className="bt-work-visual">
+            {/* Standbild exakt auf #EAEBEC gesetzt, verlustfrei; ohne Bildoptimierung, damit kein Farbversatz zur Fläche entsteht */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/beratung-wuerfel.webp"
+              alt={t("work.visualAlt")}
+              width={BILD.w}
+              height={BILD.h}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
-        <figure className="bt-work-visual">
-          {/* Würfel mit transparentem Hintergrund: Wand oben (Hellgrau), Tisch unten (Graphit); Kante = Abschnittsgrenze */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/beratung-wuerfel-kante.webp"
-            alt={t("work.visualAlt")}
-            width={KANTE.w}
-            height={KANTE.h}
-            loading="lazy"
-            decoding="async"
-          />
-        </figure>
       </section>
 
       {/* Beratungsschwerpunkte als typografische Auswahl */}
       <section className="bt-fields" id="schwerpunkte" aria-labelledby="bt-fields-title">
         <div className="bt-fields-inner">
+          <h2 className="bt-fields-lead" id="bt-fields-title">{t("fields.title")}</h2>
           <div className="bt-poster" role="group" aria-labelledby="bt-fields-title" ref={auto.ref}>
             {fields.map((f, i) => {
               const open = fieldIdx === i;
               return (
                 <div key={i} className="bt-item" data-open={open}>
                   <div className="bt-row">
-                    {i === 0 && <h2 id="bt-fields-title">{t("fields.title")}</h2>}
                     <button
                       ref={(b) => { fieldBtns.current[i] = b; }}
                       type="button"

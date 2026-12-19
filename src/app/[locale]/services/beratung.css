@@ -32,12 +32,11 @@
 .pg-beratung .bt-expertise p{font-size:clamp(15px,1.10vw,17px);line-height:1.62;color:#e0e2e0;margin:0}
 
 /* ── So arbeite ich ─────────────────────────────────────────────────────────
- * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), rechts frei für die Würfel.
- * Die Würfel stehen auf der Grenze zum Graphitabschnitt: Bildkante = Abschnittsunterkante.
- * --cd (0 → 1) setzt das Skript beim Scrollen; ohne Skript und bei reduzierter Bewegung 1. */
-.pg-beratung .bt-work{--cd:1;--cw:clamp(380px,31vw,540px);--drift:140px;background:var(--surface);position:relative;z-index:2;color:var(--ink)}
-.pg-beratung .bt-work-inner{max-width:1680px;margin:auto;padding:76px var(--px) 84px;display:grid;
-  grid-template-columns:32fr 43fr 25fr;column-gap:var(--gap);grid-template-areas:'heading heading .' 'tabs text .';align-items:start}
+ * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), Würfel-Stillleben (25 %).
+ * Darunter, noch auf Hellgrau, die Überschrift der folgenden Schwerpunkte. */
+.pg-beratung .bt-work{background:var(--surface);color:var(--ink);display:flow-root}
+.pg-beratung .bt-work-inner{max-width:1680px;margin:auto;padding:76px var(--px) clamp(56px,5vw,80px);display:grid;
+  grid-template-columns:32fr 43fr 25fr;column-gap:var(--gap);grid-template-areas:'heading heading vis' 'tabs text vis';align-items:start}
 .pg-beratung h2.bt-work-title{grid-area:heading;font:400 clamp(45px,4.7vw,72px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 26px}
 .pg-beratung .bt-work-tabs{grid-area:tabs;display:grid;gap:4px}
 .pg-beratung .bt-work-tab{font:400 clamp(21px,1.8vw,28px)/1.20 Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#3d4444;display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 0;background:none;text-align:left;border:0;cursor:pointer}
@@ -50,18 +49,17 @@
 .pg-beratung .bt-work-context{grid-area:text;display:grid;padding-top:8px}
 .pg-beratung .bt-work-panel{grid-area:1/1;font-size:clamp(18px,1.45vw,22px);line-height:1.6;max-width:31em;color:var(--ink)}
 .pg-beratung .bt-work-panel[data-active=false]{visibility:hidden}
-/* Würfel: transparentes Bild, die Kante (bei --kf der Bildhöhe) liegt genau auf der Abschnittsgrenze */
-.pg-beratung .bt-work-visual{position:absolute;margin:0;width:var(--cw);pointer-events:none;
-  right:calc(max(0px,(100% - 1680px) / 2) + var(--px) - var(--cw) * .06);
-  bottom:calc(-1 * var(--cw) * var(--ar) * (1 - var(--kf)));
-  transform:translate3d(calc(var(--drift) * (1 - var(--cd))),0,0);will-change:transform}
+/* Würfel: ruhiges Stillleben rechts; Bild läuft zum Rand exakt in #EAEBEC aus, darf leicht über die Spalte hinausragen */
+.pg-beratung .bt-work-visual{grid-area:vis;align-self:start;justify-self:end;margin:-24px calc(-1 * var(--px) * .4) -40px 0;width:112%;max-width:440px}
 .pg-beratung .bt-work-visual img{display:block;width:100%;height:auto}
+/* Überschrift der Schwerpunkte: Georgia in Kupfer, an der linken Inhaltskante wie „So arbeite ich.“ */
+.pg-beratung h2.bt-fields-lead{margin:0 0 clamp(28px,2.8vw,46px);font:400 clamp(34px,3.3vw,52px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#c99572}
 
 /* ── Beratungsschwerpunkte ────────────────────────────────────────────────────
  * Fünf große Begriffe; die Erklärung öffnet sich direkt unter dem gewählten Begriff
  * (höchstens einer offen). Öffnen und Schließen laufen gleichzeitig über grid-template-rows. */
 .pg-beratung .bt-fields{background:var(--dark);color:#f5f5f3;display:flow-root;position:relative;z-index:1}
-.pg-beratung .bt-fields-inner{max-width:1680px;margin:auto;padding:72px var(--px) 64px}
+.pg-beratung .bt-fields-inner{max-width:1680px;margin:auto;padding:clamp(56px,5vw,80px) var(--px) 64px}
 .pg-beratung .bt-poster{--poster-font:clamp(35px,5.55vw,87px);--dur:.5s;--ease:cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;align-items:stretch;max-width:1400px;margin:0 auto}
 .pg-beratung .bt-item{margin-left:var(--indent,0%)}
 .pg-beratung .bt-item:nth-child(1){--indent:0%}
@@ -70,8 +68,6 @@
 .pg-beratung .bt-item:nth-child(4){--indent:7%}
 .pg-beratung .bt-item:nth-child(5){--indent:23%}
 .pg-beratung .bt-row{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:clamp(22px,2.6vw,46px)}
-/* kleine Überschrift rechts neben „Prozesse & Leistung“, auf der Grundlinie des Begriffs */
-.pg-beratung .bt-fields h2{order:2;margin:0;font:400 clamp(16px,1.3vw,20px)/1.3 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;color:#aeb6b3}
 .pg-beratung .bt-choice{font:400 var(--poster-font)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.048em;display:inline-flex;align-items:baseline;gap:.3em;padding:.045em 0 .11em;background:none;border:0;color:#e8e9e7;cursor:pointer;text-align:left;white-space:nowrap;position:relative;max-width:100%;
   transition:transform var(--dur) var(--ease),color .25s ease}
 .pg-beratung .bt-choice i{font-style:normal;color:inherit}
@@ -116,9 +112,9 @@
   .pg-beratung .bt-item:nth-child(4){--indent:5%}
 }
 @media(max-width:1120px){
-  /* Tablet: Auswahl | Text; die Würfel brauchen unten rechts etwas Luft über der Grenze */
-  .pg-beratung .bt-work{--cw:clamp(280px,36vw,340px);--drift:80px}
-  .pg-beratung .bt-work-inner{grid-template-columns:38fr 62fr;grid-template-areas:'heading .' 'tabs text';padding-bottom:calc(var(--cw) * var(--ar) * var(--kf) * .7 + 8px)}
+  /* Tablet: Auswahl | Text, Würfel darunter rechts */
+  .pg-beratung .bt-work-inner{grid-template-columns:38fr 62fr;grid-template-areas:'heading .' 'tabs text' 'vis vis'}
+  .pg-beratung .bt-work-visual{width:min(44%,330px);margin:-40px calc(-1 * var(--px) * .3) -30px 0;align-self:end}
   .pg-beratung h2.bt-work-title{font-size:48px}
 }
 @media(max-width:1100px){
@@ -130,13 +126,13 @@
   .pg-beratung h1.bt-statement{font-size:clamp(60px,8.8vw,78px)}
   .pg-beratung .bt-portrait{width:67%}
   .pg-beratung .bt-expertise-inner{padding-top:70px;padding-bottom:48px}
-  .pg-beratung .bt-fields-inner{padding-top:64px;padding-bottom:48px}
+  .pg-beratung .bt-fields-inner{padding-top:56px;padding-bottom:48px}
   .pg-beratung .bt-poster{--poster-font:clamp(30px,5.8vw,52px)}
   .pg-beratung .bt-contact-inner{gap:24px}
 }
 @media(min-width:601px) and (max-width:900px){
   /* Tablet hochkant: Überschrift einzeilig in der etwas breiteren linken Fläche */
-  .pg-beratung .bt-work-inner{grid-template-columns:44fr 56fr;grid-template-areas:'heading heading' 'tabs text'}
+  .pg-beratung .bt-work-inner{grid-template-columns:44fr 56fr;grid-template-areas:'heading heading' 'tabs text' 'vis vis'}
   .pg-beratung h2.bt-work-title{font-size:44px;white-space:nowrap}
   .pg-beratung .bt-work-tab{font-size:20px}
   .pg-beratung .bt-portrait{bottom:-32px}
@@ -155,14 +151,14 @@
   .pg-beratung .bt-expertise h3{margin:0 0 5px;font-size:26px}
   .pg-beratung .bt-expertise p{font-size:15px;line-height:1.55}
   .pg-beratung .bt-work-tab{font-size:23px;padding:8px 0}
-  .pg-beratung .bt-work{--cw:min(80vw,330px);--drift:44px}
-  .pg-beratung .bt-work-inner{grid-template-columns:1fr;grid-template-areas:'heading' 'tabs' 'text';padding:40px 23px calc(var(--cw) * var(--ar) * var(--kf) * .55 + 8px)}
+  .pg-beratung .bt-work-inner{grid-template-columns:1fr;grid-template-areas:'heading' 'tabs' 'text' 'vis';padding:40px 23px 0}
+  .pg-beratung .bt-work-visual{width:60%;margin:-34px -8px -20px 0}
+  .pg-beratung h2.bt-fields-lead{font-size:32px;margin-bottom:20px}
+  .pg-beratung .bt-work-inner{padding-bottom:46px}
   .pg-beratung h2.bt-work-title{font-size:40px;margin:0 0 10px}
   .pg-beratung .bt-work-context{padding-top:16px}
   .pg-beratung .bt-work-panel{font-size:17px;line-height:1.58}
-  .pg-beratung .bt-fields-inner{padding:56px 23px 42px}
-  /* Überschrift auf dem Handy über dem ersten Begriff */
-  .pg-beratung .bt-fields h2{order:-1;flex-basis:100%;margin:0 0 6px;font-size:16px}
+  .pg-beratung .bt-fields-inner{padding:44px 23px 42px}
   .pg-beratung .bt-poster{--poster-font:clamp(26px,7.4vw,39px)}
   .pg-beratung .bt-item{margin-left:min(var(--indent),6%)}
   .pg-beratung .bt-item:nth-child(2){--indent:7%}
@@ -179,7 +175,6 @@
   .pg-beratung .bt-contact-action p{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
-  .pg-beratung .bt-work{--cd:1 !important}
   .pg-beratung .bt-choice,.pg-beratung .bt-choice>span:first-child::after,.pg-beratung .bt-toggle,.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after,
   .pg-beratung .bt-drawer,.pg-beratung .bt-item[data-open=true] .bt-drawer,.pg-beratung .bt-cta{transition:none}
 }

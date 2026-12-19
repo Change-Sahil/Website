@@ -321,8 +321,10 @@
       },
       "contact": {
         "title": "Was steht bei\nIhnen an?",
-        "text": "Schildern Sie mir, was sich in Ihrem Unternehmen verändern soll.",
-        "cta": "Gespräch anfragen"
+        "text": "In einem ersten Gespräch klären wir, wo ich Sie unterstützen kann.",
+        "cta": "Gespräch anfragen",
+        "interimText": "Sie benötigen operative Führungsverantwortung auf Zeit?",
+        "interimLink": "Interim Management"
       }
     }
   },

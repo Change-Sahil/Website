@@ -112,6 +112,13 @@
 .pg-beratung .bt-cta{display:inline-flex;gap:42px;justify-content:space-between;align-items:center;background:var(--petrol);color:#fff;text-decoration:none;padding:14px 19px;font-size:16px;transition:background .2s}
 .pg-beratung .bt-cta:hover{background:#003e42}
 .pg-beratung .bt-cta:focus-visible{outline:2px solid var(--petrol);outline-offset:5px}
+/* Button über die ganze Spaltenbreite; darunter der Interim-Hinweis als Textlink */
+.pg-beratung .bt-contact-action .bt-cta{display:flex;width:100%;padding:17px 20px}
+.pg-beratung .bt-contact-action p.bt-contact-alt{margin:30px 0 8px;font-size:15px;line-height:1.5;color:#4f5656}
+.pg-beratung .bt-contact-link{display:inline-flex;gap:12px;align-items:baseline;color:var(--petrol);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg-beratung .bt-contact-link span{text-decoration:none}
+.pg-beratung .bt-contact-link:hover{color:#003e42}
+.pg-beratung .bt-contact-link:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
 
 /* ── Breakpoints wie im Entwurf ─────────────────────────────────────────────── */
 @media(max-width:1120px){

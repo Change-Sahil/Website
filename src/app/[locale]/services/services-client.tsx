@@ -213,6 +213,11 @@ export default function ServicesClient() {
             <Link href={`/${locale}/contact`} className="bt-cta">
               {t("contact.cta")} <span aria-hidden="true">↗</span>
             </Link>
+            {/* zweite, leisere Möglichkeit: Querverweis auf Interim Management */}
+            <p className="bt-contact-alt">{t("contact.interimText")}</p>
+            <Link href={`/${locale}/interim-management`} className="bt-contact-link">
+              {t("contact.interimLink")} <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>

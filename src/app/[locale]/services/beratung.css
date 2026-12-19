@@ -56,8 +56,8 @@
 .pg-beratung .bt-fields{background:var(--surface);color:var(--ink)}
 /* linke Spalte so hoch wie die geschlossene Begriffsliste; Würfel schließen unten mit dem letzten Begriff ab
  * und bleiben beim Aufklappen eines Feldes stehen */
-.pg-beratung .bt-fields-head{display:flex;flex-direction:column;min-height:calc(6.47 * var(--poster-font))}
-.pg-beratung .bt-fields-visual{margin:auto 0 0 -7%;padding-top:clamp(24px,2.5vw,44px);width:calc(4.6 * var(--poster-font));max-width:112%}
+.pg-beratung .bt-fields-head{display:flex;flex-direction:column;min-height:calc(7.57 * var(--poster-font))}
+.pg-beratung .bt-fields-visual{margin:auto 0 0 -7%;padding-top:clamp(24px,2.5vw,44px);width:calc(5.3 * var(--poster-font));max-width:112%}
 /* Standbild liegt exakt auf #EAEBEC; darken hält die Bildkante unsichtbar */
 .pg-beratung .bt-fields-visual img{display:block;width:100%;height:auto;mix-blend-mode:darken}
 
@@ -69,7 +69,8 @@
 .pg-beratung .bt-fields-head h2.bt-fields-lead{margin-bottom:12px}
 .pg-beratung .bt-fields-hint{margin:0;font-size:14px;line-height:1.4;color:#5b6262;letter-spacing:.01em}
 .pg-beratung .bt-fields-inner{--poster-font:clamp(38px,4.4vw,72px)}
-.pg-beratung .bt-poster{--dur:.36s;--ease:ease;display:grid;min-width:0}
+/* Begriffe etwa eine Zeile tiefer und leicht nach rechts versetzt: Diagonale von der Überschrift zu den Feldern */
+.pg-beratung .bt-poster{margin-top:calc(1.1 * var(--poster-font));padding-left:6%;--dur:.36s;--ease:ease;display:grid;min-width:0}
 .pg-beratung .bt-item{--indent:0%;min-width:0}
 .pg-beratung .bt-item:nth-child(2){--indent:8%}
 .pg-beratung .bt-item:nth-child(3){--indent:2%}
@@ -163,12 +164,15 @@
   .pg-beratung .bt-method-terms li::before,.pg-beratung .bt-method-terms li+li::before{content:'';flex:0 0 6px;min-width:0;height:6px;margin:0 .55em 0 0;border-radius:50%;background:#c08a63}
 }
 @media(max-width:850px){
-  .pg-beratung .bt-fields-inner{grid-template-columns:1fr;row-gap:28px;padding-top:64px}
+  .pg-beratung .bt-fields-inner{grid-template-columns:1fr;row-gap:28px;padding-top:48px}
   /* gestapelt: Überschrift und Hinweis links, Würfel klein rechts daneben; spart Höhe */
   .pg-beratung .bt-fields-head{min-height:0;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:1fr auto;column-gap:16px}
   .pg-beratung .bt-fields-head h2.bt-fields-lead{align-self:end;overflow-wrap:normal;hyphens:manual}
   .pg-beratung .bt-fields-head>*:not(figure){grid-column:1}
-  .pg-beratung .bt-fields-visual{grid-column:2;grid-row:1/span 2;margin:0 -4% 0 0;width:104%;max-width:300px;justify-self:end;align-self:end}
+  .pg-beratung .bt-fields-visual{grid-column:2;grid-row:1/span 2;margin:0 -4% 0 0;width:104%;max-width:180px;justify-self:end;align-self:end}
+  .pg-beratung .bt-poster{margin-top:0;padding-left:0}
+  /* Überschrift zweizeilig wie am Handy, damit sie neben den Würfeln etwa gleich hoch steht */
+  .pg-beratung .bt-fields-head .bt-fields-lead span{display:block}
   .pg-beratung h2.bt-fields-lead{font-size:34px;margin:0}
   .pg-beratung .bt-fields-lead span{display:inline}
   .pg-beratung .bt-fields-inner{--poster-font:clamp(31px,5.9vw,55px)}

@@ -7,9 +7,7 @@
 .pg-beratung{
   --surface:#EAEBEC;--ink:#171717;--petrol:#005D63;--dark:#171919;
   --px:clamp(24px,5.2vw,87.36px);
-  /* Übergang Graphit → Hellgrau: wie weit die linke und die rechte Fläche in Ruhelage in den
-   * Graphitabschnitt hineinragen; Abstand der Spalten in „So arbeite ich“ */
-  --rl:170px;--rr:70px;--gap:clamp(28px,3.4vw,64px);
+  --gap:clamp(28px,3.4vw,64px);overflow-x:clip;   /* clip: gleitende Würfel erzeugen keinen Querlauf */
   font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--ink)
 }
 .pg-beratung button{font:inherit;color:inherit}
@@ -28,28 +26,20 @@
 /* ── Drei Perspektiven ──────────────────────────────────────────────────────── */
 .pg-beratung .bt-expertise{background:var(--dark);color:#f5f5f3}
 /* etwas breiter und weiter auseinander; unten Platz für die hineinragende hellgraue Fläche */
-.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:100px var(--px) calc(57px + var(--rl));display:grid;grid-template-columns:1.13fr 1fr 1fr 1.12fr;gap:clamp(24px,4.6vw,104px);align-items:start}
+.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:100px var(--px) 57px;display:grid;grid-template-columns:1.13fr 1fr 1fr 1.12fr;gap:clamp(24px,4.6vw,104px);align-items:start}
 .pg-beratung .bt-expertise h2{font:400 clamp(38px,3.45vw,55px)/1.04 Georgia,'Times New Roman',serif;letter-spacing:-.04em;margin:0;color:#f5f5f3}
 .pg-beratung .bt-expertise h3{font:400 clamp(25px,2.1vw,33px)/1.18 Georgia,'Times New Roman',serif;color:#9ad5d5;letter-spacing:-.025em;margin:2px 0 12px}
 .pg-beratung .bt-expertise p{font-size:clamp(15px,1.10vw,17px);line-height:1.62;color:#e0e2e0;margin:0}
 
 /* ── So arbeite ich ─────────────────────────────────────────────────────────
- * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), Würfel klein rechts unten (25 %).
- * Die hellgraue Fläche ist zweiteilig: links (unter Überschrift und Auswahl) ragt sie --rl,
- * rechts --rr in den Graphitabschnitt. Die Verläufe --e-* (0 → 1) setzt das Skript beim Scrollen
- * zeitlich versetzt; ohne Skript und bei reduzierter Bewegung gilt die Ruhelage (1). */
-.pg-beratung .bt-work{
-  --e-l:1;--e-r:1;--e-h:1;--e-t:1;--e-x:1;--e-v:1;
-  /* Grenze der beiden Flächenteile: Mitte zwischen Auswahl und Text */
-  --bx:calc(max(0px,(100% - 1680px) / 2) + var(--px) + (min(100%,1680px) - 2 * var(--px) - 2 * var(--gap)) * .32 + var(--gap) / 2);
-  position:relative;z-index:1;color:var(--ink);display:flow-root}   /* flow-root: negativer Innenrand verschmilzt nicht mit dem Abschnitt */
-.pg-beratung .bt-work::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--rl));bottom:0;background:var(--surface);z-index:-1;
-  clip-path:polygon(0 calc(var(--rl) * (1 - var(--e-l))),var(--bx) calc(var(--rl) * (1 - var(--e-l))),var(--bx) calc(var(--rl) - var(--rr) * var(--e-r)),100% calc(var(--rl) - var(--rr) * var(--e-r)),100% 100%,0 100%)}
-.pg-beratung .bt-work-inner{max-width:1680px;margin:calc(-1 * var(--rl)) auto 0;padding:40px var(--px) 64px;display:grid;
-  grid-template-columns:32fr 43fr 25fr;column-gap:var(--gap);grid-template-areas:'heading . .' 'tabs text vis';align-items:start}
-.pg-beratung h2.bt-work-title{grid-area:heading;font:400 clamp(45px,4.7vw,72px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 26px;
-  transform:translate3d(0,calc(var(--rl) * (1 - var(--e-h))),0)}
-.pg-beratung .bt-work-tabs{grid-area:tabs;display:grid;gap:4px;transform:translate3d(0,calc(var(--rl) * (1 - var(--e-t))),0)}
+ * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), rechts frei für die Würfel.
+ * Die Würfel stehen auf der Grenze zum Graphitabschnitt: Bildkante = Abschnittsunterkante.
+ * --cd (0 → 1) setzt das Skript beim Scrollen; ohne Skript und bei reduzierter Bewegung 1. */
+.pg-beratung .bt-work{--cd:1;--cw:clamp(380px,31vw,540px);--drift:140px;background:var(--surface);position:relative;z-index:2;color:var(--ink)}
+.pg-beratung .bt-work-inner{max-width:1680px;margin:auto;padding:76px var(--px) 84px;display:grid;
+  grid-template-columns:32fr 43fr 25fr;column-gap:var(--gap);grid-template-areas:'heading heading .' 'tabs text .';align-items:start}
+.pg-beratung h2.bt-work-title{grid-area:heading;font:400 clamp(45px,4.7vw,72px)/1.03 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 26px}
+.pg-beratung .bt-work-tabs{grid-area:tabs;display:grid;gap:4px}
 .pg-beratung .bt-work-tab{font:400 clamp(21px,1.8vw,28px)/1.20 Georgia,'Times New Roman',serif;letter-spacing:-.02em;color:#3d4444;display:flex;align-items:baseline;gap:10px;width:100%;padding:8px 0;background:none;text-align:left;border:0;cursor:pointer}
 .pg-beratung .bt-work-tab::before{content:'';display:block;width:17px;height:2px;flex-shrink:0;background:transparent;transform:translateY(-5px)}
 .pg-beratung .bt-work-tab[aria-expanded=true]{color:var(--petrol)}
@@ -57,45 +47,55 @@
 .pg-beratung .bt-work-tab:hover{color:var(--petrol)}
 .pg-beratung .bt-work-tab:focus-visible{outline:2px solid var(--petrol);outline-offset:3px}
 /* alle Texte liegen übereinander; der längste bestimmt die Höhe -> kein Springen */
-.pg-beratung .bt-work-context{grid-area:text;display:grid;padding-top:8px;transform:translate3d(0,calc(var(--rl) * (1 - var(--e-x))),0)}
+.pg-beratung .bt-work-context{grid-area:text;display:grid;padding-top:8px}
 .pg-beratung .bt-work-panel{grid-area:1/1;font-size:clamp(18px,1.45vw,22px);line-height:1.6;max-width:31em;color:var(--ink)}
 .pg-beratung .bt-work-panel[data-active=false]{visibility:hidden}
-/* Würfel: kleines Motiv rechts unten, darf leicht in den Seitenrand auslaufen */
-.pg-beratung .bt-work-visual{grid-area:vis;align-self:end;margin:0;width:116%;transform:translate3d(0,calc((var(--rl) + 40px) * (1 - var(--e-v))),0)}
-.pg-beratung .bt-work-visual img{display:block;width:100%;height:auto;
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);
-  mask-composite:intersect}
+/* Würfel: transparentes Bild, die Kante (bei --kf der Bildhöhe) liegt genau auf der Abschnittsgrenze */
+.pg-beratung .bt-work-visual{position:absolute;margin:0;width:var(--cw);pointer-events:none;
+  right:calc(max(0px,(100% - 1680px) / 2) + var(--px) - var(--cw) * .06);
+  bottom:calc(-1 * var(--cw) * var(--ar) * (1 - var(--kf)));
+  transform:translate3d(calc(var(--drift) * (1 - var(--cd))),0,0);will-change:transform}
+.pg-beratung .bt-work-visual img{display:block;width:100%;height:auto}
 
-/* ── Beratungsschwerpunkte ──────────────────────────────────────────────────── */
-.pg-beratung .bt-fields{background:var(--dark);color:#f5f5f3;display:flow-root;position:relative}
-.pg-beratung .bt-fields-inner{max-width:1680px;margin:auto;padding:64px var(--px) 57px}
-.pg-beratung .bt-fields h2{display:block;max-width:1400px;margin:0 auto 6px;font:400 clamp(18px,1.66vw,25px)/1.25 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;color:#dce1df}
-.pg-beratung .bt-poster{--poster-font:clamp(35px,5.55vw,87px);display:flex;flex-direction:column;align-items:flex-start;gap:0;max-width:1400px;margin:0 auto}
-.pg-beratung .bt-choice{font:400 var(--poster-font)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.048em;display:inline-flex;align-items:baseline;gap:.22em;padding:.045em 0 .11em;background:none;border:0;color:#e8e9e7;cursor:pointer;text-align:left;white-space:nowrap;position:relative;max-width:100%;margin-left:var(--indent,0%);transition:margin-left .38s cubic-bezier(.22,.7,.25,1),color .25s ease}
-.pg-beratung .bt-choice:nth-child(1){--indent:0%}
-.pg-beratung .bt-choice:nth-child(2){--indent:12%}
-.pg-beratung .bt-choice:nth-child(3){--indent:3.5%}
-.pg-beratung .bt-choice:nth-child(4){--indent:7%}
-.pg-beratung .bt-choice:nth-child(5){--indent:23%}
+/* ── Beratungsschwerpunkte ────────────────────────────────────────────────────
+ * Fünf große Begriffe; die Erklärung öffnet sich direkt unter dem gewählten Begriff
+ * (höchstens einer offen). Öffnen und Schließen laufen gleichzeitig über grid-template-rows. */
+.pg-beratung .bt-fields{background:var(--dark);color:#f5f5f3;display:flow-root;position:relative;z-index:1}
+.pg-beratung .bt-fields-inner{max-width:1680px;margin:auto;padding:72px var(--px) 64px}
+.pg-beratung .bt-poster{--poster-font:clamp(35px,5.55vw,87px);--dur:.5s;--ease:cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column;align-items:stretch;max-width:1400px;margin:0 auto}
+.pg-beratung .bt-item{margin-left:var(--indent,0%)}
+.pg-beratung .bt-item:nth-child(1){--indent:0%}
+.pg-beratung .bt-item:nth-child(2){--indent:12%}
+.pg-beratung .bt-item:nth-child(3){--indent:3.5%}
+.pg-beratung .bt-item:nth-child(4){--indent:7%}
+.pg-beratung .bt-item:nth-child(5){--indent:23%}
+.pg-beratung .bt-row{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:clamp(22px,2.6vw,46px)}
+/* kleine Überschrift rechts neben „Prozesse & Leistung“, auf der Grundlinie des Begriffs */
+.pg-beratung .bt-fields h2{order:2;margin:0;font:400 clamp(16px,1.3vw,20px)/1.3 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;color:#aeb6b3}
+.pg-beratung .bt-choice{font:400 var(--poster-font)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.048em;display:inline-flex;align-items:baseline;gap:.3em;padding:.045em 0 .11em;background:none;border:0;color:#e8e9e7;cursor:pointer;text-align:left;white-space:nowrap;position:relative;max-width:100%;
+  transition:transform var(--dur) var(--ease),color .25s ease}
 .pg-beratung .bt-choice i{font-style:normal;color:inherit}
 .pg-beratung .bt-choice>span:first-child{position:relative;min-width:0}
-.pg-beratung .bt-choice>span:first-child::after{content:'';position:absolute;bottom:-.045em;left:0;width:100%;height:2px;background:#be8865;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
-.pg-beratung .bt-choice[aria-expanded=true]{color:#8ed0d1;margin-left:calc(var(--indent,0%) + 1.8%)}
+.pg-beratung .bt-choice>span:first-child::after{content:'';position:absolute;bottom:-.045em;left:0;width:100%;height:2px;background:#be8865;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.pg-beratung .bt-choice[aria-expanded=true]{color:#8ed0d1;transform:translateX(.32em)}
 .pg-beratung .bt-choice[aria-expanded=true]>span:first-child::after{transform:scaleX(1)}
-.pg-beratung .bt-arrow{font:400 .38em/1 var(--font-inter),Inter,Arial,sans-serif;opacity:0;transform:translate(-3px,3px);color:#bf906f;transition:opacity .2s,transform .25s;flex:0 0 auto}
 .pg-beratung .bt-choice:hover{color:#8ed0d1}
-.pg-beratung .bt-choice:hover .bt-arrow,.pg-beratung .bt-choice[aria-expanded=true] .bt-arrow{opacity:1;transform:translate(0,0)}
 .pg-beratung .bt-choice:focus-visible{outline:2px solid #8ed0d1;outline-offset:5px}
-/* Platz für den längsten Inhalt reservieren, damit die Auswahl den Seitenrhythmus nicht verschiebt */
-.pg-beratung .bt-detail{display:grid;margin:34px 0 0 auto;max-width:1040px;width:86%;border-top:1px solid #646c69;padding-top:21px}
-.pg-beratung .bt-panel{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,85px)}
-.pg-beratung .bt-panel[data-active=true]{animation:bt-field-in .28s ease both}
-.pg-beratung .bt-panel[data-active=false]{visibility:hidden;pointer-events:none}
-.pg-beratung .bt-panel h3{margin:0 0 7px;font:500 13px/1.5 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;color:#c7a48a}
-.pg-beratung .bt-panel p{margin:0;font:400 clamp(15px,1.22vw,18px)/1.6 var(--font-inter),Inter,Arial,sans-serif;color:#e1e4e2;max-width:505px}
-@keyframes bt-field-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* Öffnen/Schließen: feines Kupferkreuz, geöffnet ein Strich; geschlossen gedämpft, aber sichtbar */
+.pg-beratung .bt-toggle{position:relative;flex:0 0 auto;width:.24em;height:.24em;align-self:center;margin-top:.06em;opacity:.6;transition:opacity .2s ease,transform var(--dur) var(--ease)}
+.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after{content:'';position:absolute;left:0;top:50%;width:100%;height:2px;margin-top:-1px;background:#c08f6c;transition:transform var(--dur) var(--ease)}
+.pg-beratung .bt-toggle::after{transform:rotate(90deg)}
+.pg-beratung .bt-choice:hover .bt-toggle,.pg-beratung .bt-choice:focus-visible .bt-toggle{opacity:1}
+.pg-beratung .bt-choice[aria-expanded=true] .bt-toggle{opacity:1;transform:rotate(180deg)}
+.pg-beratung .bt-choice[aria-expanded=true] .bt-toggle::after{transform:rotate(180deg)}
+.pg-beratung .bt-drawer{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;
+  transition:grid-template-rows var(--dur) var(--ease),opacity .3s ease,visibility 0s linear var(--dur)}
+.pg-beratung .bt-item[data-open=true] .bt-drawer{grid-template-rows:1fr;opacity:1;visibility:visible;
+  transition:grid-template-rows var(--dur) var(--ease),opacity .4s ease .08s,visibility 0s}
+.pg-beratung .bt-drawer-in{min-height:0;overflow:hidden}
+.pg-beratung .bt-panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,72px);max-width:1040px;padding:18px 0 34px .32em}
+.pg-beratung .bt-panel h3{margin:0 0 8px;font:500 13px/1.5 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:0;color:#c7a48a}
+.pg-beratung .bt-panel p{margin:0;font:400 clamp(16px,1.3vw,19px)/1.62 var(--font-inter),Inter,Arial,sans-serif;color:#e1e4e2;max-width:32em}
 
 /* ── Gesprächsanfrage ───────────────────────────────────────────────────────── */
 .pg-beratung .bt-contact{background:#fff;position:relative;color:var(--ink)}
@@ -113,16 +113,13 @@
   .pg-beratung .bt-expertise-inner{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:25px;padding-top:91px}
   .pg-beratung .bt-expertise h2{grid-column:1/-1;font-size:43px}
   .pg-beratung .bt-poster{--poster-font:clamp(32px,5.6vw,62px)}
-  .pg-beratung .bt-choice:nth-child(4){--indent:5%}
-  .pg-beratung .bt-detail{width:94%}
+  .pg-beratung .bt-item:nth-child(4){--indent:5%}
 }
 @media(max-width:1120px){
-  /* Tablet: Auswahl | Text, Würfel klein darunter rechts */
-  .pg-beratung{--rl:120px;--rr:48px}
-  .pg-beratung .bt-work{--bx:calc(var(--px) + (100% - 2 * var(--px) - var(--gap)) * .38 + var(--gap) / 2)}
-  .pg-beratung .bt-work-inner{grid-template-columns:38fr 62fr;grid-template-areas:'heading .' 'tabs text' '. vis';padding-bottom:48px}
+  /* Tablet: Auswahl | Text; die Würfel brauchen unten rechts etwas Luft über der Grenze */
+  .pg-beratung .bt-work{--cw:clamp(280px,36vw,340px);--drift:80px}
+  .pg-beratung .bt-work-inner{grid-template-columns:38fr 62fr;grid-template-areas:'heading .' 'tabs text';padding-bottom:calc(var(--cw) * var(--ar) * var(--kf) * .7 + 8px)}
   .pg-beratung h2.bt-work-title{font-size:48px}
-  .pg-beratung .bt-work-visual{width:min(64%,330px);justify-self:end;margin-top:4px}
 }
 @media(max-width:1100px){
   .pg-beratung h1.bt-statement{font-size:clamp(68px,8.2vw,91px)}
@@ -132,23 +129,19 @@
   .pg-beratung .bt-composition{min-height:460px}
   .pg-beratung h1.bt-statement{font-size:clamp(60px,8.8vw,78px)}
   .pg-beratung .bt-portrait{width:67%}
-  .pg-beratung .bt-expertise-inner{padding-top:70px;padding-bottom:calc(48px + var(--rl))}
-  .pg-beratung .bt-fields-inner{padding-top:56px;padding-bottom:48px}
+  .pg-beratung .bt-expertise-inner{padding-top:70px;padding-bottom:48px}
+  .pg-beratung .bt-fields-inner{padding-top:64px;padding-bottom:48px}
   .pg-beratung .bt-poster{--poster-font:clamp(30px,5.8vw,52px)}
-  .pg-beratung .bt-detail{width:100%;margin-top:27px}
   .pg-beratung .bt-contact-inner{gap:24px}
 }
 @media(min-width:601px) and (max-width:900px){
   /* Tablet hochkant: Überschrift einzeilig in der etwas breiteren linken Fläche */
-  .pg-beratung .bt-work{--bx:max(52%,calc(var(--px) + 330px))}
-  .pg-beratung .bt-work-inner{grid-template-columns:44fr 56fr;grid-template-areas:'heading heading' 'tabs text' '. vis'}
+  .pg-beratung .bt-work-inner{grid-template-columns:44fr 56fr;grid-template-areas:'heading heading' 'tabs text'}
   .pg-beratung h2.bt-work-title{font-size:44px;white-space:nowrap}
   .pg-beratung .bt-work-tab{font-size:20px}
   .pg-beratung .bt-portrait{bottom:-32px}
 }
 @media(max-width:600px){
-  /* auf dem Handy dezenter */
-  .pg-beratung{--rl:88px;--rr:34px}
   .pg-beratung .bt-hero{background:linear-gradient(to bottom,var(--surface) calc(100% - 19px),var(--dark) calc(100% - 19px))}
   .pg-beratung .bt-composition{min-height:0;display:block;padding:18px 0 0}
   .pg-beratung .bt-portrait{position:relative;top:auto;bottom:auto;right:auto;margin-left:auto;width:89%;aspect-ratio:1.2}
@@ -157,37 +150,36 @@
   .pg-beratung .bt-statement span{padding-right:.2em}
   .pg-beratung .bt-statement span:nth-child(2){margin-left:.65em}
   .pg-beratung .bt-statement span:nth-child(4){margin-left:.82em}
-  .pg-beratung .bt-expertise-inner{padding:42px 23px calc(42px + var(--rl));grid-template-columns:1fr;gap:19px}
+  .pg-beratung .bt-expertise-inner{padding:42px 23px 42px;grid-template-columns:1fr;gap:19px}
   .pg-beratung .bt-expertise h2{font-size:39px;margin-bottom:4px}
   .pg-beratung .bt-expertise h3{margin:0 0 5px;font-size:26px}
   .pg-beratung .bt-expertise p{font-size:15px;line-height:1.55}
   .pg-beratung .bt-work-tab{font-size:23px;padding:8px 0}
-  .pg-beratung .bt-work{--bx:74%}
-  .pg-beratung .bt-work-inner{grid-template-columns:1fr;grid-template-areas:'heading' 'tabs' 'text' 'vis';padding:22px 23px 36px}
+  .pg-beratung .bt-work{--cw:min(80vw,330px);--drift:44px}
+  .pg-beratung .bt-work-inner{grid-template-columns:1fr;grid-template-areas:'heading' 'tabs' 'text';padding:40px 23px calc(var(--cw) * var(--ar) * var(--kf) * .55 + 8px)}
   .pg-beratung h2.bt-work-title{font-size:40px;margin:0 0 10px}
   .pg-beratung .bt-work-context{padding-top:16px}
   .pg-beratung .bt-work-panel{font-size:17px;line-height:1.58}
-  .pg-beratung .bt-work-visual{width:66%;margin-top:6px}
-  .pg-beratung .bt-fields-inner{padding:44px 23px 42px}
-  .pg-beratung .bt-fields h2{margin:0 0 8px;font-size:17px}
-  .pg-beratung .bt-poster{--poster-font:clamp(24px,7vw,39px);gap:6px}
-  /* Breite unabhängig von der Auswahl, damit das Einrücken keinen Zeilenumbruch auslöst */
-  .pg-beratung .bt-choice{white-space:normal;line-height:1.08;padding-block:6px 8px;max-width:calc(100% - min(var(--indent),6%) - 1%);margin-left:min(var(--indent),6%)}
-  .pg-beratung .bt-choice:nth-child(2){--indent:7%}
-  .pg-beratung .bt-choice:nth-child(5){--indent:4%}
-  .pg-beratung .bt-choice[aria-expanded=true]{margin-left:calc(min(var(--indent),6%) + 1%)}
+  .pg-beratung .bt-fields-inner{padding:56px 23px 42px}
+  /* Überschrift auf dem Handy über dem ersten Begriff */
+  .pg-beratung .bt-fields h2{order:-1;flex-basis:100%;margin:0 0 6px;font-size:16px}
+  .pg-beratung .bt-poster{--poster-font:clamp(26px,7.4vw,39px)}
+  .pg-beratung .bt-item{margin-left:min(var(--indent),6%)}
+  .pg-beratung .bt-item:nth-child(2){--indent:7%}
+  .pg-beratung .bt-item:nth-child(5){--indent:4%}
+  .pg-beratung .bt-choice{white-space:normal;padding-block:7px 9px;max-width:calc(100% - .4em)}
+  .pg-beratung .bt-choice[aria-expanded=true]{transform:translateX(.25em)}
   .pg-beratung .bt-choice>span:first-child::after{bottom:-4px}
-  .pg-beratung .bt-arrow{font-size:.46em}
-  .pg-beratung .bt-detail{margin-top:27px;padding-top:18px}
-  .pg-beratung .bt-panel{grid-template-columns:1fr;gap:18px}
-  .pg-beratung .bt-panel p{font-size:15px;line-height:1.56}
+  .pg-beratung .bt-toggle{width:.32em;height:.32em}
+  .pg-beratung .bt-panel{grid-template-columns:1fr;gap:16px;padding:10px 0 24px .25em}
+  .pg-beratung .bt-panel p{font-size:16px;line-height:1.58}
   .pg-beratung .bt-contact-inner{grid-template-columns:1fr;gap:10px;padding:52px 23px 35px}
   .pg-beratung .bt-contact h2{font-size:49px}
   .pg-beratung .bt-contact-action{padding-top:10px}
   .pg-beratung .bt-contact-action p{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){
-  .pg-beratung .bt-work{--e-l:1 !important;--e-r:1 !important;--e-h:1 !important;--e-t:1 !important;--e-x:1 !important;--e-v:1 !important}
-  .pg-beratung .bt-choice,.pg-beratung .bt-choice>span:first-child::after,.pg-beratung .bt-arrow,.pg-beratung .bt-cta{transition:none}
-  .pg-beratung .bt-panel[data-active=true]{animation:none}
+  .pg-beratung .bt-work{--cd:1 !important}
+  .pg-beratung .bt-choice,.pg-beratung .bt-choice>span:first-child::after,.pg-beratung .bt-toggle,.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after,
+  .pg-beratung .bt-drawer,.pg-beratung .bt-item[data-open=true] .bt-drawer,.pg-beratung .bt-cta{transition:none}
 }

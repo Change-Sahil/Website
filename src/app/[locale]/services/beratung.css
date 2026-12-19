@@ -31,10 +31,12 @@
 .pg-beratung .bt-expertise{background:var(--dark);color:#f5f5f3}
 /* etwas breiter und weiter auseinander; unten Platz für die hineinragende hellgraue Fläche */
 /* Überschrift einzeilig über drei gleich breiten Spalten; oben Platz für das hineinragende Foto */
-.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:clamp(96px,7.4vw,118px) var(--px) clamp(56px,5vw,80px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,5vw,96px);align-items:start}
+.pg-beratung .bt-expertise-inner{max-width:1840px;margin:auto;padding:clamp(96px,7.4vw,118px) var(--px) clamp(56px,5vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.18fr);column-gap:clamp(28px,5vw,96px);align-items:start}
 .pg-beratung .bt-expertise h2{grid-column:1/-1;font:400 clamp(34px,3.2vw,50px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em;margin:0 0 clamp(30px,3vw,50px);color:#f5f5f3}
 .pg-beratung .bt-expertise h3{font:400 clamp(25px,2.1vw,33px)/1.18 Georgia,'Times New Roman',serif;color:#9ad5d5;letter-spacing:-.025em;margin:2px 0 12px}
 .pg-beratung .bt-expertise p{font-size:clamp(15px,1.10vw,17px);line-height:1.62;color:#e0e2e0;margin:0;max-width:24em}
+/* dritte Spalte etwas breiter, damit „Psychologie“ dreizeilig bleibt */
+.pg-beratung .bt-expertise-inner>div:last-child p{max-width:28em}
 
 /* ── So arbeite ich ─────────────────────────────────────────────────────────
  * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), Würfel-Stillleben (25 %).
@@ -44,7 +46,7 @@
  * „So arbeite ich.“: vier ruhige Begriffe, rechts das gestreute Würfelstillleben. */
 .pg-beratung .bt-body{background:var(--surface);color:var(--ink);position:relative;isolation:isolate}
 /* Höhenlinien liegen hinter allem und laufen über die Ränder; über Text per Maske im SVG stark gedämpft */
-.pg-beratung .bt-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;user-select:none}
+.pg-beratung .bt-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 .pg-beratung .bt-work-inner{max-width:1680px;margin:auto;padding:clamp(62px,6.1vw,104px) var(--px) clamp(65px,6.5vw,112px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);align-items:center;gap:clamp(20px,4vw,70px)}
 .pg-beratung h2.bt-work-title{font:400 clamp(42px,4.2vw,69px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 30px}
 .pg-beratung .bt-work-terms{margin:0;padding:0;list-style:none;font:400 clamp(29px,3.15vw,50px)/1.22 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#363b3b}
@@ -72,15 +74,13 @@
 .pg-beratung .bt-choice>span:first-child{min-width:0}
 .pg-beratung .bt-term{background:linear-gradient(#946344,#946344) no-repeat 0 92%/0% 1.5px;transition:background-size .45s cubic-bezier(.3,.7,.2,1),color .3s ease;padding-bottom:.08em}
 .pg-beratung .bt-choice[aria-expanded=true],.pg-beratung .bt-choice:hover,.pg-beratung .bt-choice:focus-visible{color:var(--petrol)}
-/* Plus in Graphit, wird mit dem Begriff Petrol; Kupfer bleibt Überschrift und Unterstreichung vorbehalten */
-.pg-beratung .bt-toggle{transition:color .3s ease}
-.pg-beratung .bt-choice[aria-expanded=true] .bt-toggle,.pg-beratung .bt-choice:hover .bt-toggle,.pg-beratung .bt-choice:focus-visible .bt-toggle,.pg-beratung .bt-choice[data-hint] .bt-toggle{color:var(--petrol)}
+/* Zeichen nur am geöffneten Feld: ein Minus in Petrol zum Schließen; geschlossen kein Zeichen (Platz bleibt reserviert) */
+.pg-beratung .bt-toggle{opacity:0;transition:opacity .3s ease}
+.pg-beratung .bt-choice[aria-expanded=true] .bt-toggle{opacity:1;color:var(--petrol)}
 .pg-beratung .bt-choice[aria-expanded=true] .bt-term,.pg-beratung .bt-choice:hover .bt-term,.pg-beratung .bt-choice:focus-visible .bt-term{background-size:100% 1.5px}
 /* einmaliger Hinweis am ersten Begriff, ca. 2,6 s: aufleuchten, Linie wächst, Plus dreht, weich zurück */
 .pg-beratung .bt-choice[data-hint] .bt-term{animation:bt-hint-term 2.6s ease both}
-.pg-beratung .bt-choice[data-hint] .bt-toggle{animation:bt-hint-plus 2.6s cubic-bezier(.45,0,.25,1) both}
 @keyframes bt-hint-term{0%{color:var(--ink);background-size:0% 1.5px}25%,68%{color:var(--petrol);background-size:100% 1.5px}100%{color:var(--ink);background-size:0% 1.5px;background-position:100% 92%}}
-@keyframes bt-hint-plus{0%,100%{transform:translateY(-.05em) rotate(0)}25%,68%{transform:translateY(-.05em) rotate(45deg)}}
 .pg-beratung .bt-choice:focus-visible{outline:2px solid var(--petrol);outline-offset:5px}
 .pg-beratung .bt-toggle{flex:0 0 .66em;width:.66em;height:.66em;position:relative;color:#4a5050;display:inline-block;transform:translateY(-.05em)}
 .pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after{content:'';position:absolute;left:50%;top:50%;height:2.5px;width:.36em;background:currentColor;transform:translate(-50%,-50%);transition:transform .28s,opacity .28s}
@@ -186,5 +186,6 @@
 @media(prefers-reduced-motion:reduce){
   .pg-beratung .bt-choice,.pg-beratung .bt-toggle::before,.pg-beratung .bt-toggle::after,.pg-beratung .bt-drawer,.pg-beratung .bt-item[data-open=true] .bt-drawer,.pg-beratung .bt-cta{transition:none}
   .pg-beratung .bt-term{transition:none}
-  .pg-beratung .bt-choice[data-hint] .bt-term,.pg-beratung .bt-choice[data-hint] .bt-toggle{animation:none}
+  .pg-beratung .bt-choice[data-hint] .bt-term{animation:none}
+  .pg-beratung .bt-toggle{transition:none}
 }

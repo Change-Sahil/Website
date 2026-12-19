@@ -13,6 +13,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import "./beratung.css";
+import { initBeratungLines } from "./beratung-lines";
 
 /** Pixelmaße des Würfelbilds */
 const BILD = { w: 662, h: 545 };
@@ -36,7 +37,7 @@ function keyNav(e: KeyboardEvent, i: number, n: number, horizontal: boolean): nu
 }
 
 /** Hinweis: Ist das erste Beratungsfeld etwa 1,5 Sekunden vollständig im Blick, leuchtet der
- * ganze Begriff kurz in Petrol auf, die Kupferlinie zieht sich darunter, das Plus dreht sich;
+ * ganze Begriff kurz in Petrol auf und die Kupferlinie zieht sich darunter;
  * danach geht alles weich zurück. Einmal pro Seitenaufruf, nie bei reduzierter Bewegung,
  * und sofort beendet, sobald jemand selbst ein Feld wählt. Öffnet nichts. */
 function useHint() {
@@ -88,6 +89,12 @@ export default function ServicesClient() {
   const fieldsTitle = t("fields.title");
   const cut = fieldsTitle.indexOf(" ");
   const hint = useHint();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const linesRef = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (!bodyRef.current || !linesRef.current) return;
+    return initBeratungLines(bodyRef.current, linesRef.current);
+  }, []);
   const chooseField = (i: number) => { hint.stop(); setFieldIdx((v) => (v === i ? null : i)); };
 
   const onFieldKey = (e: KeyboardEvent, i: number) => {
@@ -133,13 +140,12 @@ export default function ServicesClient() {
       </section>
 
       {/* So arbeite ich und Beratungsfelder: eine gemeinsame hellgraue Fläche ohne Grenze */}
-      <div className="bt-body">
-        {/* feine Höhenlinien von den Würfeln durch den Freiraum nach links unten; rein dekorativ */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="bt-lines" src="/images/beratung-linien.svg" alt="" aria-hidden="true" />
+      <div className="bt-body" ref={bodyRef}>
+        {/* feine Höhenlinien von den Würfeln durch den Freiraum nach links unten; folgen der Maus, rein dekorativ */}
+        <canvas className="bt-lines" ref={linesRef} aria-hidden="true" />
         <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
           <div className="bt-work-inner">
-            <div>
+            <div className="bt-work-copy">
               <h2 id="bt-work-title" className="bt-work-title">{t("work.title")}</h2>
               <ul className="bt-work-terms">
                 {work.map((w, i) => <li key={i}>{w.title}</li>)}

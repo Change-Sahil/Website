@@ -36,15 +36,16 @@
 .pg-beratung .bt-expertise h3{font:400 clamp(25px,2.1vw,33px)/1.18 Georgia,'Times New Roman',serif;color:#9ad5d5;letter-spacing:-.025em;margin:2px 0 12px}
 .pg-beratung .bt-expertise p{font-size:clamp(15px,1.10vw,17px);line-height:1.62;color:#e0e2e0;margin:0;max-width:24em}
 /* dritte Spalte etwas breiter, damit „Psychologie“ dreizeilig bleibt */
-.pg-beratung .bt-expertise-inner>div:last-child p{max-width:28em}
+.pg-beratung .bt-expertise-inner>div:nth-of-type(3) p{max-width:28em}
 
 /* ── So arbeite ich ─────────────────────────────────────────────────────────
  * Drei Bereiche: Auswahl (32 %), erklärender Text (43 %), Würfel-Stillleben (25 %).
  * Darunter, noch auf Hellgrau, die Überschrift der folgenden Schwerpunkte. */
 /* Arbeitsweise am Ende der Graphitfläche: kleine Beschriftung, darunter vier Begriffe über die Breite,
  * dazwischen kupferne Punkte als Trenner (sie sitzen mittig in den gleich verteilten Zwischenräumen). */
-.pg-beratung .bt-method{grid-column:1/-1;margin-top:clamp(52px,5.2vw,88px)}
-.pg-beratung .bt-expertise h3.bt-method-label{font:500 13px/1.4 var(--font-inter),Inter,Arial,sans-serif;letter-spacing:.02em;color:#b9bebc;margin:0 0 14px}
+.pg-beratung .bt-method{grid-column:1/-1;margin-top:clamp(44px,4.4vw,72px);padding-top:clamp(30px,3vw,48px);border-top:1px solid rgba(192,138,99,.6)}
+/* Beschriftung nur für Screenreader; sichtbar trennt die feine Linie */
+.pg-beratung .bt-expertise h3.bt-method-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pg-beratung .bt-method-terms{margin:0;padding:0;list-style:none;display:flex;align-items:center;font:400 clamp(21px,2vw,34px)/1.2 Georgia,'Times New Roman',serif;letter-spacing:-.03em;color:#f5f5f3}
 .pg-beratung .bt-method-terms li{display:flex;align-items:center;white-space:nowrap}
 .pg-beratung .bt-method-terms li+li{flex:1 1 auto}
@@ -53,7 +54,10 @@
 /* ── Beratungsfelder ─────────────────────────────────────────────
  * Hellgrau; links Kupferüberschrift, Hinweis und das gestreute Würfelstillleben, rechts fünf große Begriffe. */
 .pg-beratung .bt-fields{background:var(--surface);color:var(--ink)}
-.pg-beratung .bt-fields-visual{margin:clamp(26px,3vw,56px) 0 0 -7%;width:112%;max-width:540px}
+/* linke Spalte so hoch wie die geschlossene Begriffsliste; Würfel schließen unten mit dem letzten Begriff ab
+ * und bleiben beim Aufklappen eines Feldes stehen */
+.pg-beratung .bt-fields-head{display:flex;flex-direction:column;min-height:calc(6.47 * var(--poster-font))}
+.pg-beratung .bt-fields-visual{margin:auto 0 0 -7%;padding-top:clamp(24px,2.5vw,44px);width:calc(4.6 * var(--poster-font));max-width:112%}
 /* Standbild liegt exakt auf #EAEBEC; darken hält die Bildkante unsichtbar */
 .pg-beratung .bt-fields-visual img{display:block;width:100%;height:auto;mix-blend-mode:darken}
 
@@ -64,7 +68,8 @@
 .pg-beratung .bt-fields-lead span{display:block}
 .pg-beratung .bt-fields-head h2.bt-fields-lead{margin-bottom:12px}
 .pg-beratung .bt-fields-hint{margin:0;font-size:14px;line-height:1.4;color:#5b6262;letter-spacing:.01em}
-.pg-beratung .bt-poster{--poster-font:clamp(38px,4.2vw,69px);--dur:.36s;--ease:ease;display:grid;min-width:0}
+.pg-beratung .bt-fields-inner{--poster-font:clamp(38px,4.4vw,72px)}
+.pg-beratung .bt-poster{--dur:.36s;--ease:ease;display:grid;min-width:0}
 .pg-beratung .bt-item{--indent:0%;min-width:0}
 .pg-beratung .bt-item:nth-child(2){--indent:8%}
 .pg-beratung .bt-item:nth-child(3){--indent:2%}
@@ -150,7 +155,7 @@
 @media(max-width:1120px){
   .pg-beratung .bt-fields-inner{grid-template-columns:minmax(0,.38fr) minmax(0,1fr);column-gap:24px}
   .pg-beratung h2.bt-fields-lead{font-size:clamp(23px,2.6vw,32px)}
-  .pg-beratung .bt-poster{--poster-font:clamp(31px,4.1vw,48px)}
+  .pg-beratung .bt-fields-inner{--poster-font:clamp(31px,4.1vw,48px)}
 }
 /* schmalere Breiten: Arbeitsweise als zwei Spalten, jeder Begriff mit kupfernem Punkt */
 @media(max-width:1000px){
@@ -160,13 +165,13 @@
 @media(max-width:850px){
   .pg-beratung .bt-fields-inner{grid-template-columns:1fr;row-gap:28px;padding-top:64px}
   /* gestapelt: Überschrift und Hinweis links, Würfel klein rechts daneben; spart Höhe */
-  .pg-beratung .bt-fields-head{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:1fr auto;column-gap:16px}
+  .pg-beratung .bt-fields-head{min-height:0;display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:1fr auto;column-gap:16px}
   .pg-beratung .bt-fields-head h2.bt-fields-lead{align-self:end;overflow-wrap:normal;hyphens:manual}
   .pg-beratung .bt-fields-head>*:not(figure){grid-column:1}
   .pg-beratung .bt-fields-visual{grid-column:2;grid-row:1/span 2;margin:0 -4% 0 0;width:104%;max-width:300px;justify-self:end;align-self:end}
   .pg-beratung h2.bt-fields-lead{font-size:34px;margin:0}
   .pg-beratung .bt-fields-lead span{display:inline}
-  .pg-beratung .bt-poster{--poster-font:clamp(31px,5.9vw,55px)}
+  .pg-beratung .bt-fields-inner{--poster-font:clamp(31px,5.9vw,55px)}
 }
 @media(max-width:600px){
   .pg-beratung .bt-fields-inner{row-gap:20px;padding:46px 23px 54px}
@@ -175,7 +180,8 @@
   .pg-beratung .bt-method{margin-top:36px}
   .pg-beratung .bt-method-terms{grid-template-columns:1fr;font-size:24px}
   .pg-beratung h2.bt-fields-lead{font-size:30px}
-  .pg-beratung .bt-poster{--poster-font:clamp(26px,7.6vw,43px);gap:3px}
+  .pg-beratung .bt-fields-inner{--poster-font:clamp(26px,7.6vw,43px)}
+  .pg-beratung .bt-poster{gap:3px}
   .pg-beratung .bt-item:nth-child(5){--indent:4%}
   .pg-beratung .bt-choice{line-height:1.12;padding:.12em 0 .13em;letter-spacing:-.045em}
   /* umbrechende Begriffe: Plus folgt dem letzten Wort statt am rechten Rand zu hängen */

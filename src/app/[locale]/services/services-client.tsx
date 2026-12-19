@@ -13,7 +13,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import "./beratung.css";
-import { initBeratungPfad } from "./beratung-pfad";
+import { initBeratungLines } from "./beratung-lines";
 
 /** Pixelmaße des Würfelbilds */
 const BILD = { w: 662, h: 545 };
@@ -90,10 +90,10 @@ export default function ServicesClient() {
   const cut = fieldsTitle.indexOf(" ");
   const hint = useHint();
   const bodyRef = useRef<HTMLDivElement>(null);
-  const linesRef = useRef<SVGSVGElement>(null);
+  const linesRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (!bodyRef.current || !linesRef.current) return;
-    return initBeratungPfad(bodyRef.current, linesRef.current);
+    return initBeratungLines(bodyRef.current, linesRef.current);
   }, []);
   const chooseField = (i: number) => { hint.stop(); setFieldIdx((v) => (v === i ? null : i)); };
 
@@ -141,11 +141,8 @@ export default function ServicesClient() {
 
       {/* So arbeite ich und Beratungsfelder: eine gemeinsame hellgraue Fläche ohne Grenze */}
       <div className="bt-body" ref={bodyRef}>
-        {/* eine feine Linie von den Würfeln zu den Beratungsfeldern; zeichnet sich beim Scrollen, rein dekorativ */}
-        <svg className="bt-lines" ref={linesRef} aria-hidden="true" focusable="false">
-          <path className="bt-path" />
-          <circle className="bt-dot" r="4" />
-        </svg>
+        {/* Linienband von den Würfeln durch den Freiraum nach links unten, verwandt mit der Welle der Startseite; rein dekorativ */}
+        <canvas className="bt-lines" ref={linesRef} aria-hidden="true" />
         <section className="bt-work" id="arbeitsweise" aria-labelledby="bt-work-title">
           <div className="bt-work-inner">
             <div className="bt-work-copy">

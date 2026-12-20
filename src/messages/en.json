@@ -653,8 +653,8 @@
     },
     "mandates": {
       "title": "Potential assignments.",
-      "lead": "Operational line management and",
-      "leadHi": "leadership of business transformation projects.",
+      "lead": "Operational line management",
+      "leadHi": "and leadership of business transformation projects.",
       "groups": [
         {
           "label": "Line management",
@@ -662,7 +662,7 @@
         },
         {
           "label": "Project and transformation leadership",
-          "roles": "Operational Excellence Manager · Head of Operational Excellence · Project and Programme Management · Transformation Leadership · Post-Merger Integration"
+          "roles": "Manager / Head of Operational Excellence · Project and Programme Management · Transformation Leadership · Post-Merger Integration"
         }
       ],
       "profile": {

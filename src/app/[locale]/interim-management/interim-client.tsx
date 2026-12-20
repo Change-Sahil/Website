@@ -190,20 +190,22 @@ export default function InterimClient({ profile }: { profile: Profile }) {
               {groups.map((g) => (
                 <div key={g.label}>
                   <dt>{g.label}</dt>
-                  <dd>{g.roles}</dd>
+                  <dd>
+                    {/* Umbrüche nur zwischen den Rollen, nie innerhalb einer Bezeichnung */}
+                    {g.roles.split(" · ").map((rolle, i, alle) => (
+                      <span key={rolle}>
+                        {i > 0 && " "}
+                        <span className="im-role">{i < alle.length - 1 ? `${rolle} ·` : rolle}</span>
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
             {/* Profile in beiden Sprachen; die Fassung der Seitensprache steht vorn */}
             {profilLinks.length > 0 && (
               <div className="im-profile">
-                <p className="im-profile-label">
-                  <svg className="im-profile-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true" focusable="false">
-                    <path d="M1.5 1.5h8l5 5v12h-13z M9.5 1.5v5h5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                    <path d="M8 9v6 M5.5 12.5 8 15l2.5-2.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                  {t("mandates.profile.label")}
-                </p>
+                <p className="im-profile-label">{t("mandates.profile.label")}</p>
                 <p className="im-profile-links">
                   {profilLinks.map((p, i) => (
                     <span key={p.lang}>

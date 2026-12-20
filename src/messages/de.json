@@ -796,8 +796,8 @@
     },
     "mandates": {
       "title": "Mögliche Mandate.",
-      "lead": "Operative Linienverantwortung und",
-      "leadHi": "Leitung betrieblicher Veränderungsprojekte.",
+      "lead": "Operative Linienverantwortung",
+      "leadHi": "und Leitung betrieblicher Veränderungsprojekte.",
       "groups": [
         {
           "label": "Linienverantwortung",
@@ -805,7 +805,7 @@
         },
         {
           "label": "Projekt- und Veränderungsverantwortung",
-          "roles": "Operational Excellence Manager · Head of Operational Excellence · Projekt- und Programmleitung · Transformationsleitung · Post-Merger-Integration"
+          "roles": "Manager / Head of Operational Excellence · Projekt- und Programmleitung · Transformationsleitung · Post-Merger-Integration"
         }
       ],
       "profile": {

@@ -191,3 +191,13 @@
 @media(prefers-reduced-motion:reduce){
   .pg-about .ab-cta,.pg-about .ab-progress,.pg-about .ab-year,.pg-about .ab-degree,.pg-about .ab-dot::before,.pg-about .ab-dot::after,.pg-about .ab-edu-panel{transition:none}
 }
+
+/* Desktop: Forschung beginnt auf Höhe der Überschrift, damit unter dem Zeitstrahl kein Leerraum entsteht */
+@media (min-width:1051px){
+  .pg-about .ab-education .ab-inner{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);column-gap:7%;align-items:start}
+  .pg-about .ab-education h2{grid-column:1;grid-row:1}
+  .pg-about .ab-edu-content{display:contents}
+  .pg-about .ab-journey{grid-column:1;grid-row:2}
+  .pg-about .ab-research{grid-column:2;grid-row:1 / span 2;padding-top:6px}
+  .pg-about .ab-edu-footer{grid-column:1 / -1;grid-row:3}
+}

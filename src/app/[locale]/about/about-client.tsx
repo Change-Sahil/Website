@@ -85,7 +85,7 @@ export default function AboutClient() {
       {/* Ausbildung links, laufende Forschung rechts */}
       <section className="ab-education" aria-labelledby="ab-education-title">
         <div className="ab-inner">
-          <div>
+          <div className="ab-education-main">
             <h2 id="ab-education-title">{t("education.title")}</h2>
             <ul className="ab-education-list">
               {education.map((item) => (

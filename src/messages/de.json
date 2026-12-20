@@ -444,29 +444,39 @@
     },
     "education": {
       "title": "Ausbildung und Forschung.",
+      "stationsLabel": "Ausbildungsabschlüsse",
+      "detailsFor": "Details zu {year}, {text}",
       "items": [
         {
           "year": "2006",
-          "text": "Industriemechaniker (IHK)"
+          "text": "Industriemechaniker (IHK)",
+          "place": "Berufsbegleitende Ausbildung · 2004–2006"
         },
         {
           "year": "2010",
-          "text": "Staatlich geprüfter Techniker Maschinentechnik"
+          "text": "Staatlich geprüfter Techniker Maschinentechnik",
+          "place": "Technische Schule Aalen · 2008–2010 · Vollzeit mit paralleler Teilzeitbeschäftigung",
+          "topic": "Technikerarbeit: Entwicklung einer automatischen Kugelbefülleinheit mit Ablängen und Prüfen für Kugellager"
         },
         {
           "year": "2015",
           "text": "B.A. Betriebswirtschaftslehre",
-          "detail": "Vertiefung: Personal und Organisation"
+          "detail": "Personal und Organisation",
+          "place": "Hochschule Aalen · 2011–2015 · berufsbegleitendes Studium",
+          "topic": "Bachelorarbeit: Standortübergreifender Prozess- und Kostenvergleich zweier Fertigungen in der optischen Industrie"
         },
         {
           "year": "2018",
           "text": "M.Sc. Wirtschaftspsychologie",
-          "detail": "Vertiefung: Organisationsgestaltung"
+          "detail": "Organisationsgestaltung",
+          "place": "FOM Hochschule · 2015–2018 · berufsbegleitendes Studium",
+          "topic": "Masterarbeit: Kontraproduktives Verhalten am Arbeitsplatz – Welche Faktoren beeinflussen die Reaktion von Zeugen?"
         }
       ],
+      "researchSince": "Seit 2021",
       "researchTitle": "Woran ich aktuell forsche.",
       "degree": "Doctor of Business Administration (DBA), laufend",
-      "university": "Middlesex University London · seit 2021",
+      "university": "Middlesex University London · berufsbegleitend",
       "research": "Im Rahmen meiner Promotion entwickle ich ein Modell für das Management von Unternehmenskultur und Unternehmensidentität über alle Phasen von Mergers & Acquisitions im Mittelstand hinweg.",
       "speaking": "Vorträge & Lehre",
       "languagesLabel": "Sprachen",

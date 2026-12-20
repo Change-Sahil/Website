@@ -8,6 +8,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import EducationJourney, { type Station } from "./education-journey";
 import "./about.css";
 
 const LINKEDIN = "https://www.linkedin.com/in/seref-sahil-78304aa4/";
@@ -17,7 +18,6 @@ function asArray<T = unknown>(value: unknown): T[] {
 }
 
 type Voice = { quote: string; role: string; context: string };
-type EducationItem = { year: string; text: string; detail?: string };
 
 export default function AboutClient() {
   const locale = useLocale();
@@ -26,7 +26,7 @@ export default function AboutClient() {
 
   const backgroundTitle = asArray<string>(t.raw("background.title"));
   const backgroundTexts = asArray<string>(t.raw("background.texts"));
-  const education = asArray<EducationItem>(t.raw("education.items"));
+  const education = asArray<Station>(t.raw("education.items"));
   const voices = asArray<Voice>(t.raw("voices.items"));
 
   return (
@@ -82,32 +82,27 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* Ausbildung links, laufende Forschung rechts */}
+      {/* Bildungsweg als interaktives Band, laufende Forschung rechts */}
       <section className="ab-education" aria-labelledby="ab-education-title">
         <div className="ab-inner">
-          <div className="ab-education-main">
-            <h2 id="ab-education-title">{t("education.title")}</h2>
-            <ul className="ab-education-list">
-              {education.map((item) => (
-                <li key={item.year}>
-                  <span>{item.year}</span>
-                  <div>
-                    <p>{item.text}</p>
-                    {item.detail && <p className="ab-education-detail">{item.detail}</p>}
-                  </div>
-                </li>
-              ))}
-            </ul>
+          <h2 id="ab-education-title">{t("education.title")}</h2>
+          <div className="ab-edu-content">
+            <EducationJourney
+              stations={education}
+              label={t("education.stationsLabel")}
+              detailLabel={(st) => t("education.detailsFor", { year: st.year, text: st.text })}
+            />
+            <article className="ab-research" aria-labelledby="ab-research-title">
+              <p className="ab-research-since">{t("education.researchSince")}</p>
+              <h3 id="ab-research-title">{t("education.researchTitle")}</h3>
+              <p className="ab-degree">{t("education.degree")}</p>
+              <p className="ab-university">{t("education.university")}</p>
+              <p className="ab-research-text">{t("education.research")}</p>
+              <Link className="ab-textlink" href={href("/speaking")}>
+                {t("education.speaking")} <span aria-hidden="true">↗</span>
+              </Link>
+            </article>
           </div>
-          <aside className="ab-research" aria-labelledby="ab-research-title">
-            <h3 id="ab-research-title">{t("education.researchTitle")}</h3>
-            <p className="ab-degree">{t("education.degree")}</p>
-            <p>{t("education.university")}</p>
-            <p>{t("education.research")}</p>
-            <Link className="ab-textlink" href={href("/speaking")}>
-              {t("education.speaking")} <span aria-hidden="true">↗</span>
-            </Link>
-          </aside>
           <p className="ab-languages">
             <span className="sr-only">{t("education.languagesLabel")}: </span>
             {t("education.languages")}

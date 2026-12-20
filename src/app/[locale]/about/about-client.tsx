@@ -94,6 +94,7 @@ export default function AboutClient() {
               <p className="ab-degree">{t("education.degree")}</p>
               <p className="ab-university">{t("education.university")}</p>
               <p className="ab-research-text">{t("education.research")}</p>
+              <p className="ab-research-text">{t("education.conference")}</p>
             </article>
           </div>
           <div className="ab-edu-footer">

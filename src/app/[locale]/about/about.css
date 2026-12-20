@@ -94,6 +94,7 @@
 .pg-about .ab-research .ab-degree{font-weight:600;font-size:17px;margin-bottom:11px}
 .pg-about .ab-university{font-size:16px;margin-bottom:16px}
 .pg-about .ab-research-text{max-width:510px;font-size:17px;line-height:1.5}
+.pg-about .ab-research-text+.ab-research-text{margin-top:19px}
 
 /* Abschluss der Sektion: Sprachen und Vorträge & Lehre */
 .pg-about .ab-edu-footer{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 32px;margin-top:clamp(28px,3vw,44px)}

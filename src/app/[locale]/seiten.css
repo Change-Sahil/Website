@@ -207,46 +207,8 @@
   .cw-page .ap-step-head{position:static}
 }
 
-/* ══ Über mich ══════════════════════════════════════════════════════════════ */
-.cw-page .ab-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--graphit);color:#e5e5e5;min-height:min(820px,calc(100svh - var(--cw-head,96px)))}
-.cw-page .ab-head-copy{padding:var(--pad-y) 5vw var(--pad-y) var(--pad-x);display:flex;flex-direction:column;justify-content:center}
-.cw-page .ab-head h1{color:#fff;font-size:clamp(40px,4.6vw,80px)}
-.cw-page .ab-intro{margin-top:clamp(32px,3.5vw,56px);max-width:520px;border-top:1px solid #3a3a3a;padding-top:28px}
-.cw-page .ab-intro p{font-size:clamp(17px,1.3vw,20px);line-height:1.6}
-.cw-page .ab-intro p+p{margin-top:1em;color:#bdbdbd}
-.cw-page .ab-head-photo{position:relative;min-height:420px;background:#2a2a2a}
-.cw-page .ab-head-photo img{object-fit:cover}
-.cw-page .ab-profile{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:7vw;align-items:start}
-.cw-page .ab-profile .statement{max-width:20ch}
-.cw-page .ab-profile-text{margin-top:32px}
-.cw-page .ab-basis{background:var(--grey);padding:clamp(28px,3vw,48px)}
-.cw-page .ab-basis-title{font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4;color:var(--petrol);margin-bottom:12px}
-.cw-page .ab-basis .rows{border-top-color:#bdbdbd}
-.cw-page .ab-basis .rows>li{font-size:16px;line-height:1.55;padding:16px 0;border-bottom-color:#bdbdbd}
-.cw-page .ab-basis .actions{margin-top:24px}
-.cw-page .ab-work>li{font-size:clamp(17px,1.3vw,19px);line-height:1.6;padding:26px 0}
+/* ══ Über mich: eigene Gestaltung in about/about.css (Entwurf A2) ══ */
 .cw-page .grey .rows,.cw-page .grey .rows>li{border-color:#bdbdbd}
-.cw-page .ab-practice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;border-top:2px solid var(--ink)}
-.cw-page .ab-practice article{padding-top:26px}
-.cw-page .ab-practice-n{display:block;font-family:Georgia,serif;font-size:clamp(40px,3.6vw,60px);line-height:1;color:var(--petrol);margin-bottom:20px;font-variant-numeric:lining-nums}
-.cw-page .ab-practice h3{font-size:clamp(21px,1.7vw,27px);line-height:1.2;margin-bottom:16px}
-.cw-page .ab-practice p{font-size:16px;line-height:1.6;color:var(--muted)}
-.cw-page .ab-quotes{display:grid;gap:0}
-.cw-page .ab-quotes figure{border-left:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:6vw;padding:clamp(32px,3.5vw,52px) 0;border-top:1px solid #3a3a3a;align-items:end}
-.cw-page .ab-quotes figure:nth-child(2){padding-left:8vw}
-.cw-page .ab-quotes blockquote{font-family:Georgia,serif;font-size:clamp(23px,2.2vw,36px);line-height:1.25;letter-spacing:-.02em;color:#fff;position:relative}
-.cw-page .ab-quotes figcaption b{display:block;font-size:15px;font-weight:600;color:var(--petrol-dl)}
-.cw-page .ab-quotes figcaption span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:#bdbdbd}
-.cw-page .ab-cta{padding-top:var(--pad-y)}
-@media(max-width:1100px){.cw-page .ab-practice{grid-template-columns:1fr;gap:0}.cw-page .ab-practice article{padding:26px 0;border-bottom:1px solid var(--line)}}
-@media(max-width:850px){
-  .cw-page .ab-head{grid-template-columns:1fr;min-height:0}
-  .cw-page .ab-head-photo{order:-1;min-height:0;aspect-ratio:5/4}
-  .cw-page .ab-head-copy{padding:48px var(--pad-x) 56px}
-  .cw-page .ab-profile{grid-template-columns:1fr;gap:44px}
-  .cw-page .ab-quotes figure{grid-template-columns:1fr;gap:18px}
-  .cw-page .ab-quotes figure:nth-child(2){padding-left:0}
-}
 
 /* ══ Vorträge & Lehre ═══════════════════════════════════════════════════════ */
 .cw-page .sp-head{position:relative;background:#0b0b0b;color:#fff;min-height:clamp(420px,46vw,720px);display:flex;align-items:flex-end;overflow:hidden}

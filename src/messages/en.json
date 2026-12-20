@@ -262,73 +262,81 @@
     }
   },
   "about": {
-    "title": "About me",
-    "heroTitle": "I know operations, leadership, and the pressure behind them.",
-    "heroSubtitle": "",
-    "heroImage": "/seref-sahil-change-werkstatt.jpg",
-    "heroImageAlt": "Seref Sahil",
-    "intro": [
-      "Not from workshops, but from production, responsibility, and leadership.",
-      "Today I work with leaders and organisations in industrial SMEs on exactly these points. Where implementation requires clarity, leadership, and commitment."
-    ],
-    "profileTitle": "Profile",
-    "profileText": "I don't come from consulting. I come from operational responsibility.\n\nProduction, leadership, cross-site management and restructuring under real pressure were my reality, long before it became consulting.\n\nThat is why I don't work with idealised organisational models, but with what actually happens in organisations: conflicting priorities, leadership friction, and decisions that lose their effect in day-to-day operations.",
-    "clarityText": "",
-    "bulletsEyebrow": "Foundation of my work",
-    "bullets": [
-      "From assembly line to cross-site divisional management: 25 years of operational reality from direct experience at every level",
-      "Mechanical engineering technician, business administrator and organisational psychologist: studied alongside practice, always close to operational reality",
-      "Ongoing doctorate on M&A integration and implementation",
-      "Multilingual collaboration in German, English, Turkish, Spanish, and Arabic"
-    ],
-    "linkedInLabel": "View LinkedIn profile",
-    "practiceEyebrow": "Project experience",
-    "practiceTitle": "Experience from practice",
-    "practiceIntro": "Situations and responsibilities that have shaped my perspective on leadership and implementation.",
-    "practiceItems": [
-      {
-        "title": "Embedding standards and efficiency in production without a method rollout",
-        "text": "Introduction and stabilization of efficient production and changeover processes, not as a method rollout, but as leadership work in day-to-day operations."
-      },
-      {
-        "title": "Clarifying leadership structures and responsibilities during ongoing operations",
-        "text": "Building cross-site leadership structures and clarifying responsibilities across functional boundaries during ongoing operations."
-      },
-      {
-        "title": "Stabilising leadership clarity and accountability through restructuring phases",
-        "text": "Support through restructuring phases with a focus on leadership clarity, communication, and the sustainable embedding of change in everyday work."
-      }
-    ],
-    "notForYouTitle": "What you won't get from me",
-    "notForYou": [
-      "Support that runs alongside the business instead of within it",
-      "External steering as a substitute for leadership responsibility",
-      "Concepts without shared decision-making work",
-      "Execution without clear assumption of responsibility"
-    ],
-    "testimonialsEyebrow": "What others say",
-    "testimonialsTitle": "Voices from collaboration",
-    "testimonialsIntro": "",
-    "testimonials": [
-      {
-        "quote": "High professional clarity, strong analytical judgment, and a valuable sparring partner for executive management.",
-        "role": "Executive management",
-        "context": "Medium-sized industrial company · Transformation and integration process"
-      },
-      {
-        "quote": "Strong focus on teamwork and the ability to sustainably increase organizational effectiveness through continuous improvement.",
-        "role": "HR leadership",
-        "context": "Manufacturing company · Lean & organizational development"
-      },
-      {
-        "quote": "Clear and consistent in difficult decision situations and trusted unreservedly by senior management.",
-        "role": "Division leadership & management",
-        "context": "Industrial company · Restructuring & leadership development"
-      }
-    ],
-    "cta": {
-      "kicker": "Next step",
-      "text": "Theory is good. Effective execution is better.\nIf you have a situation in which exactly that becomes decisive, let us talk."
+    "photoAlt": "Seref Sahil in an industrial building",
+    "hero": {
+      "name": "Seref Sahil.",
+      "statement": "What interests me is how companies",
+      "statementHi": "really work.",
+      "text": "What decisions mean for day-to-day work, how people work together, and why some changes in a business last while others quietly fade away."
+    },
+    "background": {
+      "title": [
+        "Working and",
+        "learning."
+      ],
+      "number": "25+",
+      "numberText": "years of industrial and management experience",
+      "lead": "My career began on the production floor. Alongside my job, I kept studying and gradually took on leadership responsibility.",
+      "texts": [
+        "As I became responsible for people, production areas and eventually several sites, the way I looked at companies changed too. Beyond the technical and commercial side, I became increasingly interested in how decisions are made, how people work together and how organisations develop.",
+        "These experiences are the foundation of my work today as a consultant and interim manager."
+      ],
+      "linkedIn": "Career history on LinkedIn"
+    },
+    "education": {
+      "title": "Education and research.",
+      "items": [
+        {
+          "year": "2006",
+          "text": "Industrial mechanic (IHK)"
+        },
+        {
+          "year": "2010",
+          "text": "State-certified technician, mechanical engineering"
+        },
+        {
+          "year": "2015",
+          "text": "B.A. Business Administration"
+        },
+        {
+          "year": "2018",
+          "text": "M.Sc. Business Psychology"
+        }
+      ],
+      "researchTitle": "What I am researching now.",
+      "degree": "Doctor of Business Administration (DBA), in progress",
+      "university": "Middlesex University London · since 2021",
+      "research": "As part of my doctoral research, I am developing a model for managing corporate culture and organizational identity throughout all phases of mergers and acquisitions in small and medium-sized enterprises.",
+      "speaking": "Speaking & Teaching",
+      "languagesLabel": "Languages",
+      "languages": "German (native) · English, Turkish (C1) · Arabic, Spanish (B2)"
+    },
+    "voices": {
+      "title": "What colleagues say.",
+      "items": [
+        {
+          "quote": "High professional clarity, strong analytical judgment, and a valuable sparring partner for executive management.",
+          "role": "Executive management",
+          "context": "Medium-sized industrial company · Transformation and integration process"
+        },
+        {
+          "quote": "Strong focus on teamwork and the ability to sustainably increase organizational effectiveness through continuous improvement.",
+          "role": "HR leadership",
+          "context": "Manufacturing company · Lean & organizational development"
+        },
+        {
+          "quote": "Clear and consistent in difficult decision situations and trusted unreservedly by senior management.",
+          "role": "Division leadership & management",
+          "context": "Industrial company · Restructuring & leadership development"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Let's get to know each other.",
+      "text": "Whether you need advice or interim leadership, a personal conversation is the best way to find out whether I am the right fit for the task.",
+      "cta": "Request a conversation",
+      "linkServices": "Consulting",
+      "linkInterim": "Interim Management"
     }
   },
   "speaking": {

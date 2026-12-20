@@ -1,13 +1,14 @@
 // src/app/[locale]/about/about-client.tsx
 //
-// Über mich in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
-// Aufbau: Titel auf Graphit mit randabfallendem Porträt, Profil mit Fundament,
-// Arbeitsweise, Praxiserfahrung, Stimmen auf Graphit, Gesprächsanfrage.
+// Über mich nach Entwurf A2 (Gestaltung C2): persönliche Vorstellung statt Lebenslauf.
+// Aufbau: Porträt mit versetzter Fläche und Name, Werdegang mit 25+, Ausbildung und
+// Forschung auf Hellgrau, Stimmen auf Graphit, Gesprächsanfrage mit zwei Querverweisen.
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import "./about.css";
 
 const LINKEDIN = "https://www.linkedin.com/in/seref-sahil-78304aa4/";
 
@@ -15,154 +16,138 @@ function asArray<T = unknown>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
-type PracticeItem = { title?: string; text?: string };
-type TestimonialItem = { quote?: string; role?: string; context?: string };
-
-const nr = (i: number) => String(i + 1).padStart(2, "0");
+type Voice = { quote: string; role: string; context: string };
+type EducationItem = { year: string; text: string };
 
 export default function AboutClient() {
   const locale = useLocale();
   const t = useTranslations("about");
-  const nav = useTranslations("nav");
+  const href = (path: string) => `/${locale}${path}`;
 
-  const bullets = asArray<string>(t.raw("bullets"));
-  const intro = asArray<string>(t.raw("intro"));
-  const practiceItems = asArray<PracticeItem>(t.raw("practiceItems"));
-  const testimonials = asArray<TestimonialItem>(t.raw("testimonials"));
-  const workStyle = asArray<string>(t.has("workStyle") ? t.raw("workStyle") : []);
-  const profile = t("profileText").split("\n\n");
-
-  const hasPractice = !!t("practiceTitle", { defaultValue: "" }) && practiceItems.length > 0;
-  const hasTestimonials = !!t("testimonialsTitle", { defaultValue: "" }) && testimonials.length > 0;
+  const backgroundTitle = asArray<string>(t.raw("background.title"));
+  const backgroundTexts = asArray<string>(t.raw("background.texts"));
+  const education = asArray<EducationItem>(t.raw("education.items"));
+  const voices = asArray<Voice>(t.raw("voices.items"));
 
   return (
     <div className="pg-about">
-      {/* Titel: Graphit links, Porträt rechts bis zum Rand */}
-      <section className="ab-head">
-        <div className="ab-head-copy">
-          <h1 className="mid">{t("heroTitle")}</h1>
-          <div className="ab-intro">
-            {intro.map((p, i) => (
-              <p key={i}>{p}</p>
+      {/* Porträt links auf versetzter hellgrauer Fläche, Name und Haltung rechts */}
+      <section className="ab-hero" aria-labelledby="ab-title">
+        <div className="ab-inner">
+          <div className="ab-portrait">
+            <Image
+              src="/images/seref-ueber-mich.webp"
+              alt={t("photoAlt")}
+              width={684}
+              height={855}
+              priority
+              unoptimized
+            />
+          </div>
+          <div className="ab-hero-copy">
+            <h1 id="ab-title">{t("hero.name")}</h1>
+            <p className="ab-statement">
+              {t("hero.statement")} <em>{t("hero.statementHi")}</em>
+            </p>
+            <p className="ab-hero-text">{t("hero.text")}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Werdegang ohne Stationenliste */}
+      <section className="ab-background" aria-labelledby="ab-background-title">
+        <div className="ab-inner">
+          <div className="ab-background-head">
+            <h2 id="ab-background-title">
+              {backgroundTitle.map((zeile, i) => (
+                <span key={zeile}>
+                  {i > 0 && " "}
+                  {zeile}
+                </span>
+              ))}
+            </h2>
+            <p className="ab-experience">
+              <strong>{t("background.number")}</strong> <span>{t("background.numberText")}</span>
+            </p>
+          </div>
+          <div className="ab-story">
+            <p className="ab-lead">{t("background.lead")}</p>
+            {backgroundTexts.map((text) => (
+              <p key={text}>{text}</p>
             ))}
+            <a className="ab-textlink" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+              {t("background.linkedIn")} <span aria-hidden="true">↗</span>
+            </a>
           </div>
-        </div>
-        <div className="ab-head-photo">
-          <Image
-            src="/Seref_about.png"
-            alt="Seref Sahil"
-            fill
-            priority
-            sizes="(max-width: 850px) 100vw, 50vw"
-            style={{ objectPosition: "38% 30%" }}
-          />
         </div>
       </section>
 
-      {/* Profil und Fundament */}
-      <section className="s">
-        <div className="ab-profile">
+      {/* Ausbildung links, laufende Forschung rechts */}
+      <section className="ab-education" aria-labelledby="ab-education-title">
+        <div className="ab-inner">
           <div>
-            <span className="kicker">Seref Sahil</span>
-            <p className="statement">{profile[0]}</p>
-            <div className="text ab-profile-text">
-              {profile.slice(1).map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
-            <div className="actions">
-              <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-                {t("linkedInLabel", { defaultValue: "LinkedIn-Profil ansehen" })} ↗
-              </a>
-            </div>
-          </div>
-          <aside className="ab-basis">
-            <h2 className="ab-basis-title">{t("bulletsEyebrow")}</h2>
-            <ul className="rows plain">
-              {bullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-            {t.has("speakingLink") && (
-              <div className="actions">
-                <Link className="link" href={`/${locale}/speaking`}>
-                  {t("speakingLink")} →
-                </Link>
-              </div>
-            )}
-          </aside>
-        </div>
-      </section>
-
-      {/* Wie ich arbeite */}
-      {workStyle.length > 0 && (
-        <section className="s grey">
-          <div className="split">
-            <h2 className="sticky">{t("workStyleTitle")}</h2>
-            <ol className="rows ab-work">
-              {workStyle.map((p, i) => (
-                <li key={i}>
-                  <span className="n">{nr(i)}</span>
-                  <span>{p}</span>
+            <h2 id="ab-education-title">{t("education.title")}</h2>
+            <ul className="ab-education-list">
+              {education.map((item) => (
+                <li key={item.year}>
+                  <span>{item.year}</span>
+                  <p>{item.text}</p>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
-        </section>
-      )}
+          <aside className="ab-research" aria-labelledby="ab-research-title">
+            <h3 id="ab-research-title">{t("education.researchTitle")}</h3>
+            <p className="ab-degree">{t("education.degree")}</p>
+            <p>{t("education.university")}</p>
+            <p>{t("education.research")}</p>
+            <Link className="ab-textlink" href={href("/speaking")}>
+              {t("education.speaking")} <span aria-hidden="true">↗</span>
+            </Link>
+          </aside>
+          <p className="ab-languages">
+            <span className="sr-only">{t("education.languagesLabel")}: </span>
+            {t("education.languages")}
+          </p>
+        </div>
+      </section>
 
-      {/* Erfahrung aus der Praxis */}
-      {hasPractice && (
-        <section className="s">
-          <div className="split end head-gap">
-            <h2>{t("practiceTitle")}</h2>
-            {t("practiceIntro", { defaultValue: "" }) && (
-              <p className="lead muted">{t("practiceIntro")}</p>
-            )}
-          </div>
-          <div className="ab-practice">
-            {practiceItems.map((item, i) => (
-              <article key={i}>
-                <span className="ab-practice-n">{nr(i)}</span>
-                {item.title && <h3>{item.title}</h3>}
-                {item.text && <p>{item.text}</p>}
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {/* Stimmen aus der Zusammenarbeit */}
-      {hasTestimonials && (
-        <section className="s dark">
-          <h2 className="small head-gap">{t("testimonialsTitle")}</h2>
+      {/* Stimmen auf Graphit */}
+      <section className="ab-voices" aria-labelledby="ab-voices-title">
+        <div className="ab-inner">
+          <h2 id="ab-voices-title">{t("voices.title")}</h2>
           <div className="ab-quotes">
-            {testimonials.map((item, i) => (
-              <figure key={i}>
-                {item.quote && (
-                  <blockquote>{item.quote}</blockquote>
-                )}
+            {voices.map((v) => (
+              <figure key={v.quote}>
+                <blockquote>
+                  <p>{v.quote}</p>
+                </blockquote>
                 <figcaption>
-                  {item.role && <b>{item.role}</b>}
-                  {item.context && <span>{item.context}</span>}
+                  {v.role} · {v.context}
                 </figcaption>
               </figure>
             ))}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      {/* Gesprächsanfrage */}
-      <section className="s ab-cta">
-        <div className="split end">
-          <h2>{t("cta.kicker")}</h2>
-          <div>
-            <p className="text pre">{t("cta.text")}</p>
-            <div className="actions">
-              <Link className="btn" href={`/${locale}/contact`}>
-                {nav("cta")} ↗
+      {/* Gesprächsanfrage mit Querverweisen auf beide Angebote */}
+      <section className="ab-contact" id="kontakt" aria-labelledby="ab-contact-title">
+        <div className="ab-inner">
+          <h2 id="ab-contact-title">{t("contact.title")}</h2>
+          <div className="ab-action">
+            <p>{t("contact.text")}</p>
+            <Link href={href("/contact")} className="ab-cta">
+              {t("contact.cta")} <span aria-hidden="true">↗</span>
+            </Link>
+            <p className="ab-crosslinks">
+              <Link href={href("/services")}>
+                {t("contact.linkServices")} <span aria-hidden="true">↗</span>
               </Link>
-            </div>
+              <Link href={href("/interim-management")}>
+                {t("contact.linkInterim")} <span aria-hidden="true">↗</span>
+              </Link>
+            </p>
           </div>
         </div>
       </section>

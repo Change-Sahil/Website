@@ -13,21 +13,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Seref Sahil | Change-Berater mit Shopfloor- & M&A-Erfahrung",
-    en: "Seref Sahil | Change Advisor with Shop Floor & M&A Experience",
-    es: "Seref Sahil | Consultor de cambio con experiencia en planta y M&A",
-    tr: "Seref Sahil | Saha & M&A Deneyimli Değişim Danışmanı",
+    de: "Seref Sahil | Berater und Interim Manager aus der Industrie",
+    en: "Seref Sahil | Consultant and Interim Manager with an Industrial Background",
   };
 
-  // Die Beschreibung muss zum sichtbaren Lebenslauf auf der Seite passen.
-  // Die frühere Fassung nannte „GF, Werksleiter“ und damit Positionen, die so
-  // nie bekleidet wurden. Sichtbar war das nirgends, in den Suchergebnissen
-  // und für KI-Zusammenfassungen aber schon.
   const description: Record<string, string> = {
-    de: "Vom Hilfsarbeiter am Band bis zur standortübergreifenden Bereichsleitung: 25 Jahre operative Erfahrung im produzierenden Mittelstand. Seref Sahil berät, weil er selbst umgebaut hat — nicht weil er es aus Fallstudien kennt.",
-    en: "From the assembly line to cross-site divisional management: 25 years of hands-on experience in manufacturing. Seref Sahil advises because he's rebuilt operations himself — not from case studies.",
-    es: "Desde la línea de montaje hasta la dirección de área multiplanta: 25 años de experiencia operativa en la industria. Seref Sahil asesora porque él mismo ha liderado transformaciones, no desde casos de estudio.",
-    tr: "Bantta işçilikten çok tesisli bölüm yöneticiliğine: üretimde 25 yıl operasyonel deneyim. Seref Sahil danışmanlık yapıyor çünkü dönüşümleri kendisi yönetti — vaka çalışmalarından değil.",
+    de: "Seref Sahil: über 25 Jahre Industrie- und Managementerfahrung, vom Industriemechaniker bis zur standortübergreifenden Produktionsleitung. Heute Berater und Interim Manager für den Mittelstand.",
+    en: "Seref Sahil: more than 25 years of industrial and management experience, from industrial mechanic to cross-site head of production. Today a consultant and interim manager for mid-sized companies.",
   };
 
   const ogLocale: Record<string, string> = {

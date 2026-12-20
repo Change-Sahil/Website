@@ -421,75 +421,82 @@
     }
   },
   "about": {
-    "title": "Über mich",
-    "heroTitle": "Ich kenne den Betrieb, die Führung und den Druck dahinter.",
-    "heroSubtitle": "",
-    "heroImage": "/seref-sahil-change-werkstatt.jpg",
-    "heroImageAlt": "Seref Sahil",
-    "intro": [
-      "Nicht aus Workshops, sondern aus Produktion, Verantwortung und Führung.",
-      "Heute unterstütze ich Unternehmen im Mittelstand als Berater und übernehme als Interim Manager operative Führungsverantwortung auf Zeit."
-    ],
-    "profileTitle": "Profil",
-    "profileText": "Ich komme nicht aus der Beratung, sondern aus operativer Verantwortung.\n\nProduktion, Führung, standortübergreifende Steuerung und Restrukturierung unter realem Druck waren meine Realität, lange bevor daraus Beratung wurde.\n\nDeshalb arbeite ich nicht mit idealisierten Organisationsbildern, sondern mit dem, was in Betrieben tatsächlich passiert: widersprüchliche Prioritäten, Führungsreibung und Entscheidungen, die im Alltag ihre Wirkung verlieren.",
-    "clarityText": "",
-    "bulletsEyebrow": "Fundament meiner Arbeit",
-    "bullets": [
-      "Vom Hilfsarbeiter am Band bis zur standortübergreifenden Bereichsleitung: über 25 Jahre Industrie- und Managementerfahrung auf unterschiedlichen Organisationsebenen.",
-      "Industriemechaniker, staatlich geprüfter Techniker Maschinentechnik, Betriebswirt (B.A.) und Wirtschaftspsychologe (M.Sc.), berufsbegleitend erworben",
-      "Laufende Promotion (DBA, Middlesex University London) zum Management von Unternehmenskultur und Unternehmensidentität bei Mergers & Acquisitions im Mittelstand.",
-      "Sprachen: Deutsch (Muttersprache), Englisch und Türkisch (C1), Spanisch und Arabisch (B2)"
-    ],
-    "linkedInLabel": "LinkedIn-Profil ansehen",
-    "practiceEyebrow": "Projekterfahrung",
-    "practiceTitle": "Erfahrung aus der Praxis",
-    "practiceIntro": "Situationen und Verantwortung, die meinen Blick auf Führung und Umsetzung geprägt haben.",
-    "practiceItems": [
-      {
-        "title": "Standards und Effizienz in der Produktion ohne Methoden-Rollout verankern",
-        "text": "Einführung und Verstetigung effizienter Produktions- und Rüstprozesse: nicht als Methoden-Rollout, sondern als Führungsarbeit im Tagesgeschäft."
-      },
-      {
-        "title": "Führungsstrukturen und Verantwortlichkeiten unter laufendem Betrieb klären",
-        "text": "Aufbau standortübergreifender Führungsstrukturen und Klärung von Verantwortlichkeiten über Bereichsgrenzen hinweg unter laufendem Betrieb."
-      },
-      {
-        "title": "Führungsklarheit und Verbindlichkeit in Restrukturierungsphasen stabilisieren",
-        "text": "Begleitung von Restrukturierungsphasen mit Fokus auf Führungsklarheit, Kommunikation und nachhaltige Verankerung von Veränderungen im Arbeitsalltag."
-      }
-    ],
-    "testimonialsEyebrow": "Was andere sagen",
-    "testimonialsTitle": "Stimmen aus der Zusammenarbeit",
-    "testimonialsIntro": "",
-    "testimonials": [
-      {
-        "quote": "Hohe fachliche Klarheit, ausgeprägtes analytisches Urteilsvermögen und ein wertvoller Sparringspartner der Geschäftsführung.",
-        "role": "Geschäftsführung",
-        "context": "Mittelständisches Industrieunternehmen · Transformations- und Integrationsprozess"
-      },
-      {
-        "quote": "Starker Fokus auf Teamarbeit und die Fähigkeit, durch kontinuierliche Verbesserung die Effektivität der Organisation nachhaltig zu steigern.",
-        "role": "Personalleitung",
-        "context": "Produzierendes Unternehmen · Lean & Organisationsentwicklung"
-      },
-      {
-        "quote": "Klar und konsequent in schwierigen Entscheidungssituationen und mit dem uneingeschränkten Vertrauen der Geschäftsleitung.",
-        "role": "Bereichsleitung & Management",
-        "context": "Industrieunternehmen · Restrukturierung & Führungsentwicklung"
-      }
-    ],
-    "cta": {
-      "kicker": "Nächster Schritt",
-      "text": "Theorie ist gut. Wirksame Umsetzung ist besser.\nWenn Sie eine Situation haben, in der genau das entscheidend wird, lassen Sie uns sprechen."
+    "photoAlt": "Seref Sahil in einem Industriegebäude",
+    "hero": {
+      "name": "Seref Sahil.",
+      "statement": "Mich interessiert, wie Unternehmen",
+      "statementHi": "tatsächlich funktionieren.",
+      "text": "Was Entscheidungen für den Arbeitsalltag bedeuten, wie Menschen zusammenarbeiten und warum manche Veränderungen im Betrieb Bestand haben, während andere versanden."
     },
-    "speakingLink": "Vorträge & Lehre",
-    "workStyleTitle": "Wie ich arbeite",
-    "workStyle": [
-      "Am Anfang meiner Arbeit steht das Verständnis der jeweiligen Ausgangssituation. Dazu gehören die wirtschaftlichen und strategischen Rahmenbedingungen ebenso wie die betrieblichen Abläufe, Führungsstrukturen und die Zusammenarbeit innerhalb der Organisation.",
-      "Ich arbeite sowohl mit der Geschäftsführung und den Führungskräften als auch mit den Mitarbeitenden in den operativen Bereichen. Ihre Erfahrungen und Kenntnisse sind ein wesentlicher Bestandteil bei der Entwicklung tragfähiger Lösungen.",
-      "Ziele, Rolle, Verantwortung und Entscheidungsbefugnisse werden zu Beginn der Zusammenarbeit vereinbart. Die Umsetzung erfolgt mit klaren Zuständigkeiten und einer nachvollziehbaren Überprüfung der Ergebnisse.",
-      "Mein Anspruch ist es, die Organisation so weiterzuentwickeln, dass die erreichten Veränderungen auch nach Abschluss meines Mandats Bestand haben."
-    ]
+    "background": {
+      "title": [
+        "Arbeiten und",
+        "Weiterlernen."
+      ],
+      "number": "25+",
+      "numberText": "Jahre Industrie- und Managementerfahrung",
+      "lead": "Mein Berufsweg begann in der Fertigung. Neben der Arbeit habe ich mich kontinuierlich weitergebildet und nach und nach Führungsverantwortung übernommen.",
+      "texts": [
+        "Mit der Verantwortung für Mitarbeitende, Produktionsbereiche und schließlich mehrere Standorte hat sich auch mein Blick auf Unternehmen verändert. Neben den technischen und wirtschaftlichen Aufgaben wurde für mich immer wichtiger, wie Entscheidungen entstehen, wie Menschen zusammenarbeiten und wie sich Organisationen entwickeln.",
+        "Diese Erfahrungen bilden die Grundlage meiner heutigen Arbeit als Berater und Interim Manager."
+      ],
+      "linkedIn": "Beruflicher Werdegang auf LinkedIn"
+    },
+    "education": {
+      "title": "Ausbildung und Forschung.",
+      "items": [
+        {
+          "year": "2006",
+          "text": "Industriemechaniker (IHK)"
+        },
+        {
+          "year": "2010",
+          "text": "Staatlich geprüfter Techniker Maschinentechnik"
+        },
+        {
+          "year": "2015",
+          "text": "B.A. Betriebswirtschaftslehre"
+        },
+        {
+          "year": "2018",
+          "text": "M.Sc. Wirtschaftspsychologie"
+        }
+      ],
+      "researchTitle": "Woran ich aktuell forsche.",
+      "degree": "Doctor of Business Administration (DBA), laufend",
+      "university": "Middlesex University London · seit 2021",
+      "research": "Im Rahmen meiner Promotion entwickle ich ein Modell für das Management von Unternehmenskultur und Unternehmensidentität über alle Phasen von Mergers & Acquisitions im Mittelstand hinweg.",
+      "speaking": "Vorträge & Lehre",
+      "languagesLabel": "Sprachen",
+      "languages": "Deutsch (Muttersprache) · Englisch, Türkisch (C1) · Arabisch, Spanisch (B2)"
+    },
+    "voices": {
+      "title": "Stimmen aus der Zusammenarbeit.",
+      "items": [
+        {
+          "quote": "Hohe fachliche Klarheit, ausgeprägtes analytisches Urteilsvermögen und ein wertvoller Sparringspartner der Geschäftsführung.",
+          "role": "Geschäftsführung",
+          "context": "Mittelständisches Industrieunternehmen · Transformations- und Integrationsprozess"
+        },
+        {
+          "quote": "Starker Fokus auf Teamarbeit und die Fähigkeit, durch kontinuierliche Verbesserung die Effektivität der Organisation nachhaltig zu steigern.",
+          "role": "Personalleitung",
+          "context": "Produzierendes Unternehmen · Lean & Organisationsentwicklung"
+        },
+        {
+          "quote": "Klar und konsequent in schwierigen Entscheidungssituationen und mit dem uneingeschränkten Vertrauen der Geschäftsleitung.",
+          "role": "Bereichsleitung & Management",
+          "context": "Industrieunternehmen · Restrukturierung & Führungsentwicklung"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Lernen wir uns kennen.",
+      "text": "Ob Beratung oder Verantwortung auf Zeit: Im persönlichen Gespräch lässt sich am besten klären, ob ich zu Ihrer Aufgabe passe.",
+      "cta": "Gespräch anfragen",
+      "linkServices": "Beratung",
+      "linkInterim": "Interim Management"
+    }
   },
   "speaking": {
     "eyebrow": "Wissensweitergabe",

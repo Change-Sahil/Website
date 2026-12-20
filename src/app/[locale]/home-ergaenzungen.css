@@ -72,3 +72,19 @@
   -webkit-mask-image:linear-gradient(#0000,#000 3%,#000 97%,#0000),linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(#0000,#000 3%,#000 97%,#0000),linear-gradient(90deg,#0000,#000 3%,#000 97%,#0000);mask-composite:intersect}
 @media (prefers-reduced-motion: reduce){.cw-home .org-visual .org-vid{transition:none}}
+
+/* Fußbereich kompakter: Inhalt mittig zueinander, kleinere Abstände, Siegel 5 % kleiner */
+.cw-home footer.endfoot{padding-top:34px;padding-bottom:18px;row-gap:26px;align-items:center}
+.cw-home footer.endfoot .preview-note{padding-top:18px}
+.cw-home footer.endfoot .footseals .plate img{height:68px}
+.cw-home footer.endfoot .footseals .seal img{height:125px}
+@media(min-width:1360px){
+  /* Drei Blöcke in einer Reihe; nur der Firmenblock darf dafür ausgewogen umbrechen */
+  .cw-home footer.endfoot{display:grid;grid-template-columns:minmax(0,auto) max-content max-content;justify-content:space-between;column-gap:25px}
+  .cw-home footer.endfoot>div:first-child p{text-wrap:balance}
+  .cw-home footer.endfoot .preview-note{grid-column:1/-1}
+}
+@media(max-width:850px){
+  .cw-home footer.endfoot{padding-top:30px;padding-bottom:16px;row-gap:22px}
+  .cw-home footer.endfoot .preview-note{padding-top:16px}
+}

@@ -10,7 +10,8 @@
     "speaking": "Speaking & Teaching",
     "contact": "Contact",
     "menuOpen": "Open menu",
-    "menuClose": "Close menu"
+    "menuClose": "Close menu",
+    "interim": "Interim Management"
   },
   "impulse": {
     "eyebrow": "Articles",
@@ -611,5 +612,59 @@
     "pdfLabel": "Download one-pager (PDF)",
     "ctaLabel": "Request now",
     "ctaNote": "No sales pressure. No fee without a clear result."
+  },
+  "interim": {
+    "eyebrow": "Interim Management",
+    "title": [
+      "Operational",
+      "responsibility",
+      "for a set term."
+    ],
+    "intro": "I take over the management of production areas, sites and operational organisations for a set term, to secure ongoing operations, build capacity or implement change.",
+    "photoAlt": "Illustrative black-and-white photo montage of a work situation at a production line",
+    "situations": {
+      "title": "Assignments.",
+      "label": "Choose an assignment",
+      "imagesLabel": "Assignments in pictures",
+      "proofLabel": "From my own practice",
+      "items": [
+        {
+          "term": "Take over.",
+          "choose": "Choose take over",
+          "title": "Leadership in ongoing operations.",
+          "text": "Filling vacant leadership roles, running operations and making operational decisions.",
+          "proof": "Cross-site divisional management for production, quality, work preparation and logistics. Leading a matrix organisation."
+        },
+        {
+          "term": "Build.",
+          "choose": "Choose build",
+          "title": "Capacity and sites.",
+          "text": "Expanding production capacity, building up sites and establishing the processes and structures they need.",
+          "proof": "Set-up of an additional production site and an in-house metal fabrication. Scaling of production capacity."
+        },
+        {
+          "term": "Change.",
+          "choose": "Choose change",
+          "title": "Performance and organisation.",
+          "text": "Improving production performance, integrating technology and realigning operational structures while operations continue.",
+          "proof": "Automation of parts of production and quality inspection, value stream optimisation and redesign of the production organisation."
+        }
+      ]
+    },
+    "mandates": {
+      "title": "Possible mandates.",
+      "lead": "From divisional and site management to",
+      "leadHi": "company-wide operations responsibility.",
+      "roles": "Head of Production and Manufacturing · Plant and Site Manager · Head of Operations · Director / VP Operations · COO",
+      "profile": "Download interim manager profile",
+      "profileFormat": "PDF"
+    },
+    "contact": {
+      "title": "Need leadership\nfor a set term?",
+      "text": "Let us talk about your leadership situation and a possible mandate.",
+      "cta": "Request a conversation",
+      "altText": "You need support without handing over leadership responsibility?",
+      "altLink": "To consulting"
+    }
   }
 }

@@ -79,7 +79,7 @@
 .pg-interim .im-contact .im-inner{padding-block:clamp(55px,6vw,100px);display:grid;grid-template-columns:1.13fr .87fr;gap:clamp(24px,6vw,90px);align-items:center}
 .pg-interim .im-contact h2{font:400 clamp(47px,6.1vw,91px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
 .pg-interim .im-action{max-width:440px}
-.pg-interim .im-action>p:first-child{font-size:clamp(16px,1.5vw,21px);line-height:1.5;margin-bottom:19px}
+.pg-interim .im-action>p:first-child{font-size:clamp(16px,1.5vw,21px);line-height:1.5;margin-bottom:19px;text-wrap:balance}
 .pg-interim .im-cta{display:flex;width:100%;gap:42px;justify-content:space-between;align-items:center;background:var(--petrol);color:#fff;text-decoration:none;padding:17px 20px;font-size:16px;transition:background .2s ease}
 .pg-interim .im-cta:hover{background:#003e42}
 .pg-interim .im-cta:focus-visible{outline:2px solid var(--petrol);outline-offset:5px}

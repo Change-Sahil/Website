@@ -1,149 +1,161 @@
 // src/app/[locale]/speaking/speaking-client.tsx
 //
-// Vorträge & Lehre in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
-// Aufbau: dunkler Titel über dem Bühnenfoto, Themen zum Aufklappen, Formate auf Graphit,
-// Verweis auf die Impulse, Gesprächsanfrage.
+// Vorträge & Lehre nach Entwurf A1 (Gestaltung C2).
+// Aufbau: Titel mit Konferenzfoto auf versetzter Fläche, Konferenzbeitrag Bristol auf Hellgrau
+// mit aufklappbarem Forschungsbeitrag, zwei Formate, mögliche Themen auf Hellgrau,
+// Gesprächsanfrage.
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
-import * as React from "react";
 import { useLocale, useTranslations } from "next-intl";
-
-type Topic = { title: string; subtitle: string; description: string };
+import "./speaking.css";
 
 function asArray<T = unknown>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
-const nr = (i: number) => String(i + 1).padStart(2, "0");
+type Offer = { title: string; text: string; audiences: string };
+type Topic = { title: string; text: string };
 
 export default function SpeakingClient() {
   const locale = useLocale();
   const t = useTranslations("speaking");
-  const nav = useTranslations("nav");
+  const href = (path: string) => `/${locale}${path}`;
 
-  const topics = asArray<Topic>(t.raw("topics"));
-  const formats = asArray<string>(t.raw("formats"));
-  const [openIndex, setOpenIndex] = React.useState<number | null>(null);
-  const intro = t("intro").split("\n\n");
+  const abstract = asArray<string>(t.raw("conference.abstract"));
+  const offers = asArray<Offer>(t.raw("offers.items"));
+  const topics = asArray<Topic>(t.raw("topics.items"));
+  const contactTitle = asArray<string>(t.raw("contact.title"));
 
   return (
-    <div className="pg-speaking">
-      {/* Titel über dem Bühnenfoto */}
-      <section className="sp-head">
-        <Image
-          src="/images/speaking-hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "72% 30%" }}
-          aria-hidden
-        />
-        <div className="sp-head-copy">
-          <span className="kicker">{t("eyebrow")}</span>
-          <h1>{t("title")}</h1>
-        </div>
-      </section>
-
-      {/* Einleitung */}
-      <section className="s sp-intro">
-        <p className="statement">{intro[0]}</p>
-        <div className="text">
-          {intro.slice(1).map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
-      </section>
-
-      {/* Themen zum Aufklappen */}
-      <section className="s sp-topics">
-        <div className="split">
-          <div className="sticky">
-            <h2>{t("topicsTitle")}</h2>
-            <p className="small muted sp-hint">{t("topicsHint")}</p>
+    <div className="pg-vortraege">
+      {/* Titel links, Konferenzfoto rechts auf versetzter hellgrauer Fläche */}
+      <section className="vl-hero" aria-labelledby="vl-title">
+        <div className="vl-inner">
+          <div className="vl-hero-copy">
+            <h1 id="vl-title">
+              {t("hero.title")} <span>{t("hero.titleHi")}</span>
+            </h1>
+            <p className="vl-lead">{t("hero.lead")}</p>
+            <p className="vl-small">{t("hero.text")}</p>
+            <a className="vl-textlink" href="#bristol">
+              {t("hero.link")} <span aria-hidden="true">↓</span>
+            </a>
           </div>
-          <div className="sp-acc">
-            {topics.map((topic, i) => {
-              const open = openIndex === i;
-              return (
-                <div key={i} className={`sp-item${open ? " open" : ""}`}>
-                  <button
-                    type="button"
-                    id={`accordion-trigger-${i}`}
-                    aria-expanded={open}
-                    aria-controls={`accordion-panel-${i}`}
-                    onClick={() => setOpenIndex(open ? null : i)}
-                  >
-                    <span className="sp-n">{nr(i)}</span>
-                    <span className="sp-titles">
-                      <span className="sp-title">{topic.title}</span>
-                      <span className="sp-sub">{topic.subtitle}</span>
-                    </span>
-                    <span aria-hidden className="sp-plus">
-                      +
-                    </span>
-                  </button>
-                  <div
-                    id={`accordion-panel-${i}`}
-                    role="region"
-                    aria-labelledby={`accordion-trigger-${i}`}
-                    hidden={!open}
-                    className="sp-panel"
-                  >
-                    <p>{topic.description}</p>
-                  </div>
+          <figure className="vl-hero-image">
+            <Image
+              src="/images/vortraege-bristol-konferenz.webp"
+              alt={t("hero.photoAlt")}
+              width={1200}
+              height={1500}
+              priority
+              unoptimized
+            />
+            <figcaption>{t("hero.caption")}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Konferenzbeitrag Bristol */}
+      <section className="vl-conference" id="bristol" aria-labelledby="vl-conference-title">
+        <div className="vl-inner">
+          <div className="vl-section-top">
+            <h2 id="vl-conference-title">{t("conference.title")}</h2>
+            <p>{t("conference.date")}</p>
+          </div>
+          <div className="vl-feature">
+            <figure className="vl-photo">
+              <Image
+                src="/images/vortraege-bristol-universitaet.webp"
+                alt={t("conference.photoAlt")}
+                fill
+                sizes="(max-width: 650px) 76vw, 33vw"
+                unoptimized
+              />
+              <figcaption className="vl-place">{t("conference.place")}</figcaption>
+            </figure>
+            <article>
+              <h3>{t("conference.heading")}</h3>
+              <p className="vl-event">{t("conference.event")}</p>
+              <p className="vl-track">{t("conference.track")}</p>
+              <p className="vl-original" lang="en">
+                {t("conference.originalTitle")}
+              </p>
+              <p className="vl-summary">{t("conference.summary")}</p>
+              <details className="vl-details">
+                <summary>
+                  <span>{t("conference.more")}</span>
+                  <span className="vl-sign" aria-hidden="true" />
+                </summary>
+                <div className="vl-abstract">
+                  {abstract.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
                 </div>
-              );
-            })}
+              </details>
+              <a className="vl-request" href="#kontakt">
+                {t("conference.request")} <span aria-hidden="true">↗</span>
+              </a>
+              <p className="vl-status">{t("conference.status")}</p>
+            </article>
           </div>
         </div>
       </section>
 
       {/* Formate */}
-      <section className="s dark">
-        <div className="split">
-          <div>
-            <h2>{t("formatsTitle")}</h2>
-            {t("formatsSubtitle", { defaultValue: "" }) && (
-              <p className="lead sp-fsub">{t("formatsSubtitle")}</p>
-            )}
+      <section className="vl-offers" aria-labelledby="vl-offers-title">
+        <div className="vl-inner">
+          <div className="vl-offers-head">
+            <h2 id="vl-offers-title">{t("offers.title")}</h2>
+            <p>{t("offers.text")}</p>
           </div>
-          <ul className="terms">
-            {formats.map((x, i) => (
-              <li key={i}>{x}</li>
+          <div className="vl-formats">
+            {offers.map((o) => (
+              <article className="vl-format" key={o.title}>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+                <p className="vl-audiences">{o.audiences}</p>
+              </article>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      {/* Weiterführende Fachbeiträge */}
-      <section className="s grey tight">
-        <div className="split mid">
-          <div>
-            <span className="kicker">Weiterführende Fachbeiträge</span>
-            <p className="text">Einige der Vortragsthemen finden Sie auch als ausführliche Fachbeiträge.</p>
-          </div>
-          <div>
-            <Link className="link" href={`/${locale}/impulse`}>
-              Zu den Impulsen →
-            </Link>
+      {/* Mögliche Themen */}
+      <section className="vl-topics" aria-labelledby="vl-topics-title">
+        <div className="vl-inner">
+          <h2 id="vl-topics-title">{t("topics.title")}</h2>
+          <div className="vl-topiclist">
+            {topics.map((topic) => (
+              <div className="vl-topic" key={topic.title}>
+                <h3>{topic.title}</h3>
+                <p>{topic.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Gesprächsanfrage */}
-      <section className="s">
-        <div className="split end">
-          <h2>{t("cta.kicker")}</h2>
-          <div>
-            <p className="text">{t("cta.text")}</p>
-            <div className="actions">
-              <Link className="btn" href={`/${locale}/contact`}>
-                {nav("cta")} ↗
-              </Link>
-            </div>
+      <section className="vl-contact" id="kontakt" aria-labelledby="vl-contact-title">
+        <div className="vl-inner">
+          <h2 id="vl-contact-title">
+            {contactTitle.map((zeile, i) => (
+              <span key={zeile}>
+                {i > 0 && " "}
+                {zeile}
+              </span>
+            ))}
+          </h2>
+          <div className="vl-action">
+            <p>{t("contact.text")}</p>
+            <Link href={href("/contact")} className="vl-cta">
+              {t("contact.cta")} <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="vl-textlink" href={href("/about")}>
+              {t("contact.linkAbout")} <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>

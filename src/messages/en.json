@@ -368,55 +368,74 @@
     }
   },
   "speaking": {
-    "eyebrow": "Knowledge transfer",
-    "title": "Speaking & Teaching",
-    "intro": "Talks and teaching formats are not a substitute for the actual work. They serve to make connections visible and open up discussion.\n\nI speak about why implementation fails to take hold in organizations and what operational reality has to do with it. Not from theoretical distance, but from responsibility within the organization.",
-    "topicsTitle": "Typical topics",
-    "topicsHint": "Click on a topic for details",
-    "topics": [
-      {
-        "title": "Efficiency and culture in alignment",
-        "subtitle": "Why transformation fails and how it succeeds",
-        "description": "Transformation is not a purely technical process. It is always cultural as well. When strategies fail against lived reality, the reason often lies in the tension between pressure for efficiency and loss of identity. The talk shows how both perspectives can be brought together so that change is not only planned, but understood and carried in everyday work."
-      },
-      {
-        "title": "Shopfloor leadership",
-        "subtitle": "Leadership through rhythm, not actionism",
-        "description": "Impact emerges where value creation takes place. When leadership on the shop floor is replaced by short-term actionism, the system loses stability. I show how clear routines, metrics, and a reliable leadership rhythm create orientation and make responsibility effective where problems arise."
-      },
-      {
-        "title": "Lean management",
-        "subtitle": "Impact in everyday work, not a collection of methods",
-        "description": "Lean is not a toolbox, but a logic of simplification and learning. Many initiatives fail not because methods are missing, but because they do not connect to everyday work. The session focuses on a few levers that stabilize standards, problem solving, and collaboration without turning into a hunt for methods."
-      },
-      {
-        "title": "M&A integration",
-        "subtitle": "Culture, identity, and operational models that work",
-        "description": "The economic success of mergers is decided after closing, in collaboration, leadership, and identity. Based on operational practice and applied research, I show how questions of culture and identity can be addressed early and how an operating model can emerge that secures performance without losing cultural DNA."
-      },
-      {
-        "title": "Change governance",
-        "subtitle": "The operating system of effective implementation",
-        "description": "Change needs a clear framework. Otherwise ambiguity and friction take over. Change governance is the operating system of transformation: decision paths, roles, rhythm, and communication. The talk shows how governance can be built pragmatically so that decisions take hold, communication builds trust, and new ways of working do not fizzle out."
-      },
-      {
-        "title": "Leadership in transition",
-        "subtitle": "Role, impact, responsibility",
-        "description": "In transformation phases, expectations of leadership change significantly, away from the pure expert and toward the shaper of orientation, responsibility, and collaboration. I reflect on how leadership remains effective in uncertainty, how roles are clarified, and how responsibility is placed where it actually has an effect in everyday work."
-      }
-    ],
-    "formatsTitle": "Formats",
-    "formatsSubtitle": "The formats differ in scope, not in ambition.",
-    "formats": [
-      "Keynote or talk (30–60 minutes)",
-      "In-house training or workshop (0.5–2 days)",
-      "Seminar series or modular program (2–4 modules)",
-      "Teaching at universities and academies"
-    ],
-    "ctaText": "In many cases, a talk is the starting point. The actual work begins afterwards, in execution.",
-    "cta": {
-      "kicker": "15-minute orientation",
-      "text": "If you are considering whether a talk or workshop is the right starting point, let us talk."
+    "hero": {
+      "title": "Speaking &",
+      "titleHi": "Teaching.",
+      "lead": "Operational questions from industry, connected with insights from research and organisational development.",
+      "text": "For exchange with people from business, academia and education.",
+      "link": "Current conference paper",
+      "photoAlt": "Seref Sahil in front of the event display at the eM&Ai conference in Bristol",
+      "caption": "European M&A Institute · University of Bristol, December 2026"
+    },
+    "conference": {
+      "title": "Research in dialogue.",
+      "date": "7–8 December 2026 · Bristol, UK",
+      "photoAlt": "Exterior of the University of Bristol at night",
+      "place": "University of Bristol Business School",
+      "heading": "Culture and identity in M&A.",
+      "event": "5th Annual Conference of the European M&A Institute (eM&Ai)",
+      "track": "Conference paper · Track 4: The Social and Relational Dynamics of Integration",
+      "originalTitle": "Reconfiguring Culture and Organizational Identity in M&A: Towards an Integrated Management Framework for the German Mittelstand",
+      "summary": "Mergers and acquisitions change more than structures and processes. They also touch the culture and self-image of the organisations involved. On 7 December 2026 I presented the conceptual approach of my research project for discussion in Bristol.",
+      "more": "About the paper",
+      "abstract": [
+        "The focus is on developing an integrated management framework for corporate culture and organisational identity across all phases of M&A in the German Mittelstand. It is meant to consider both dimensions in their interplay and make them systematically workable in day-to-day practice.",
+        "The paper is part of my ongoing doctorate at Middlesex University London. The framework presented is still being developed academically."
+      ],
+      "request": "Interested in the conference materials?",
+      "status": "Abstract and presentation on request · unpublished research"
+    },
+    "offers": {
+      "title": "For professional exchange.",
+      "text": "Depending on the occasion, the focus is an academic contribution, a practice-oriented talk or a joint look at operational questions.",
+      "items": [
+        {
+          "title": "Talks.",
+          "text": "Perspectives on leadership, operational change and M&A, grounded in industrial experience and academic questions.",
+          "audiences": "Conferences · Company events · Professional networks"
+        },
+        {
+          "title": "Teaching.",
+          "text": "Business and organisational content taught through questions and situations from industrial practice. With room for discussion and a change of perspective.",
+          "audiences": "Universities · Continuing education · Part-time degree programmes"
+        }
+      ]
+    },
+    "topics": {
+      "title": "Possible topics.",
+      "items": [
+        {
+          "title": "Leadership and organisation",
+          "text": "Responsibility, collaboration and decisions in operational structures."
+        },
+        {
+          "title": "Operational excellence",
+          "text": "Continuous improvement, production and implementation on the shop floor."
+        },
+        {
+          "title": "M&A and integration",
+          "text": "Corporate culture and identity throughout company transactions."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "What would you",
+        "like to discuss?"
+      ],
+      "text": "Are you planning a talk, a teaching format or a professional exchange? Let's talk about the topic and the setting.",
+      "cta": "Request a conversation",
+      "linkAbout": "More about my background"
     }
   },
   "contact": {

@@ -527,55 +527,74 @@
     }
   },
   "speaking": {
-    "eyebrow": "Wissensweitergabe",
-    "title": "Vorträge & Lehre",
-    "intro": "Vorträge und Lehrformate sind kein Ersatz für die eigentliche Arbeit. Sie dienen dazu, Zusammenhänge sichtbar zu machen und Diskussionen zu öffnen.\n\nIch spreche darüber, warum Umsetzung in Organisationen nicht greift und was operative Realität damit zu tun hat. Nicht aus theoretischer Distanz, sondern aus Verantwortung in der Organisation.",
-    "topicsTitle": "Typische Themen",
-    "topicsHint": "Thema anklicken für Details",
-    "topics": [
-      {
-        "title": "Effizienz und Kultur im Einklang",
-        "subtitle": "Warum Transformation scheitert und wie sie gelingt",
-        "description": "Transformation ist kein rein technischer Prozess, sondern immer auch kulturell. Wenn Strategien an der gelebten Realität scheitern, liegt das häufig an der Spannung zwischen Effizienzdruck und Identitätsverlust. Der Vortrag zeigt, wie beide Perspektiven zusammengeführt werden können, damit Veränderung nicht nur geplant, sondern im Alltag verstanden und mitgetragen wird."
-      },
-      {
-        "title": "Shopfloor Leadership",
-        "subtitle": "Führung über Rhythmus statt Aktionismus",
-        "description": "Wirkung entsteht dort, wo Wertschöpfung stattfindet. Wenn Führung am Shopfloor durch kurzfristigen Aktionismus ersetzt wird, verliert das System Stabilität. Ich zeige, wie klare Routinen, Kennzahlen und ein verlässlicher Führungsrhythmus Orientierung schaffen und Verantwortung dort wirksam machen, wo Probleme entstehen."
-      },
-      {
-        "title": "Lean Management",
-        "subtitle": "Wirkung im Alltag statt Methodensammlung",
-        "description": "Lean ist kein Werkzeugkasten, sondern eine Logik der Vereinfachung und des Lernens. Viele Initiativen scheitern nicht an fehlenden Methoden, sondern an fehlender Anschlussfähigkeit im Alltag. Der Impuls fokussiert auf wenige Hebel, die Standards, Problemlösung und Zusammenarbeit ohne Methodenjagd stabil machen."
-      },
-      {
-        "title": "M&A Integration",
-        "subtitle": "Kultur, Identität und funktionierende Betriebsmodelle",
-        "description": "Der wirtschaftliche Erfolg von Zusammenschlüssen entscheidet sich nach dem Closing: in Zusammenarbeit, Führung und Identität. Basierend auf operativer Praxis und angewandter Forschung beleuchte ich, wie Kultur- und Identitätsfragen frühzeitig adressiert werden können und wie ein Operating Model entsteht, das Leistungsfähigkeit sichert, ohne die kulturelle DNA zu verlieren."
-      },
-      {
-        "title": "Change Governance",
-        "subtitle": "Das Betriebssystem wirksamer Umsetzung",
-        "description": "Veränderung braucht einen klaren Rahmen, sonst entsteht Unklarheit und Reibung. Change Governance ist das Betriebssystem der Transformation: Entscheidungswege, Rollen, Rhythmus und Kommunikation. Der Vortrag zeigt, wie Governance pragmatisch so aufgebaut wird, dass Entscheidungen greifen, Kommunikation Vertrauen schafft und neue Arbeitsweisen nicht verpuffen."
-      },
-      {
-        "title": "Führung im Wandel",
-        "subtitle": "Rolle, Wirkung, Verantwortung",
-        "description": "In Transformationsphasen verändern sich Erwartungen an Führung deutlich: weg vom reinen Experten, hin zum Gestalter von Orientierung, Verantwortung und Zusammenarbeit. Ich reflektiere, wie Führung in Unsicherheit wirksam bleibt, wie Rollen geklärt werden und wie Verantwortung dort platziert wird, wo sie im Alltag tatsächlich wirkt."
-      }
-    ],
-    "formatsTitle": "Formate",
-    "formatsSubtitle": "Die Formate unterscheiden sich im Umfang, nicht im Anspruch.",
-    "formats": [
-      "Keynote oder Impulsvortrag (30–60 Minuten)",
-      "Inhouse-Training oder Workshop (0,5–2 Tage)",
-      "Seminarreihe oder Modulprogramm (2–4 Module)",
-      "Lehrveranstaltungen an Hochschulen und Akademien"
-    ],
-    "ctaText": "In vielen Fällen ist ein Vortrag der Einstieg. Die eigentliche Arbeit beginnt danach, in der Umsetzung.",
-    "cta": {
-      "kicker": "15 Minuten Orientierung",
-      "text": "Wenn Sie überlegen, ob ein Vortrag oder Workshop der richtige Einstieg ist, sprechen wir darüber."
+    "hero": {
+      "title": "Vorträge &",
+      "titleHi": "Lehre.",
+      "lead": "Betriebliche Fragestellungen aus der Industrie, verbunden mit Erkenntnissen aus Forschung und Organisationsentwicklung.",
+      "text": "Für den Austausch mit Menschen aus Unternehmen, Wissenschaft und Lehre.",
+      "link": "Aktueller Konferenzbeitrag",
+      "photoAlt": "Seref Sahil vor der Veranstaltungsanzeige der eM&Ai-Konferenz in Bristol",
+      "caption": "European M&A Institute · University of Bristol, Dezember 2026"
+    },
+    "conference": {
+      "title": "Forschung im Austausch.",
+      "date": "7.–8. Dezember 2026 · Bristol, UK",
+      "photoAlt": "Außenaufnahme der University of Bristol bei Nacht",
+      "place": "University of Bristol Business School",
+      "heading": "Kultur und Identität bei M&A.",
+      "event": "5th Annual Conference of the European M&A Institute (eM&Ai)",
+      "track": "Konferenzbeitrag · Track 4: The Social and Relational Dynamics of Integration",
+      "originalTitle": "Reconfiguring Culture and Organizational Identity in M&A: Towards an Integrated Management Framework for the German Mittelstand",
+      "summary": "Unternehmensübernahmen und Fusionen verändern nicht nur Strukturen und Prozesse. Sie berühren auch die Kultur und das Selbstverständnis der beteiligten Organisationen. Am 7. Dezember 2026 stellte ich in Bristol den konzeptionellen Ansatz meines Forschungsprojekts zur Diskussion.",
+      "more": "Zum Forschungsbeitrag",
+      "abstract": [
+        "Im Mittelpunkt steht die Entwicklung eines integrierten Managementmodells für Unternehmenskultur und Unternehmensidentität über alle Phasen von M&A im deutschen Mittelstand. Es soll beide Dimensionen in ihren Wechselwirkungen berücksichtigen und für die betriebliche Praxis systematisch bearbeitbar machen.",
+        "Der Beitrag ist Teil meiner laufenden Promotion an der Middlesex University London. Das vorgestellte Modell befindet sich in der wissenschaftlichen Weiterentwicklung."
+      ],
+      "request": "Interesse an den Konferenzunterlagen?",
+      "status": "Abstract und Präsentation auf Anfrage · unveröffentlichte Forschung"
+    },
+    "offers": {
+      "title": "Für den fachlichen Austausch.",
+      "text": "Je nach Anlass stehen ein wissenschaftlicher Beitrag, ein praxisbezogener Vortrag oder die gemeinsame Auseinandersetzung mit betrieblichen Fragestellungen im Mittelpunkt.",
+      "items": [
+        {
+          "title": "Vorträge.",
+          "text": "Impulse zu Führung, betrieblicher Veränderung und M&A, mit konkretem Bezug zu industriellen Erfahrungen und wissenschaftlichen Fragestellungen.",
+          "audiences": "Fachtagungen · Unternehmensveranstaltungen · Fachnetzwerke"
+        },
+        {
+          "title": "Lehre.",
+          "text": "Vermittlung betriebswirtschaftlicher und organisationsbezogener Inhalte anhand von Fragen und Situationen aus der industriellen Praxis. Raum für Diskussion und Perspektivwechsel.",
+          "audiences": "Hochschulen · Weiterbildung · berufsbegleitende Studienformate"
+        }
+      ]
+    },
+    "topics": {
+      "title": "Mögliche Themen.",
+      "items": [
+        {
+          "title": "Führung und Organisation",
+          "text": "Verantwortung, Zusammenarbeit und Entscheidungen in betrieblichen Strukturen."
+        },
+        {
+          "title": "Operational Excellence",
+          "text": "Kontinuierliche Verbesserung, Produktion und betriebliche Umsetzung."
+        },
+        {
+          "title": "M&A und Integration",
+          "text": "Unternehmenskultur und -identität im Verlauf von Unternehmenstransaktionen."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "Was möchten Sie",
+        "diskutieren?"
+      ],
+      "text": "Sie planen einen Vortrag, ein Lehrformat oder einen fachlichen Austausch? Lassen Sie uns über Thema und Rahmen sprechen.",
+      "cta": "Gespräch anfragen",
+      "linkAbout": "Mehr zu meinem Hintergrund"
     }
   },
   "contact": {

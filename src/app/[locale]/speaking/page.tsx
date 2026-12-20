@@ -13,17 +13,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Vorträge zu M&A-Integration, Shopfloor-Führung & Lean | Industrie",
-    en: "Speaking on M&A Integration, Shop Floor Leadership & Lean | Industry",
-    es: "Ponencias sobre integración M&A, liderazgo en planta y lean | Industria",
-    tr: "M&A Entegrasyonu, Saha Liderliği & Lean Üzerine Konuşmalar | Sanayi",
+    de: "Vorträge & Lehre zu Führung, Operational Excellence und M&A | Change-Werkstatt Sahil",
+    en: "Speaking & Teaching on Leadership, Operational Excellence and M&A | Change-Werkstatt Sahil",
   };
 
   const description: Record<string, string> = {
-    de: "Praxisnahe Keynotes und Lehraufträge zu Post-Merger Integration, Shopfloor Management und operativer Change-Umsetzung im produzierenden Mittelstand – basierend auf eigener Erfahrung und laufender Forschung.",
-    en: "Hands-on keynotes and teaching on post-merger integration, shop floor management and operational change execution in manufacturing SMEs – grounded in firsthand experience and ongoing research.",
-    es: "Keynotes y docencia sobre integración post-fusión, gestión en planta y ejecución operativa del cambio en pymes industriales – basadas en experiencia directa e investigación en curso.",
-    tr: "Birleşme sonrası entegrasyon, saha yönetimi ve üretim KOBİ'lerinde operasyonel değişim uygulaması üzerine uygulamalı keynote ve dersler – doğrudan deneyim ve devam eden araştırmaya dayalı.",
+    de: "Vorträge und Lehre von Seref Sahil: betriebliche Fragestellungen aus der Industrie, verbunden mit Forschung zu Kultur und Identität bei M&A. Aktueller Konferenzbeitrag beim European M&A Institute in Bristol.",
+    en: "Talks and teaching by Seref Sahil: operational questions from industry, connected with research on culture and identity in M&A. Latest conference paper at the European M&A Institute in Bristol.",
   };
 
   const ogLocale: Record<string, string> = {

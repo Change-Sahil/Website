@@ -1,7 +1,8 @@
 // src/app/[locale]/about/education-journey.tsx
 //
 // Bildungsweg als geschwungener Zeitstrahl nach dem Vorbild der Startseiten-Welle:
-// ein leichtes Band aus Haarlinien, das sich an jedem Abschluss zu einem Knoten verdreht.
+// ein leichtes Band aus grauen Haarlinien mit petrolfarbener Leitlinie, das sich
+// zwischen 2010 und 2015 einmal ruhig verdreht.
 // Auswahl hebt den Abschnitt bis zur Station in Kupfer hervor und zeigt die Details;
 // ein Klick an beliebiger Stelle der Seite oder Escape schließt sie wieder.
 "use client";
@@ -33,9 +34,8 @@ const STATIONEN = [
   { p: 4, seite: "down", rand: "end" },
 ] as const;
 const SCHRITTE = 48; // Abtastpunkte je Abschnitt
-const STRAENGE = 11; // Haarlinien im Band, die mittlere ist die Leitlinie
-const BAND = 15; // halbe Bandbreite zwischen zwei Knoten
-const KNOTEN = 2.5; // Rest-Spreizung an den Knoten
+const STRAENGE = 7; // Haarlinien im Band, die mittlere ist die Leitlinie
+const BAND = 24; // halbe Bandbreite
 
 function grundlinie(): { x: number; y: number; u: number }[] {
   const out: { x: number; y: number; u: number }[] = [];
@@ -110,14 +110,15 @@ export default function EducationJourney({ stations, label }: { stations: Statio
       pts
         .map((p, i) => {
           const v = k / mitte; // -1 … 1
-          // sin(πu) wechselt an jedem Knoten das Vorzeichen: das Band verdreht sich dort
-          const y = p.y + v * (BAND * Math.sin(Math.PI * p.u) + KNOTEN);
+          // eine einzige ruhige Verdrehung über die ganze Länge, Mitte zwischen 2010 und 2015
+          const x = (p.u - 0.5) / 4;
+          const y = p.y + v * BAND * Math.cos(Math.PI * x) * (0.85 + 0.15 * Math.sin(2 * Math.PI * x));
           return `${i ? "L" : "M"}${p.x.toFixed(1)} ${y.toFixed(1)}`;
         })
         .join("");
     const liste = Array.from({ length: STRAENGE }, (_, i) => i - mitte)
       .filter((k) => k !== 0)
-      .map((k) => ({ k, d: pfad(k), alpha: 0.12 + 0.26 * Math.sin((Math.PI * (k + mitte)) / (STRAENGE - 1)) }));
+      .map((k) => ({ k, d: pfad(k), alpha: 0.16 + 0.24 * Math.sin((Math.PI * (k + mitte)) / (STRAENGE - 1)) }));
     const lang = [0];
     for (let i = 1; i < pts.length; i++) lang.push(lang[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
     const gesamt = lang[lang.length - 1];

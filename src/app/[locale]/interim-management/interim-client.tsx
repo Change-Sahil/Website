@@ -26,12 +26,20 @@ function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
-export default function InterimClient({ profilUrl }: { profilUrl: string | null }) {
+type Profile = { de: string | null; en: string | null };
+
+export default function InterimClient({ profile }: { profile: Profile }) {
   const locale = useLocale();
   const t = useTranslations("interim");
   const title = asArray<string>(t.raw("title"));
   const items = asArray<Situation>(t.raw("situations.items"));
   const n = items.length || 1;
+  const groups = asArray<{ label: string; roles: string }>(t.raw("mandates.groups"));
+  // Die Fassung in der Seitensprache zuerst, die andere danach
+  const reihenfolge: ("de" | "en")[] = locale === "en" ? ["en", "de"] : ["de", "en"];
+  const profilLinks = reihenfolge
+    .filter((lang) => profile[lang])
+    .map((lang) => ({ lang, url: profile[lang] as string, text: t(`mandates.profile.${lang}`) }));
 
   const [sel, setSel] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -178,17 +186,37 @@ export default function InterimClient({ profilUrl }: { profilUrl: string | null 
             <p className="im-roles-lead">
               {t("mandates.lead")} <span>{t("mandates.leadHi")}</span>
             </p>
-            <p className="im-roles-list">{t("mandates.roles")}</p>
-            {/* erscheint erst, wenn die Profil-PDF in public/ liegt */}
-            {profilUrl && (
-              <a className="im-profile" href={profilUrl} download>
-                <svg className="im-profile-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true" focusable="false">
-                  <path d="M1.5 1.5h8l5 5v12h-13z M9.5 1.5v5h5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-                  <path d="M8 9v6 M5.5 12.5 8 15l2.5-2.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <span>{t("mandates.profile")}</span>
-                <span className="im-profile-format">{t("mandates.profileFormat")}</span>
-              </a>
+            <dl className="im-roles-groups">
+              {groups.map((g) => (
+                <div key={g.label}>
+                  <dt>{g.label}</dt>
+                  <dd>{g.roles}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* Profile in beiden Sprachen; die Fassung der Seitensprache steht vorn */}
+            {profilLinks.length > 0 && (
+              <div className="im-profile">
+                <p className="im-profile-label">
+                  <svg className="im-profile-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true" focusable="false">
+                    <path d="M1.5 1.5h8l5 5v12h-13z M9.5 1.5v5h5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                    <path d="M8 9v6 M5.5 12.5 8 15l2.5-2.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {t("mandates.profile.label")}
+                </p>
+                <p className="im-profile-links">
+                  {profilLinks.map((p, i) => (
+                    <span key={p.lang}>
+                      {i > 0 && <span className="im-profile-sep" aria-hidden="true"> · </span>}
+                      <a href={p.url} download hrefLang={p.lang} lang={p.lang} type="application/pdf">
+                        {p.text}
+                        <span className="im-profile-format">{t("mandates.profile.format")}</span>
+                        <span className="im-profile-arrow" aria-hidden="true">↓</span>
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
             )}
           </div>
         </div>

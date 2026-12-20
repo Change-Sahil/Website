@@ -7,10 +7,13 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
 
 /**
- * Das Interim-Manager-Profil wird separat erstellt. Der Download-Link
- * erscheint erst, wenn die Datei unter diesem Namen in public/ liegt.
+ * Interim-Manager-Profile in beiden Sprachen. Ein Download-Link erscheint
+ * nur, wenn die jeweilige Datei unter diesem Namen in public/ liegt.
  */
-const PROFIL_DATEI = "interim-manager-profil-seref-sahil.pdf";
+const PROFIL_DATEIEN = {
+  de: "interim-manager-profil-seref-sahil.pdf",
+  en: "interim-manager-profile-seref-sahil-en.pdf",
+} as const;
 
 export async function generateMetadata({
   params,
@@ -20,13 +23,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Interim Management für Produktion, Technik & Operations | Change-Werkstatt Sahil",
-    en: "Interim Management for Production, Engineering & Operations | Change-Werkstatt Sahil",
+    de: "Interim Management für Produktion und Operations | Change-Werkstatt Sahil",
+    en: "Interim Management for Production and Operations | Change-Werkstatt Sahil",
   };
 
   const description: Record<string, string> = {
-    de: "Interim Management für den Mittelstand. Operative Führungsverantwortung in Produktion, Technik und Operations bei Vakanzen, Wachstum und Transformation.",
-    en: "Interim management for mid-sized companies. Operational leadership responsibility in production, engineering and operations during vacancies, growth and transformation.",
+    de: "Interim Management für Produktion und Operations. Übernahme operativer Führungsverantwortung, Leitung von Verbesserungsprojekten, Transformation und Post-Merger-Integration.",
+    en: "Interim management for production and operations, including operational leadership, operational excellence, transformation and post-merger integration.",
   };
 
   const ogLocale: Record<string, string> = {
@@ -67,6 +70,10 @@ export async function generateMetadata({
 }
 
 export default function Page() {
-  const profilVorhanden = fs.existsSync(path.join(process.cwd(), "public", PROFIL_DATEI));
-  return <InterimClient profilUrl={profilVorhanden ? `/${PROFIL_DATEI}` : null} />;
+  const vorhanden = (datei: string) => fs.existsSync(path.join(process.cwd(), "public", datei));
+  const profile = {
+    de: vorhanden(PROFIL_DATEIEN.de) ? `/${PROFIL_DATEIEN.de}` : null,
+    en: vorhanden(PROFIL_DATEIEN.en) ? `/${PROFIL_DATEIEN.en}` : null,
+  };
+  return <InterimClient profile={profile} />;
 }

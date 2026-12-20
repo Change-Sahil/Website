@@ -617,10 +617,10 @@
     "eyebrow": "Interim Management",
     "title": [
       "Operational",
-      "responsibility",
-      "for a set term."
+      "leadership",
+      "on an interim basis."
     ],
-    "intro": "I take over the management of production areas, sites and operational organisations for a set term, to secure ongoing operations, build capacity or implement change.",
+    "intro": "I take on interim responsibility for production areas and sites, as well as for improvement and transformation projects. I maintain operational continuity, build capacity and implement change.",
     "photoAlt": "Illustrative black-and-white photo montage of a work situation at a production line",
     "situations": {
       "title": "Assignments.",
@@ -652,16 +652,29 @@
       ]
     },
     "mandates": {
-      "title": "Possible mandates.",
-      "lead": "From divisional and site management to",
-      "leadHi": "company-wide operations responsibility.",
-      "roles": "Head of Production and Manufacturing · Plant and Site Manager · Head of Operations · Director / VP Operations · COO",
-      "profile": "Download interim manager profile",
-      "profileFormat": "PDF"
+      "title": "Potential assignments.",
+      "lead": "Operational line management and",
+      "leadHi": "leadership of business transformation projects.",
+      "groups": [
+        {
+          "label": "Line management",
+          "roles": "Production / Manufacturing Management · Plant / Site Management · Head of Operations · Director / VP Operations · COO"
+        },
+        {
+          "label": "Project and transformation leadership",
+          "roles": "Operational Excellence Manager · Head of Operational Excellence · Project and Programme Management · Transformation Leadership · Post-Merger Integration"
+        }
+      ],
+      "profile": {
+        "label": "Download Interim Manager Profile",
+        "de": "Deutsch",
+        "en": "English",
+        "format": "PDF"
+      }
     },
     "contact": {
-      "title": "Need leadership\nfor a set term?",
-      "text": "Let us talk about your leadership situation and a possible mandate.",
+      "title": "Where do you need\ninterim leadership?",
+      "text": "Let's discuss your leadership needs and the potential assignment.",
       "cta": "Request a conversation",
       "altText": "You need support without handing over leadership responsibility?",
       "altLink": "To consulting"

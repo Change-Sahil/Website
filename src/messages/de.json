@@ -763,7 +763,7 @@
       "Verantwortung",
       "auf Zeit."
     ],
-    "intro": "Ich übernehme die Leitung von Produktionsbereichen, Standorten und betrieblichen Organisationen auf Zeit, um den laufenden Betrieb zu sichern, Kapazitäten aufzubauen oder Veränderungen umzusetzen.",
+    "intro": "Ich übernehme auf Zeit die Leitung von Produktionsbereichen und Standorten sowie von Verbesserungs- und Veränderungsprojekten. Dabei sichere ich den laufenden Betrieb, baue Kapazitäten auf oder setze Veränderungen um.",
     "photoAlt": "Illustrative Schwarz-Weiß-Fotomontage einer Arbeitssituation an einer Produktionsanlage",
     "situations": {
       "title": "Einsatzsituationen.",
@@ -796,15 +796,28 @@
     },
     "mandates": {
       "title": "Mögliche Mandate.",
-      "lead": "Von der Bereichs- und Standortleitung bis zur",
-      "leadHi": "unternehmensweiten Operations-Verantwortung.",
-      "roles": "Produktions- und Fertigungsleitung · Werks- und Standortleitung · Head of Operations · Director / VP Operations · COO",
-      "profile": "Interim-Manager-Profil herunterladen",
-      "profileFormat": "PDF"
+      "lead": "Operative Linienverantwortung und",
+      "leadHi": "Leitung betrieblicher Veränderungsprojekte.",
+      "groups": [
+        {
+          "label": "Linienverantwortung",
+          "roles": "Produktions- und Fertigungsleitung · Werks- und Standortleitung · Head of Operations · Director / VP Operations · COO"
+        },
+        {
+          "label": "Projekt- und Veränderungsverantwortung",
+          "roles": "Operational Excellence Manager · Head of Operational Excellence · Projekt- und Programmleitung · Transformationsleitung · Post-Merger-Integration"
+        }
+      ],
+      "profile": {
+        "label": "Interim-Manager-Profil herunterladen",
+        "de": "Deutsch",
+        "en": "English",
+        "format": "PDF"
+      }
     },
     "contact": {
       "title": "Wo brauchen Sie\nFührung auf Zeit?",
-      "text": "Lassen Sie uns über Ihre Führungssituation und ein mögliches Mandat sprechen.",
+      "text": "Lassen Sie uns über Ihre Führungssituation und das mögliche Mandat sprechen.",
       "cta": "Gespräch anfragen",
       "altText": "Sie benötigen Unterstützung, ohne Führungsverantwortung abzugeben?",
       "altLink": "Zur Beratung"

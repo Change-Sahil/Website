@@ -62,17 +62,34 @@
 
 /* ── Mögliche Mandate: kompakt auf Graphit ─────────────────────────── */
 .pg-interim .im-roles{background:var(--dark);color:#f5f5f3}
-.pg-interim .im-roles .im-inner{padding-block:clamp(53px,5.5vw,90px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(25px,5vw,80px);align-items:center}
+.pg-interim .im-roles .im-inner{padding-block:clamp(64px,6.6vw,110px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(25px,5vw,80px);align-items:start}
 .pg-interim .im-roles h2{color:#d1a283;font:400 clamp(29px,2.7vw,43px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
 .pg-interim .im-roles-lead{font:400 clamp(25px,2.55vw,43px)/1.19 Georgia,'Times New Roman',serif;letter-spacing:-.033em}
 .pg-interim .im-roles-lead span{color:var(--mint)}
-.pg-interim .im-roles-list{margin-top:14px !important;color:#d4d8d6;font-size:clamp(15px,1.05vw,17px);line-height:1.6}
+.pg-interim .im-roles-groups{display:grid;gap:clamp(18px,1.6vw,24px);margin-top:clamp(28px,2.6vw,40px)}
+.pg-interim .im-roles-groups dt{color:#d1a283;font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+.pg-interim .im-roles-groups dd{margin:0;color:#d4d8d6;font-size:clamp(15px,1.05vw,17px);line-height:1.6}
+.pg-interim .im-profile{margin-top:clamp(36px,3.4vw,50px);padding-top:clamp(20px,1.8vw,26px);border-top:1px solid rgba(209,162,131,.45);display:flex;flex-wrap:wrap;align-items:center;column-gap:28px;row-gap:8px}
+.pg-interim .im-profile-label{display:inline-flex;align-items:center;gap:10px;color:#f5f5f3;font-size:15px}
+.pg-interim .im-profile-icon{flex:none;color:#d1a283;align-self:center}
+.pg-interim .im-profile-links{font-size:15px;color:#8b918f}
+.pg-interim .im-profile-links a{color:#f5f5f3;text-decoration:underline;text-decoration-color:rgba(209,162,131,.6);text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}
+.pg-interim .im-profile-links a:hover{text-decoration-color:#d1a283}
+.pg-interim .im-profile-links a:focus-visible{outline:2px solid #72c5c6;outline-offset:4px}
+.pg-interim .im-profile-format{display:inline-block;margin-left:8px;font-size:11px;letter-spacing:.06em;line-height:1.35;color:#d1a283;border:1px solid rgba(209,162,131,.55);padding:0 5px;vertical-align:2px}
+.pg-interim .im-profile-arrow{display:inline-block;margin-left:6px;color:#d1a283;text-decoration:none}
+/* Rollengruppen und Download auf breiten Bildschirmen über die volle Breite, damit jede Gruppe einzeilig bleibt */
+@media(min-width:1280px){
+  .pg-interim .im-roles .im-inner>div{display:contents}
+  .pg-interim .im-roles-lead{grid-column:2}
+  .pg-interim .im-roles-groups,.pg-interim .im-profile{grid-column:1/-1}
+  .pg-interim .im-roles-groups{margin-top:clamp(8px,1vw,16px)}
+  .pg-interim .im-profile{margin-top:0}
+  .pg-interim .im-roles .im-inner{row-gap:clamp(28px,2.6vw,40px);align-items:center}
+}
+/* Englische Kontaktüberschrift ist etwas länger als die deutsche */
+.pg-interim .im-contact h2:lang(en){font-size:clamp(44px,5.8vw,86px)}
 /* Profil-Download: leiser Textlink in Weiß mit Kupfer-Symbol und Formatangabe */
-.pg-interim .im-profile{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,2.4vw,34px);color:#f5f5f3;font-size:15px;text-decoration:underline;text-decoration-color:rgba(209,162,131,.6);text-decoration-thickness:1px;text-underline-offset:5px}
-.pg-interim .im-profile:hover{text-decoration-color:#d1a283}
-.pg-interim .im-profile:focus-visible{outline:2px solid #72c5c6;outline-offset:4px}
-.pg-interim .im-profile-icon{flex:none;color:#d1a283}
-.pg-interim .im-profile-format{font-size:11px;letter-spacing:.06em;color:#d1a283;border:1px solid rgba(209,162,131,.55);padding:1px 5px;text-decoration:none}
 
 /* ── Gesprächsanfrage wie auf der Beratungsseite ───────────────────── */
 .pg-interim .im-contact{background:#fff}
@@ -137,7 +154,7 @@
   .pg-interim .im-content{gap:25px}
   .pg-interim .im-reading h3{font-size:29px;margin-bottom:10px}
   .pg-interim .im-proof{margin-top:17px;padding-top:13px}
-  .pg-interim .im-roles .im-inner{padding-block:48px;gap:16px}
+  .pg-interim .im-roles .im-inner{padding-block:58px;gap:16px}
   .pg-interim .im-roles-lead{font-size:30px}
   .pg-interim .im-contact .im-inner{grid-template-columns:1fr;gap:25px;padding-block:47px}
   .pg-interim .im-contact h2{font-size:49px}
@@ -145,3 +162,4 @@
 @media(prefers-reduced-motion:reduce){
   .pg-interim .im-sheet,.pg-interim .im-tab,.pg-interim .im-tab::after,.pg-interim .im-reading article,.pg-interim .im-cta{transition:none}
 }
+@media(max-width:560px){.pg-interim .im-contact h2:lang(en){font-size:43px}}

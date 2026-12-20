@@ -798,15 +798,16 @@
       "title": "Mögliche Mandate.",
       "lead": "Von der Bereichs- und Standortleitung bis zur",
       "leadHi": "unternehmensweiten Operations-Verantwortung.",
-      "roles": "Produktions- und Fertigungsleitung · Werks- und Standortleitung · Head of Operations · Director / VP Operations · COO"
+      "roles": "Produktions- und Fertigungsleitung · Werks- und Standortleitung · Head of Operations · Director / VP Operations · COO",
+      "profile": "Interim-Manager-Profil herunterladen",
+      "profileFormat": "PDF"
     },
     "contact": {
-      "title": "Was steht bei\nIhnen an?",
+      "title": "Wo brauchen Sie\nFührung auf Zeit?",
       "text": "Lassen Sie uns über Ihre aktuelle Führungssituation und das mögliche Mandat sprechen.",
       "cta": "Gespräch anfragen",
       "altText": "Sie benötigen Unterstützung, ohne Führungsverantwortung abzugeben?",
-      "altLink": "Zur Beratung",
-      "profile": "Interim-Manager-Profil herunterladen (PDF)"
+      "altLink": "Zur Beratung"
     }
   },
   "start": {

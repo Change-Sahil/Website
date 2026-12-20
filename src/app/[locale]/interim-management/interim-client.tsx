@@ -4,7 +4,8 @@
 // Aufbau: Hero mit Schwarz-Weiß-Foto, Einsatzsituationen als Bildkomposition mit drei
 // überlagerten Fotos und drei großen Begriffen, Mögliche Mandate auf Graphit, Gesprächsanfrage.
 // Einsatzsituationen: Begriff oder Bild wählen; das gewählte Bild rückt nach vorn und wird größer,
-// die beiden anderen ordnen sich neu. Mobil zusätzlich per Wischen. Kein automatischer Wechsel.
+// die beiden anderen ordnen sich neu; ein Klick auf das vordere Bild zeigt das nächste Thema
+// (Übernehmen → Aufbauen → Verändern → Übernehmen). Mobil zusätzlich per Wischen. Kein automatischer Wechsel.
 "use client";
 
 import Link from "next/link";
@@ -137,7 +138,7 @@ export default function InterimClient({ profilUrl }: { profilUrl: string | null 
                   type="button"
                   aria-label={it.choose}
                   aria-pressed={sel === i}
-                  onClick={() => choose(i)}
+                  onClick={() => choose(i === sel ? sel + 1 : i)}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={BILDER[i]?.src} alt="" width={BILDER[i]?.w} height={BILDER[i]?.h} loading="lazy" decoding="async" />
@@ -178,6 +179,17 @@ export default function InterimClient({ profilUrl }: { profilUrl: string | null 
               {t("mandates.lead")} <span>{t("mandates.leadHi")}</span>
             </p>
             <p className="im-roles-list">{t("mandates.roles")}</p>
+            {/* erscheint erst, wenn die Profil-PDF in public/ liegt */}
+            {profilUrl && (
+              <a className="im-profile" href={profilUrl} download>
+                <svg className="im-profile-icon" viewBox="0 0 16 20" width="14" height="18" aria-hidden="true" focusable="false">
+                  <path d="M1.5 1.5h8l5 5v12h-13z M9.5 1.5v5h5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+                  <path d="M8 9v6 M5.5 12.5 8 15l2.5-2.5" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                <span>{t("mandates.profile")}</span>
+                <span className="im-profile-format">{t("mandates.profileFormat")}</span>
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -195,11 +207,6 @@ export default function InterimClient({ profilUrl }: { profilUrl: string | null 
             <Link href={`/${locale}/services`} className="im-alt-link">
               {t("contact.altLink")} <span aria-hidden="true">↗</span>
             </Link>
-            {profilUrl && (
-              <a className="im-alt-link im-profile" href={profilUrl} download>
-                {t("contact.profile")}
-              </a>
-            )}
           </div>
         </div>
       </section>

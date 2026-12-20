@@ -62,11 +62,17 @@
 
 /* ── Mögliche Mandate: kompakt auf Graphit ─────────────────────────── */
 .pg-interim .im-roles{background:var(--dark);color:#f5f5f3}
-.pg-interim .im-roles .im-inner{padding-block:clamp(41px,4.3vw,70px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(25px,5vw,80px);align-items:center}
+.pg-interim .im-roles .im-inner{padding-block:clamp(53px,5.5vw,90px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(25px,5vw,80px);align-items:center}
 .pg-interim .im-roles h2{color:#d1a283;font:400 clamp(29px,2.7vw,43px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
 .pg-interim .im-roles-lead{font:400 clamp(25px,2.55vw,43px)/1.19 Georgia,'Times New Roman',serif;letter-spacing:-.033em}
 .pg-interim .im-roles-lead span{color:var(--mint)}
-.pg-interim .im-roles-list{margin-top:12px !important;color:#d4d8d6;font-size:14px;line-height:1.6}
+.pg-interim .im-roles-list{margin-top:14px !important;color:#d4d8d6;font-size:clamp(15px,1.05vw,17px);line-height:1.6}
+/* Profil-Download: leiser Textlink in Weiß mit Kupfer-Symbol und Formatangabe */
+.pg-interim .im-profile{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(24px,2.4vw,34px);color:#f5f5f3;font-size:15px;text-decoration:underline;text-decoration-color:rgba(209,162,131,.6);text-decoration-thickness:1px;text-underline-offset:5px}
+.pg-interim .im-profile:hover{text-decoration-color:#d1a283}
+.pg-interim .im-profile:focus-visible{outline:2px solid #72c5c6;outline-offset:4px}
+.pg-interim .im-profile-icon{flex:none;color:#d1a283}
+.pg-interim .im-profile-format{font-size:11px;letter-spacing:.06em;color:#d1a283;border:1px solid rgba(209,162,131,.55);padding:1px 5px;text-decoration:none}
 
 /* ── Gesprächsanfrage wie auf der Beratungsseite ───────────────────── */
 .pg-interim .im-contact{background:#fff}
@@ -82,9 +88,13 @@
 .pg-interim .im-alt-link span{text-decoration:none}
 .pg-interim .im-alt-link:hover{color:#003e42}
 .pg-interim .im-alt-link:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
-.pg-interim .im-profile{display:flex;margin-top:12px}
 
 /* ── Breakpoints ─────────────────────────────────────────────────────── */
+/* großer Desktop: Foto etwa 9 % größer und näher an die Typografie */
+@media(min-width:1151px){
+  .pg-interim .im-hero-in{min-height:clamp(566px,45.8vw,785px)}
+  .pg-interim .im-hero-photo{right:calc(var(--px) + 3.5vw);max-width:50%}
+}
 @media(max-width:1150px){
   .pg-interim .im-hero-in{min-height:490px}
   .pg-interim .im-hero-photo{max-width:43%}
@@ -127,7 +137,7 @@
   .pg-interim .im-content{gap:25px}
   .pg-interim .im-reading h3{font-size:29px;margin-bottom:10px}
   .pg-interim .im-proof{margin-top:17px;padding-top:13px}
-  .pg-interim .im-roles .im-inner{padding-block:38px;gap:16px}
+  .pg-interim .im-roles .im-inner{padding-block:48px;gap:16px}
   .pg-interim .im-roles-lead{font-size:30px}
   .pg-interim .im-contact .im-inner{grid-template-columns:1fr;gap:25px;padding-block:47px}
   .pg-interim .im-contact h2{font-size:49px}

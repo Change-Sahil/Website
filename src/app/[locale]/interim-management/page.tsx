@@ -7,7 +7,7 @@ const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
 
 /**
- * Das Interim-Manager-Profil wird separat erstellt. Der Download-Knopf
+ * Das Interim-Manager-Profil wird separat erstellt. Der Download-Link
  * erscheint erst, wenn die Datei unter diesem Namen in public/ liegt.
  */
 const PROFIL_DATEI = "interim-manager-profil-seref-sahil.pdf";
@@ -20,11 +20,13 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Interim Management | Werkleitung, Operations, Restrukturierung",
+    de: "Interim Management für Produktion, Technik & Operations | Change-Werkstatt Sahil",
+    en: "Interim Management for Production, Engineering & Operations | Change-Werkstatt Sahil",
   };
 
   const description: Record<string, string> = {
-    de: "Operative Führung auf Zeit: Werk- und Produktionsleitung, Head of Operations, operative Geschäftsführung, Restrukturierung, Integration und Standortaufbau. Über 25 Jahre Industrie- und Managementerfahrung.",
+    de: "Interim Management für den Mittelstand. Operative Führungsverantwortung in Produktion, Technik und Operations bei Vakanzen, Wachstum und Transformation.",
+    en: "Interim management for mid-sized companies. Operational leadership responsibility in production, engineering and operations during vacancies, growth and transformation.",
   };
 
   const ogLocale: Record<string, string> = {

@@ -758,163 +758,56 @@
   },
   "interim": {
     "eyebrow": "Interim Management",
-    "title": "Operative Führung auf Zeit.",
-    "intro": "Wenn eine Führungsposition unbesetzt ist, ein Standort aufgebaut, ein Bereich neu geordnet oder ein Programm zum Ziel geführt werden muss, übernehme ich als Interim Manager die operative Verantwortung. Mit vereinbarter Rolle, festgelegten Befugnissen und einem definierten Ziel.",
-    "occasions": {
-      "title": "Typische Anlässe",
+    "title": [
+      "Operative",
+      "Verantwortung",
+      "auf Zeit."
+    ],
+    "intro": "Ich übernehme Führungs- und Entscheidungsverantwortung in Produktion, Technik und Operations. Bei Vakanzen, Wachstum, Standortaufbau und betrieblichen Veränderungen.",
+    "photoAlt": "Illustrative Schwarz-Weiß-Fotomontage einer Arbeitssituation an einer Produktionsanlage",
+    "situations": {
+      "title": "Einsatzsituationen.",
+      "label": "Einsatzsituation wählen",
+      "imagesLabel": "Einsatzsituationen in Bildern",
+      "proofLabel": "Aus eigener Praxis",
       "items": [
-        "Eine Führungsposition ist frei, durch Ausscheiden, Krankheit oder bis zur Neubesetzung.",
-        "Das Unternehmen wächst schneller, als die bestehende Organisation mitwachsen kann.",
-        "Ein Standort wird aufgebaut, erweitert oder verlagert.",
-        "Produktivität, Kosten oder Liefertreue liegen dauerhaft unter Plan.",
-        "Ein Bereich muss neu organisiert oder ein Transformationsprogramm geführt werden.",
-        "Nachfolge, Integration nach einer Übernahme oder Restrukturierung verlangen zusätzliche operative Führung."
-      ]
-    },
-    "fields": {
-      "title": "Einsatzfelder",
-      "roles": {
-        "title": "Führungsrollen auf Zeit",
-        "items": [
-          "Werk- und Standortleitung",
-          "Produktionsleitung",
-          "Bereichsleitung",
-          "Head of Operations / Multi-Site Management",
-          "Operative Geschäftsführung / COO"
-        ]
-      },
-      "mandates": {
-        "title": "Aufgabenbezogene Managementmandate",
-        "items": [
-          "Operational Excellence",
-          "Operative Restrukturierung",
-          "Organisationsentwicklung und Reorganisation",
-          "Transformationsmanagement",
-          "Operative Post-Merger Integration",
-          "Standort- und Kapazitätsaufbau",
-          "Programm- und Projektleitung"
-        ]
-      }
-    },
-    "comparison": {
-      "title": "Beratung und Interim Management im Vergleich",
-      "columns": [
-        "",
-        "Beratung",
-        "Interim Management"
-      ],
-      "rows": [
-        [
-          "Verantwortung",
-          "bleibt bei Ihrer Führung",
-          "ich übernehme definierte Führungs- und Entscheidungsverantwortung auf Zeit"
-        ],
-        [
-          "Rolle",
-          "Sparringspartner, Moderation, Begleitung im Betrieb",
-          "Führungskraft in Ihrer Organisation, mit Team und Berichtslinie"
-        ],
-        [
-          "Umfang",
-          "punktuell bis mehrmonatig",
-          "Voll- oder Teilzeit für die Dauer des Mandats"
-        ]
-      ],
-      "common": "Gemeinsamer Anspruch: betriebliche Strukturen, die wirken und dauerhaft funktionieren."
-    },
-    "process": {
-      "title": "Ablauf eines Mandats",
-      "steps": [
         {
-          "title": "Erstgespräch",
-          "text": "Ausgangslage, Aufgabe und zeitlicher Rahmen."
+          "term": "Übernehmen.",
+          "choose": "Übernehmen auswählen",
+          "title": "Führung im laufenden Betrieb.",
+          "text": "Vakante Führungsfunktionen besetzen, den Betrieb steuern und operative Entscheidungen treffen.",
+          "proof": "Standortübergreifende Bereichsleitung für Produktion, Qualität, Arbeitsvorbereitung und Logistik. Führung einer Matrixorganisation."
         },
         {
-          "title": "Mandatsklärung",
-          "text": "Ziele, Rolle, Befugnisse und Berichtslinie werden schriftlich vereinbart."
+          "term": "Aufbauen.",
+          "choose": "Aufbauen auswählen",
+          "title": "Kapazitäten und Standorte.",
+          "text": "Produktionskapazitäten erweitern, Standorte aufbauen und die erforderlichen Prozesse und Strukturen etablieren.",
+          "proof": "Aufbau eines zusätzlichen Produktionsstandorts und einer eigenen Metallfertigung. Skalierung von Produktionskapazitäten."
         },
         {
-          "title": "Einstieg und Übernahme der Verantwortung",
-          "text": "Lagebild in den ersten Wochen, Prioritäten mit der Geschäftsführung abgestimmt."
-        },
-        {
-          "title": "Operative Führung und Umsetzung",
-          "text": "Führung des Bereichs, regelmäßige Berichte an die Geschäftsführung."
-        },
-        {
-          "title": "Strukturierte Übergabe und Mandatsabschluss",
-          "text": "Übergabe an die Nachfolge oder Abschluss mit Erreichen der vereinbarten Ziele."
+          "term": "Verändern.",
+          "choose": "Verändern auswählen",
+          "title": "Leistung und Organisation.",
+          "text": "Produktionsleistung verbessern, Technologien integrieren und betriebliche Strukturen im laufenden Betrieb neu ausrichten.",
+          "proof": "Automatisierung von Teilen der Produktion und Qualitätskontrolle, Wertstromoptimierung und Neugestaltung der Produktionsorganisation."
         }
       ]
     },
-    "experience": {
-      "title": "Erfahrung aus eigener Managementverantwortung",
-      "items": [
-        {
-          "title": "Standortübergreifende Bereichsleitung",
-          "sector": "Industrielle Fertigung für die Telekommunikationsinfrastruktur",
-          "text": "Verantwortung für Produktion, Arbeitsvorbereitung, Qualitätssicherung, Logistik, Facility Management und betriebliches Verbesserungswesen an zwei Standorten mit 30–50 Mitarbeitenden und vier direkt berichtenden Führungskräften. Direkte Berichtslinie an die Geschäftsführung, Mitglied im unternehmerischen Lenkungskreis. Aufbau eines zusätzlichen Produktionsstandorts, Integration einer eigenen Metallfertigung, Skalierung der Produktionskapazitäten in einer starken Wachstumsphase und Reorganisation der betrieblichen Strukturen. Sechsstellige Budget- und Investitionsverantwortung.",
-          "facts": [
-            "2 Standorte",
-            "30–50 Mitarbeitende",
-            "4 direkt berichtende Führungskräfte"
-          ]
-        },
-        {
-          "title": "Value Stream Management",
-          "sector": "Medizintechnik",
-          "text": "Verantwortung für einen Wertstrom der medizinischen Serienfertigung mit rund 70 Mitarbeitenden und sechs direkt berichtenden Führungskräften. Mitglied des Management-Teams, Leitung einer funktionsübergreifenden Matrixorganisation. Wertstromoptimierung, Kostenreduzierung, Automatisierung, Budget- und Kostenstellenverantwortung.",
-          "facts": [
-            "rund 70 Mitarbeitende",
-            "6 direkt berichtende Führungskräfte",
-            "Management-Team"
-          ]
-        },
-        {
-          "title": "Fertigungsleitung und Prozesstechnik",
-          "sector": "Optische Industrie",
-          "text": "Langjährige Tätigkeit in technisch-operativen Funktionen bis hin zur disziplinarischen Führung eines Fertigungsbereichs mit bis zu 40 Mitarbeitenden im Vier-Schicht-Betrieb. Produktionssteuerung, Prozessoptimierung, Lean Management, Six Sigma und Automatisierung.",
-          "facts": [
-            "bis zu 40 Mitarbeitende",
-            "Vier-Schicht-Betrieb"
-          ]
-        }
-      ],
-      "linkedInText": "Den vollständigen beruflichen Werdegang finden Sie auf LinkedIn.",
-      "linkedInLabel": "LinkedIn-Profil"
+    "mandates": {
+      "title": "Mögliche Mandate.",
+      "lead": "Von der Bereichs- und Standortleitung bis zur",
+      "leadHi": "unternehmensweiten Operations-Verantwortung.",
+      "roles": "Produktions- und Fertigungsleitung · Werks- und Standortleitung · Head of Operations · Director / VP Operations · COO"
     },
-    "conditions": {
-      "title": "Rahmen",
-      "items": [
-        "Mandatsdauer flexibel, je nach Aufgabe",
-        "Voll- oder Teilzeit nach Vereinbarung",
-        "Einsätze in Deutschland und international",
-        "Sprachen: Deutsch (Muttersprache), Englisch und Türkisch (C1), Spanisch und Arabisch (B2)",
-        "Konditionen im persönlichen Gespräch"
-      ]
-    },
-    "cta": {
-      "text": "Sie benötigen kurzfristig operative Führungskapazität oder suchen einen erfahrenen Manager für eine zeitlich begrenzte Aufgabe? Gerne bespreche ich mit Ihnen die Ausgangslage und die Möglichkeiten einer Zusammenarbeit.",
+    "contact": {
+      "title": "Was steht bei\nIhnen an?",
+      "text": "Lassen Sie uns über Ihre aktuelle Führungssituation und das mögliche Mandat sprechen.",
+      "cta": "Gespräch anfragen",
+      "altText": "Sie benötigen Unterstützung, ohne Führungsverantwortung abzugeben?",
+      "altLink": "Zur Beratung",
       "profile": "Interim-Manager-Profil herunterladen (PDF)"
-    },
-    "facts": [
-      {
-        "value": "25+",
-        "label": "Jahre Industrie- und Managementerfahrung"
-      },
-      {
-        "value": "rund 70",
-        "label": "Mitarbeitende im größten Verantwortungsbereich"
-      },
-      {
-        "value": "2",
-        "label": "Standorte standortübergreifend geleitet"
-      },
-      {
-        "value": "5",
-        "label": "Sprachen"
-      }
-    ]
+    }
   },
   "start": {
     "logoAlt": "Change-Werkstatt Sahil. Effizienz und Kultur im Einklang",

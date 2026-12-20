@@ -1,203 +1,206 @@
 // src/app/[locale]/interim-management/interim-client.tsx
 //
-// Interim Management in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
-// Aufbau: Titel auf Graphit mit Kennzahlen, Bildband, Anlässe, Einsatzfelder, Vergleich,
-// Ablauf, Erfahrung, Rahmen, Gesprächsanfrage mit optionalem Profil-Download.
+// Interim Management nach Entwurf A3 (Gestaltung C2). Styles in interim.css.
+// Aufbau: Hero mit Schwarz-Weiß-Foto, Einsatzsituationen als Bildkomposition mit drei
+// überlagerten Fotos und drei großen Begriffen, Mögliche Mandate auf Graphit, Gesprächsanfrage.
+// Einsatzsituationen: Begriff oder Bild wählen; das gewählte Bild rückt nach vorn und wird größer,
+// die beiden anderen ordnen sich neu. Mobil zusätzlich per Wischen. Kein automatischer Wechsel.
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type TouchEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import "./interim.css";
 
-const LINKEDIN = "https://www.linkedin.com/in/seref-sahil-78304aa4/";
+/** Fotos der Einsatzsituationen in der Reihenfolge der Begriffe */
+const BILDER = [
+  { src: "/images/interim-uebernehmen.webp", w: 1024, h: 1536 },
+  { src: "/images/interim-aufbauen.webp", w: 512, h: 1024 },
+  { src: "/images/interim-veraendern.webp", w: 512, h: 1024 },
+];
 
-type Step = { title: string; text: string };
-type Experience = { title: string; sector: string; text: string; facts?: string[] };
-type Fact = { value: string; label: string };
+type Situation = { term: string; choose: string; title: string; text: string; proof: string };
 
-function asArray<T = unknown>(value: unknown): T[] {
+function asArray<T>(value: unknown): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
-
-const nr = (i: number) => String(i + 1).padStart(2, "0");
 
 export default function InterimClient({ profilUrl }: { profilUrl: string | null }) {
   const locale = useLocale();
   const t = useTranslations("interim");
-  const nav = useTranslations("nav");
+  const title = asArray<string>(t.raw("title"));
+  const items = asArray<Situation>(t.raw("situations.items"));
+  const n = items.length || 1;
 
-  const occasions = asArray<string>(t.raw("occasions.items"));
-  const roles = asArray<string>(t.raw("fields.roles.items"));
-  const mandates = asArray<string>(t.raw("fields.mandates.items"));
-  const columns = asArray<string>(t.raw("comparison.columns"));
-  const rows = asArray<string[]>(t.raw("comparison.rows"));
-  const steps = asArray<Step>(t.raw("process.steps"));
-  const experience = asArray<Experience>(t.raw("experience.items"));
-  const conditions = asArray<string>(t.raw("conditions.items"));
-  const facts = asArray<Fact>(t.has("facts") ? t.raw("facts") : []);
+  const [sel, setSel] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const choose = (i: number) => setSel(((i % n) + n) % n);
+  /** Platz eines Bildes in der Komposition: gewählt vorn, das nächste rechts, das übrige links */
+  const place = (j: number) => (j === sel ? "front" : j === (sel + 1) % n ? "right" : "left");
+
+  const onKey = (e: KeyboardEvent, i: number) => {
+    let j: number | undefined;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % n;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i + n - 1) % n;
+    if (e.key === "Home") j = 0;
+    if (e.key === "End") j = n - 1;
+    if (j === undefined) return;
+    e.preventDefault();
+    choose(j);
+    tabs.current[j]?.focus();
+  };
+
+  // Wischen auf der Bildkomposition: nach links das nächste, nach rechts das vorige Thema
+  const touch = useRef({ x: 0, y: 0, swiped: 0 });
+  const onTouchStart = (e: TouchEvent) => {
+    touch.current.x = e.changedTouches[0].clientX;
+    touch.current.y = e.changedTouches[0].clientY;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const dx = e.changedTouches[0].clientX - touch.current.x;
+    const dy = e.changedTouches[0].clientY - touch.current.y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      touch.current.swiped = Date.now();
+      choose(sel + (dx < 0 ? 1 : -1));
+    }
+  };
+  // ein Wischen löst nicht zusätzlich den Klick auf das Bild unter dem Finger aus
+  const onStageClick = (e: MouseEvent) => {
+    if (Date.now() - touch.current.swiped < 400) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
 
   return (
     <div className="pg-interim">
-      {/* Titel auf Graphit mit Kennzahlen */}
-      <section className="s dark im-head">
-        <span className="kicker">{t("eyebrow")}</span>
-        <h1>{t("title")}</h1>
-        <p className="lead im-intro">{t("intro")}</p>
-        {facts.length > 0 && (
-          <ul className="facts im-facts">
-            {facts.map((f, i) => (
-              <li key={i}>
-                <b className={i === 0 ? "copper" : undefined}>{f.value}</b>
-                <span>{f.label}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      <div className="band im-band">
-        <Image
-          src="/images/home-01.jpg"
-          alt="Produktionshalle"
-          fill
-          sizes="100vw"
-          style={{ objectPosition: "center 55%" }}
-        />
-      </div>
-
-      {/* Anlässe */}
-      <section className="s">
-        <div className="split">
-          <h2 className="sticky">{t("occasions.title")}</h2>
-          <ol className="rows im-occ">
-            {occasions.map((item, i) => (
-              <li key={i}>
-                <span className="n">{nr(i)}</span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Einsatzfelder */}
-      <section className="s grey">
-        <h2 className="head-gap">{t("fields.title")}</h2>
-        <div className="im-fields">
-          <div>
-            <h3 className="im-sub">{t("fields.roles.title")}</h3>
-            <ul className="terms">
-              {roles.map((r, i) => (
-                <li key={i}>{r}</li>
-              ))}
-            </ul>
+      {/* Hero: Titel links, Foto rechts; das Foto ragt leicht in die folgende Sektion */}
+      <section className="im-hero" aria-labelledby="im-title">
+        <div className="im-hero-in">
+          <div className="im-hero-copy">
+            <p className="im-eyebrow">{t("eyebrow")}</p>
+            <h1 id="im-title">
+              {title.map((line, i) => <span key={i}>{line}</span>)}
+            </h1>
+            <p className="im-intro">{t("intro")}</p>
           </div>
-          <div>
-            <h3 className="im-sub">{t("fields.mandates.title")}</h3>
-            <ul className="terms">
-              {mandates.map((m, i) => (
-                <li key={i}>{m}</li>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="im-hero-photo"
+            src="/images/interim-hero.webp"
+            alt={t("photoAlt")}
+            width={1025}
+            height={1534}
+            fetchPriority="high"
+          />
+        </div>
+      </section>
+
+      {/* Einsatzsituationen: Begriffe, Bildkomposition, Beschreibung */}
+      <section className="im-situations" aria-labelledby="im-situations-title">
+        <div className="im-inner">
+          <h2 className="im-section-title" id="im-situations-title">{t("situations.title")}</h2>
+          <div className="im-tabs" role="tablist" aria-label={t("situations.label")}>
+            {items.map((it, i) => (
+              <button
+                key={i}
+                ref={(b) => { tabs.current[i] = b; }}
+                className="im-tab"
+                role="tab"
+                id={`im-tab-${i}`}
+                type="button"
+                aria-selected={sel === i}
+                aria-controls={`im-panel-${i}`}
+                tabIndex={sel === i ? 0 : -1}
+                onClick={() => choose(i)}
+                onKeyDown={(e) => onKey(e, i)}
+              >
+                {it.term}
+              </button>
+            ))}
+          </div>
+
+          <div className="im-content">
+            <div
+              className="im-stage"
+              role="group"
+              aria-label={t("situations.imagesLabel")}
+              onTouchStart={onTouchStart}
+              onTouchEnd={onTouchEnd}
+              onClickCapture={onStageClick}
+            >
+              {items.map((it, i) => (
+                <button
+                  key={i}
+                  className="im-sheet"
+                  data-place={place(i)}
+                  type="button"
+                  aria-label={it.choose}
+                  aria-pressed={sel === i}
+                  onClick={() => choose(i)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={BILDER[i]?.src} alt="" width={BILDER[i]?.w} height={BILDER[i]?.h} loading="lazy" decoding="async" />
+                </button>
               ))}
-            </ul>
+            </div>
+
+            {/* alle Texte liegen übereinander; der längste bestimmt die Höhe, nichts springt */}
+            <div className="im-reading">
+              {items.map((it, i) => (
+                <article
+                  key={i}
+                  id={`im-panel-${i}`}
+                  role="tabpanel"
+                  aria-labelledby={`im-tab-${i}`}
+                  aria-hidden={sel !== i}
+                  data-active={sel === i}
+                >
+                  <h3>{it.title}</h3>
+                  <p>{it.text}</p>
+                  <div className="im-proof">
+                    <span>{t("situations.proofLabel")}</span>
+                    <p>{it.proof}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Vergleich */}
-      <section className="s dark">
-        <h2 className="small head-gap im-cmp-title">{t("comparison.title")}</h2>
-        <table className="compare">
-          <thead>
-            <tr>
-              {columns.map((c, i) => (
-                <th key={i} scope="col">
-                  {c}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, i) => (
-              <tr key={i}>
-                <th scope="row">{row[0]}</th>
-                {row.slice(1).map((cell, j) => (
-                  <td key={j} data-col={columns[j + 1]}>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="statement im-common">{t("comparison.common")}</p>
-      </section>
-
-      {/* Ablauf */}
-      <section className="s">
-        <h2 className="head-gap">{t("process.title")}</h2>
-        <ol className="steps" style={{ ["--steps" as string]: steps.length }}>
-          {steps.map((s, i) => (
-            <li key={i}>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Erfahrung */}
-      <section className="s">
-        <div className="head-gap">
-          <h2 className="im-exp-title">{t("experience.title")}</h2>
-          <p className="text muted im-linkedin">
-            {t("experience.linkedInText")}{" "}
-            <a className="link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-              {t("experience.linkedInLabel")} ↗
-            </a>
-          </p>
-        </div>
-        <div className="im-exp-list">
-          {experience.map((e, i) => (
-            <article key={i} className="im-exp">
-              <div>
-                <span className="im-sector">{e.sector}</span>
-                <h3>{e.title}</h3>
-                <ul className="im-exp-facts">
-                  {asArray<string>(e.facts).map((f, j) => (
-                    <li key={j}>{f}</li>
-                  ))}
-                </ul>
-              </div>
-              <p className="text">{e.text}</p>
-            </article>
-          ))}
+      {/* Mögliche Mandate: kompakt auf Graphit */}
+      <section className="im-roles" aria-labelledby="im-roles-title">
+        <div className="im-inner">
+          <h2 id="im-roles-title">{t("mandates.title")}</h2>
+          <div>
+            <p className="im-roles-lead">
+              {t("mandates.lead")} <span>{t("mandates.leadHi")}</span>
+            </p>
+            <p className="im-roles-list">{t("mandates.roles")}</p>
+          </div>
         </div>
       </section>
 
-      {/* Rahmen */}
-      <section className="s grey tight">
-        <div className="split">
-          <h2 className="small">{t("conditions.title")}</h2>
-          <ul className="rows plain">
-            {conditions.map((c, i) => (
-              <li key={i}>{c}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Gesprächsanfrage */}
-      <section className="s dark im-cta">
-        <p className="statement">{t("cta.text")}</p>
-        <div className="actions">
-          <Link className="btn petrol" href={`/${locale}/contact`}>
-            {nav("cta")} ↗
-          </Link>
-          {profilUrl && (
-            <a className="link" href={profilUrl} download>
-              {t("cta.profile")}
-            </a>
-          )}
+      {/* Gesprächsanfrage mit Querverweis auf die Beratung */}
+      <section className="im-contact" id="kontakt" aria-labelledby="im-contact-title">
+        <div className="im-inner">
+          <h2 id="im-contact-title" className="pre">{t("contact.title")}</h2>
+          <div className="im-action">
+            <p>{t("contact.text")}</p>
+            <Link href={`/${locale}/contact`} className="im-cta">
+              {t("contact.cta")} <span aria-hidden="true">↗</span>
+            </Link>
+            <p className="im-alt">{t("contact.altText")}</p>
+            <Link href={`/${locale}/services`} className="im-alt-link">
+              {t("contact.altLink")} <span aria-hidden="true">↗</span>
+            </Link>
+            {profilUrl && (
+              <a className="im-alt-link im-profile" href={profilUrl} download>
+                {t("contact.profile")}
+              </a>
+            )}
+          </div>
         </div>
       </section>
     </div>

@@ -178,34 +178,7 @@
 }
 
 /* ══ Interim Management ═════════════════════════════════════════════════════ */
-.cw-page .im-head h1{max-width:11ch}
-.cw-page .im-intro{margin:clamp(36px,4vw,64px) 0 0 auto;max-width:620px;color:#e5e5e5}
-.cw-page .im-facts{margin-top:clamp(56px,7vw,110px)}
-.cw-page .im-facts b{white-space:nowrap;font-size:clamp(42px,4.2vw,76px)}
-.cw-page .im-exp-title{max-width:16ch}
-.cw-page .im-linkedin{margin:28px 0 0 auto;max-width:520px}
-.cw-page .im-band{height:clamp(240px,30vw,500px)}
-.cw-page .im-occ>li{font-size:clamp(17px,1.3vw,20px);line-height:1.5;padding:24px 0}
-.cw-page .im-fields{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}
-.cw-page .im-sub{font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;color:var(--petrol);margin-bottom:18px}
 .cw-page .grey .terms>li,.cw-page .grey .terms>li:first-child{border-color:#bdbdbd}
-.cw-page .im-cmp-title{max-width:18ch}
-.cw-page .im-common{margin-top:clamp(48px,5vw,80px);max-width:26ch;color:#fff}
-.cw-page .im-exp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;padding:clamp(36px,4vw,60px) 0;border-top:1px solid var(--line)}
-.cw-page .im-exp:first-child{border-top:2px solid var(--ink)}
-.cw-page .im-sector{display:block;font-size:15px;font-weight:600;color:var(--petrol);margin-bottom:14px}
-.cw-page .im-exp h3{margin-bottom:22px}
-.cw-page .im-exp-facts{display:flex;flex-wrap:wrap;gap:8px 22px}
-.cw-page .im-exp-facts>li{font-size:15px;color:var(--muted);padding-left:14px;position:relative}
-.cw-page .im-exp-facts>li:before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--copper)}
-.cw-page .im-exp .text{padding-top:6px}
-.cw-page .im-cta .statement{max-width:30ch}
-@media(max-width:850px){
-  .cw-page .im-fields,.cw-page .im-exp{grid-template-columns:1fr;gap:28px}
-  .cw-page .im-intro{margin-left:0}
-  .cw-page .im-linkedin{margin-left:0}
-  .cw-page .im-exp-title{font-size:min(36px,7.6vw)}
-}
 
 /* ══ Vorgehen ═══════════════════════════════════════════════════════════════ */
 .cw-page .ap-head h1{font-size:clamp(64px,10vw,170px);line-height:.9;letter-spacing:-.06em}

@@ -1,0 +1,137 @@
+/* src/app/[locale]/interim-management/interim.css
+ * Interim Management nach Entwurf A3 (Gestaltung C2). Werte wie auf der Beratungsseite:
+ * Georgia für Überschriften, Inter für Text, Hellgrau #EAEBEC, Graphit #171919, Petrol, Kupfer. */
+
+.pg-interim{
+  --surface:#EAEBEC;--ink:#171717;--petrol:#005D63;--dark:#171919;--copper:#946344;--mint:#a2d4d2;
+  --px:clamp(24px,5.2vw,87.36px);
+  --ease:cubic-bezier(.22,.75,.22,1);--move:.7s;
+  overflow-x:clip;
+  font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--ink)
+}
+.pg-interim :is(h1,h2,h3,p){margin:0}
+.pg-interim button{font:inherit;color:inherit}
+.pg-interim .pre{white-space:pre-line}
+.pg-interim .im-inner{max-width:1680px;margin:auto;padding-inline:var(--px)}
+
+/* ── Hero ─────────────────────────────────────────────────────────────
+ * Titel links, Schwarz-Weiß-Foto rechts; das Foto ragt unten leicht in die weiße Sektion. */
+.pg-interim .im-hero{background:var(--surface);position:relative;z-index:1}
+.pg-interim .im-hero-in{max-width:1680px;margin:auto;min-height:clamp(520px,42vw,720px);padding:clamp(45px,5vw,85px) var(--px) clamp(65px,6vw,105px);position:relative;display:flex;align-items:center}
+.pg-interim .im-hero-copy{position:relative;z-index:2;max-width:min(54%,760px)}
+.pg-interim .im-eyebrow{font-size:clamp(15px,1.15vw,19px);margin-bottom:clamp(20px,2vw,34px);color:#454b4b}
+.pg-interim .im-hero h1{font:400 clamp(54px,5.6vw,92px)/1.0 Georgia,'Times New Roman',serif;letter-spacing:-.05em}
+.pg-interim .im-hero h1 span{display:block}
+.pg-interim .im-hero h1 span:last-child{color:var(--petrol)}
+.pg-interim .im-intro{max-width:490px;margin-top:clamp(26px,2.6vw,44px);font-size:clamp(16px,1.25vw,20px);line-height:1.57}
+.pg-interim .im-hero-photo{position:absolute;right:var(--px);top:25px;bottom:-52px;height:calc(100% + 27px);width:auto;max-width:46%;object-fit:contain;object-position:right bottom;z-index:1}
+
+/* ── Einsatzsituationen ───────────────────────────────────────────────
+ * Drei große Begriffe, darunter links die Bildkomposition, rechts der Text des gewählten Themas. */
+.pg-interim .im-situations{background:#fff}
+.pg-interim .im-situations .im-inner{padding-top:clamp(98px,8.5vw,145px);padding-bottom:clamp(60px,6vw,104px)}
+.pg-interim .im-section-title{font:400 clamp(33px,3.2vw,52px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em;color:var(--copper)}
+.pg-interim .im-tabs{display:flex;align-items:baseline;flex-wrap:wrap;gap:clamp(12px,4vw,70px);margin:clamp(24px,3vw,48px) 0 clamp(28px,3.5vw,54px)}
+.pg-interim .im-tab{font:400 clamp(36px,4.9vw,82px)/1.05 Georgia,'Times New Roman',serif;letter-spacing:-.048em;background:none;border:0;padding:0 0 .11em;color:var(--ink);cursor:pointer;position:relative;white-space:nowrap;transition:color .25s ease}
+.pg-interim .im-tab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:#a77556;transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.pg-interim .im-tab[aria-selected=true],.pg-interim .im-tab:hover{color:var(--petrol)}
+.pg-interim .im-tab[aria-selected=true]::after,.pg-interim .im-tab:hover::after{transform:scaleX(1)}
+.pg-interim .im-tab:focus-visible{outline:2px solid var(--petrol);outline-offset:6px}
+.pg-interim .im-tab:nth-child(2){transform:translateY(.12em)}
+.pg-interim .im-tab:nth-child(3){transform:translateY(.24em)}
+
+.pg-interim .im-content{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,.84fr);gap:clamp(35px,5vw,86px);align-items:center}
+/* Bühne mit festem Seitenverhältnis: die Sektionshöhe bleibt beim Wechsel gleich */
+.pg-interim .im-stage{aspect-ratio:1.55;position:relative;min-width:0;isolation:isolate;touch-action:pan-y}
+.pg-interim .im-sheet{position:absolute;padding:0;border:0;background:#d9dcdb;cursor:pointer;overflow:hidden;filter:brightness(.91);box-shadow:0 8px 18px rgba(20,24,24,.08);
+  transition:left var(--move) var(--ease),top var(--move) var(--ease),width var(--move) var(--ease),height var(--move) var(--ease),filter .65s ease,box-shadow .65s ease}
+.pg-interim .im-sheet img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.pg-interim .im-sheet[data-place=left]{left:0;top:17%;width:39%;height:72%;z-index:1}
+.pg-interim .im-sheet[data-place=right]{left:66%;top:9%;width:34%;height:75%;z-index:2}
+.pg-interim .im-sheet[data-place=front]{left:22%;top:0;width:54%;height:100%;z-index:3;filter:brightness(1);box-shadow:0 12px 25px rgba(20,24,24,.17)}
+.pg-interim .im-sheet:hover{filter:brightness(1)}
+.pg-interim .im-sheet:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
+
+.pg-interim .im-reading{display:grid;align-self:center;min-width:0}
+.pg-interim .im-reading article{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .32s ease,transform .33s ease,visibility .33s}
+.pg-interim .im-reading article[data-active=true]{opacity:1;visibility:visible;transform:none}
+.pg-interim .im-reading h3{font:400 clamp(28px,2.5vw,40px)/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:15px}
+.pg-interim .im-reading p{font-size:clamp(15px,1.15vw,18px);line-height:1.62;color:#343a39}
+.pg-interim .im-proof{margin-top:24px;padding-top:18px;border-top:1px solid #d6d9d8}
+.pg-interim .im-proof span{display:block;color:var(--copper);font-size:12px;font-weight:500;margin-bottom:7px}
+
+/* ── Mögliche Mandate: kompakt auf Graphit ─────────────────────────── */
+.pg-interim .im-roles{background:var(--dark);color:#f5f5f3}
+.pg-interim .im-roles .im-inner{padding-block:clamp(41px,4.3vw,70px);display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:clamp(25px,5vw,80px);align-items:center}
+.pg-interim .im-roles h2{color:#d1a283;font:400 clamp(29px,2.7vw,43px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.04em}
+.pg-interim .im-roles-lead{font:400 clamp(25px,2.55vw,43px)/1.19 Georgia,'Times New Roman',serif;letter-spacing:-.033em}
+.pg-interim .im-roles-lead span{color:var(--mint)}
+.pg-interim .im-roles-list{margin-top:12px !important;color:#d4d8d6;font-size:14px;line-height:1.6}
+
+/* ── Gesprächsanfrage wie auf der Beratungsseite ───────────────────── */
+.pg-interim .im-contact{background:#fff}
+.pg-interim .im-contact .im-inner{padding-block:clamp(55px,6vw,100px);display:grid;grid-template-columns:1.13fr .87fr;gap:clamp(24px,6vw,90px);align-items:center}
+.pg-interim .im-contact h2{font:400 clamp(47px,6.1vw,91px)/1.02 Georgia,'Times New Roman',serif;letter-spacing:-.045em}
+.pg-interim .im-action{max-width:440px}
+.pg-interim .im-action>p:first-child{font-size:clamp(16px,1.5vw,21px);line-height:1.5;margin-bottom:19px}
+.pg-interim .im-cta{display:flex;width:100%;gap:42px;justify-content:space-between;align-items:center;background:var(--petrol);color:#fff;text-decoration:none;padding:17px 20px;font-size:16px;transition:background .2s ease}
+.pg-interim .im-cta:hover{background:#003e42}
+.pg-interim .im-cta:focus-visible{outline:2px solid var(--petrol);outline-offset:5px}
+.pg-interim .im-alt{margin:30px 0 8px !important;font-size:15px;line-height:1.5;color:#4f5656}
+.pg-interim .im-alt-link{display:inline-flex;gap:12px;align-items:baseline;color:var(--petrol);font-size:15px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg-interim .im-alt-link span{text-decoration:none}
+.pg-interim .im-alt-link:hover{color:#003e42}
+.pg-interim .im-alt-link:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
+.pg-interim .im-profile{display:flex;margin-top:12px}
+
+/* ── Breakpoints ─────────────────────────────────────────────────────── */
+@media(max-width:1150px){
+  .pg-interim .im-hero-in{min-height:490px}
+  .pg-interim .im-hero-photo{max-width:43%}
+  .pg-interim .im-tabs{gap:3.3vw}
+}
+@media(max-width:850px){
+  .pg-interim{--px:clamp(23px,5vw,40px)}
+  .pg-interim .im-hero-in{min-height:440px}
+  .pg-interim .im-hero-copy{max-width:52%}
+  .pg-interim .im-hero h1{font-size:clamp(41px,6.6vw,63px)}
+  .pg-interim .im-hero-photo{max-width:45%;bottom:-32px;height:calc(100% + 7px)}
+  .pg-interim .im-situations .im-inner{padding-top:75px}
+  /* Beschreibung unter der Bildkomposition */
+  .pg-interim .im-content{grid-template-columns:1fr;gap:28px}
+  .pg-interim .im-tabs{gap:clamp(12px,3.3vw,28px)}
+  .pg-interim .im-tab{font-size:clamp(28px,5.5vw,45px)}
+  .pg-interim .im-stage{aspect-ratio:1.85}
+  .pg-interim .im-reading{max-width:640px}
+  .pg-interim .im-reading article{align-self:start}
+  .pg-interim .im-roles .im-inner{grid-template-columns:1fr;gap:20px}
+  .pg-interim .im-contact .im-inner{gap:24px}
+}
+@media(max-width:560px){
+  .pg-interim .im-hero-in{display:flex;flex-direction:column;align-items:stretch;min-height:auto;padding:34px var(--px) 0;gap:24px}
+  .pg-interim .im-hero-copy{max-width:none}
+  .pg-interim .im-eyebrow{margin-bottom:20px}
+  .pg-interim .im-hero h1{font-size:clamp(41px,11.8vw,65px)}
+  .pg-interim .im-intro{max-width:none;margin-top:24px;font-size:16px}
+  .pg-interim .im-hero-photo{position:relative;right:auto;top:auto;bottom:auto;width:72%;max-width:none;height:auto;align-self:flex-end;margin-bottom:-24px}
+  .pg-interim .im-situations .im-inner{padding-top:63px;padding-bottom:45px}
+  .pg-interim .im-section-title{font-size:34px}
+  /* drei Begriffe in einer Zeile, ohne Umbruch */
+  .pg-interim .im-tabs{flex-wrap:nowrap;gap:8px;justify-content:space-between;margin:23px 0 29px}
+  .pg-interim .im-tab{font-size:clamp(19px,5.3vw,30px);letter-spacing:-.042em}
+  .pg-interim .im-tab:nth-child(n){transform:none}
+  .pg-interim .im-stage{aspect-ratio:1.35}
+  .pg-interim .im-sheet[data-place=left]{width:33%;top:19%;height:67%}
+  .pg-interim .im-sheet[data-place=right]{left:74%;width:26%;top:14%;height:71%}
+  .pg-interim .im-sheet[data-place=front]{left:19%;width:63%}
+  .pg-interim .im-content{gap:25px}
+  .pg-interim .im-reading h3{font-size:29px;margin-bottom:10px}
+  .pg-interim .im-proof{margin-top:17px;padding-top:13px}
+  .pg-interim .im-roles .im-inner{padding-block:38px;gap:16px}
+  .pg-interim .im-roles-lead{font-size:30px}
+  .pg-interim .im-contact .im-inner{grid-template-columns:1fr;gap:25px;padding-block:47px}
+  .pg-interim .im-contact h2{font-size:49px}
+}
+@media(prefers-reduced-motion:reduce){
+  .pg-interim .im-sheet,.pg-interim .im-tab,.pg-interim .im-tab::after,.pg-interim .im-reading article,.pg-interim .im-cta{transition:none}
+}

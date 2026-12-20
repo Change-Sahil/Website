@@ -3,7 +3,7 @@
 // Bildungsweg als geschwungener Zeitstrahl nach dem Vorbild der Startseiten-Welle:
 // ein leichtes Band aus grauen Haarlinien mit petrolfarbener Leitlinie, das sich
 // zwischen 2010 und 2015 einmal ruhig verdreht.
-// Auswahl hebt den Abschnitt bis zur Station in Kupfer hervor und zeigt die Details;
+// Auswahl färbt die Leitlinie vom Anfang bis zur Station in Kupfer und zeigt die Details;
 // ein Klick an beliebiger Stelle der Seite oder Escape schließt sie wieder.
 "use client";
 
@@ -129,9 +129,9 @@ export default function EducationJourney({ stations, label }: { stations: Statio
     return { straenge: liste, leit: pfad(0), anteile };
   }, [basis, breite]);
 
-  // Kupferabschnitt: vom vorherigen Abschluss (bzw. vom Anfang) bis zur gewählten Station
-  const von = aktiv > 0 ? anteile[aktiv - 1] : aktiv === 0 ? 6 : 0;
-  const bis = aktiv >= 0 ? anteile[aktiv] : von;
+  // Kupferabschnitt: vom Anfang der Leitlinie bis zur gewählten Station
+  const von = 0;
+  const bis = aktiv >= 0 ? anteile[aktiv] : 0;
   const waehle = (i: number) => setAktiv((a) => (a === i ? -1 : i));
 
   return (

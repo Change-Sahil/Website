@@ -445,32 +445,46 @@
     "education": {
       "title": "Ausbildung und Forschung.",
       "stationsLabel": "Ausbildungsabschlüsse",
-      "detailsFor": "Details zu {year}, {text}",
       "items": [
         {
           "year": "2006",
           "text": "Industriemechaniker (IHK)",
-          "place": "Berufsbegleitende Ausbildung · 2004–2006"
+          "meta": [
+            "2004–2006",
+            "Berufsbegleitende Ausbildung"
+          ]
         },
         {
           "year": "2010",
           "text": "Staatlich geprüfter Techniker Maschinentechnik",
-          "place": "Technische Schule Aalen · 2008–2010 · Vollzeit mit paralleler Teilzeitbeschäftigung",
-          "topic": "Technikerarbeit: Entwicklung einer automatischen Kugelbefülleinheit mit Ablängen und Prüfen für Kugellager"
+          "meta": [
+            "Technische Schule Aalen · 2008–2010",
+            "Vollzeit bei paralleler Teilzeitbeschäftigung"
+          ],
+          "thesisLabel": "Technikerarbeit",
+          "thesis": "„Entwicklung einer automatischen Kugelbefülleinheit mit Ablängen und Prüfen für Kugellager“"
         },
         {
           "year": "2015",
           "text": "B.A. Betriebswirtschaftslehre",
-          "detail": "Personal und Organisation",
-          "place": "Hochschule Aalen · 2011–2015 · berufsbegleitendes Studium",
-          "topic": "Bachelorarbeit: Standortübergreifender Prozess- und Kostenvergleich zweier Fertigungen in der optischen Industrie"
+          "meta": [
+            "Hochschule Aalen · 2011–2015",
+            "Berufsbegleitendes Studium",
+            "Vertiefung: Personal und Organisation"
+          ],
+          "thesisLabel": "Bachelorarbeit",
+          "thesis": "„Standortübergreifender Prozess- und Kostenvergleich zweier Fertigungen in der optischen Industrie“"
         },
         {
           "year": "2018",
           "text": "M.Sc. Wirtschaftspsychologie",
-          "detail": "Organisationsgestaltung",
-          "place": "FOM Hochschule · 2015–2018 · berufsbegleitendes Studium",
-          "topic": "Masterarbeit: Kontraproduktives Verhalten am Arbeitsplatz – Welche Faktoren beeinflussen die Reaktion von Zeugen?"
+          "meta": [
+            "FOM Hochschule · 2015–2018",
+            "Berufsbegleitendes Studium",
+            "Vertiefung: Organisationsgestaltung"
+          ],
+          "thesisLabel": "Masterarbeit",
+          "thesis": "„Kontraproduktives Verhalten am Arbeitsplatz – Welche Faktoren beeinflussen die Reaktion von Zeugen?“"
         }
       ],
       "researchSince": "Seit 2021",

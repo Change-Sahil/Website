@@ -286,32 +286,46 @@
     "education": {
       "title": "Education and research.",
       "stationsLabel": "Qualifications",
-      "detailsFor": "Details on {year}, {text}",
       "items": [
         {
           "year": "2006",
           "text": "Industrial mechanic (IHK)",
-          "place": "Apprenticeship alongside work · 2004–2006"
+          "meta": [
+            "2004–2006",
+            "Apprenticeship alongside work"
+          ]
         },
         {
           "year": "2010",
           "text": "State-certified technician, mechanical engineering",
-          "place": "Technische Schule Aalen · 2008–2010 · full-time, with part-time work alongside",
-          "topic": "Technician project: development of an automatic ball-filling unit with cutting to length and testing for ball bearings"
+          "meta": [
+            "Technische Schule Aalen · 2008–2010",
+            "Full-time, with part-time work alongside"
+          ],
+          "thesisLabel": "Technician project",
+          "thesis": "“Development of an automatic ball-filling unit with cutting to length and testing for ball bearings”"
         },
         {
           "year": "2015",
           "text": "B.A. Business Administration",
-          "detail": "Human Resources and Organisation",
-          "place": "Aalen University · 2011–2015 · part-time study alongside work",
-          "topic": "Bachelor's thesis: cross-site comparison of processes and costs between two production plants in the optical industry"
+          "meta": [
+            "Aalen University · 2011–2015",
+            "Part-time study alongside work",
+            "Specialisation: Human Resources and Organisation"
+          ],
+          "thesisLabel": "Bachelor's thesis",
+          "thesis": "“Cross-site comparison of processes and costs between two production plants in the optical industry”"
         },
         {
           "year": "2018",
           "text": "M.Sc. Business Psychology",
-          "detail": "Organisational Design",
-          "place": "FOM University of Applied Sciences · 2015–2018 · part-time study alongside work",
-          "topic": "Master's thesis: Counterproductive work behaviour. Which factors influence how witnesses respond?"
+          "meta": [
+            "FOM University of Applied Sciences · 2015–2018",
+            "Part-time study alongside work",
+            "Specialisation: Organisational Design"
+          ],
+          "thesisLabel": "Master's thesis",
+          "thesis": "“Counterproductive work behaviour: which factors influence how witnesses respond?”"
         }
       ],
       "researchSince": "Since 2021",

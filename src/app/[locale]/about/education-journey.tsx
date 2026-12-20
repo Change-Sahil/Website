@@ -1,8 +1,9 @@
 // src/app/[locale]/about/education-journey.tsx
 //
-// Bildungsweg als Band aus Haarlinien nach dem Vorbild der Startseiten-Welle:
-// Das Band verdreht sich und zieht sich an jedem Abschluss zu einem Knoten zusammen.
-// Eine kupferne Linie läuft bis zur gewählten Station; darunter stehen Ort und Arbeit.
+// Bildungsweg als geschwungener Zeitstrahl nach dem Vorbild der Startseiten-Welle:
+// ein leichtes Band aus Haarlinien, das sich an jedem Abschluss zu einem Knoten verdreht.
+// Auswahl hebt den Abschnitt bis zur Station in Kupfer hervor und zeigt die Details;
+// ein Klick an beliebiger Stelle der Seite oder Escape schließt sie wieder.
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,9 +11,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 export type Station = {
   year: string;
   text: string;
-  detail?: string;
-  place: string;
-  topic?: string;
+  meta: string[];
+  thesisLabel?: string;
+  thesis?: string;
 };
 
 // Koordinaten im Entwurfsraster 800 × 340; die Breite wird an die Bühne angepasst
@@ -25,7 +26,6 @@ const PUNKTE: [number, number][] = [
   [690, 164],
   [850, 149],
 ];
-// Lage der Stationen (Index in PUNKTE) und ihre Beschriftungsseite
 const STATIONEN = [
   { p: 1, seite: "up", rand: "start" },
   { p: 2, seite: "down", rand: "" },
@@ -33,10 +33,10 @@ const STATIONEN = [
   { p: 4, seite: "down", rand: "end" },
 ] as const;
 const SCHRITTE = 48; // Abtastpunkte je Abschnitt
-const STRAENGE = 27; // Haarlinien im Band, die mittlere ist die Leitlinie
-const BAND = 26; // halbe Bandbreite zwischen zwei Knoten
+const STRAENGE = 11; // Haarlinien im Band, die mittlere ist die Leitlinie
+const BAND = 15; // halbe Bandbreite zwischen zwei Knoten
+const KNOTEN = 2.5; // Rest-Spreizung an den Knoten
 
-// Catmull-Rom durch alle Punkte, als Punktfolge
 function grundlinie(): { x: number; y: number; u: number }[] {
   const out: { x: number; y: number; u: number }[] = [];
   const P = PUNKTE;
@@ -56,16 +56,22 @@ function grundlinie(): { x: number; y: number; u: number }[] {
   return out;
 }
 
-export default function EducationJourney({
-  stations,
-  label,
-  detailLabel,
-}: {
-  stations: Station[];
-  label: string;
-  detailLabel: (s: Station) => string;
-}) {
-  const [aktiv, setAktiv] = useState(2);
+function Details({ s }: { s: Station }) {
+  return (
+    <>
+      <p className="ab-edu-meta">{s.meta.join(" · ")}</p>
+      {s.thesis && (
+        <>
+          <p className="ab-edu-thesis-label">{s.thesisLabel}</p>
+          <p className="ab-edu-thesis">{s.thesis}</p>
+        </>
+      )}
+    </>
+  );
+}
+
+export default function EducationJourney({ stations, label }: { stations: Station[]; label: string }) {
+  const [aktiv, setAktiv] = useState(-1);
   const [breite, setBreite] = useState(800);
   const buehne = useRef<HTMLDivElement>(null);
 
@@ -77,27 +83,41 @@ export default function EducationJourney({
     return () => obs.disconnect();
   }, []);
 
+  // Schließen: Klick irgendwo außerhalb der Stationen oder Escape
+  useEffect(() => {
+    if (aktiv < 0) return;
+    const klick = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.(".ab-station")) setAktiv(-1);
+    };
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAktiv(-1);
+    };
+    document.addEventListener("pointerdown", klick);
+    document.addEventListener("keydown", taste);
+    return () => {
+      document.removeEventListener("pointerdown", klick);
+      document.removeEventListener("keydown", taste);
+    };
+  }, [aktiv]);
+
   const basis = useMemo(grundlinie, []);
 
-  // Pfade für die aktuelle Breite; Anteil der Leitlinie bis zu jeder Station
   const { straenge, leit, anteile } = useMemo(() => {
     const sx = breite / 800;
     const pts = basis.map((b) => ({ x: b.x * sx, y: b.y, u: b.u }));
-    const pfad = (k: number) => {
-      const v = k / ((STRAENGE - 1) / 2); // -1 … 1
-      return pts
+    const mitte = (STRAENGE - 1) / 2;
+    const pfad = (k: number) =>
+      pts
         .map((p, i) => {
+          const v = k / mitte; // -1 … 1
           // sin(πu) wechselt an jedem Knoten das Vorzeichen: das Band verdreht sich dort
-          const y = p.y + v * (BAND * Math.sin(Math.PI * p.u) + 4);
+          const y = p.y + v * (BAND * Math.sin(Math.PI * p.u) + KNOTEN);
           return `${i ? "L" : "M"}${p.x.toFixed(1)} ${y.toFixed(1)}`;
         })
         .join("");
-    };
-    const mitte = (STRAENGE - 1) / 2;
     const liste = Array.from({ length: STRAENGE }, (_, i) => i - mitte)
       .filter((k) => k !== 0)
-      .map((k) => ({ k, d: pfad(k), alpha: 0.1 + 0.3 * Math.sin((Math.PI * (k + mitte)) / (STRAENGE - 1)) }));
-    // Längen entlang der Leitlinie
+      .map((k) => ({ k, d: pfad(k), alpha: 0.12 + 0.26 * Math.sin((Math.PI * (k + mitte)) / (STRAENGE - 1)) }));
     const lang = [0];
     for (let i = 1; i < pts.length; i++) lang.push(lang[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
     const gesamt = lang[lang.length - 1];
@@ -108,8 +128,10 @@ export default function EducationJourney({
     return { straenge: liste, leit: pfad(0), anteile };
   }, [basis, breite]);
 
+  // Kupferabschnitt: vom vorherigen Abschluss (bzw. vom Anfang) bis zur gewählten Station
+  const von = aktiv > 0 ? anteile[aktiv - 1] : aktiv === 0 ? 6 : 0;
+  const bis = aktiv >= 0 ? anteile[aktiv] : von;
   const waehle = (i: number) => setAktiv((a) => (a === i ? -1 : i));
-  const s = aktiv >= 0 ? stations[aktiv] : null;
 
   return (
     <div className="ab-journey">
@@ -121,42 +143,52 @@ export default function EducationJourney({
           <path d={leit} className="ab-strand ab-leit" />
           <path
             d={leit}
-            className="ab-progress"
+            className={`ab-progress${aktiv >= 0 ? " on" : ""}`}
             pathLength={100}
-            style={{ strokeDashoffset: aktiv < 0 ? 100 : 100 - anteile[aktiv] }}
+            style={{ strokeDasharray: `${Math.max(0, bis - von)} 200`, strokeDashoffset: -von }}
           />
         </svg>
         {STATIONEN.map((pos, i) => {
           const st = stations[i];
           if (!st) return null;
           const [x, y] = PUNKTE[pos.p];
+          const an = i === aktiv;
           return (
             <div
               key={st.year}
-              className={`ab-station ${pos.seite} ${pos.rand} ${i === aktiv ? "active" : ""}`}
+              className={`ab-station ${pos.seite} ${pos.rand} ${an ? "active" : ""}`}
               style={{ ["--x" as string]: `${(x / 800) * 100}%`, ["--y" as string]: `${(y / HOEHE) * 100}%` }}
             >
-              <button type="button" aria-pressed={i === aktiv} aria-label={detailLabel(st)} onClick={() => waehle(i)} />
-              <div className="ab-station-label" onClick={() => waehle(i)}>
-                <span className="ab-year">{st.year}</span>
-                <span className="ab-degree">{st.text}</span>
-                {st.detail && <span className="ab-focus">{st.detail}</span>}
-              </div>
+              <button type="button" aria-expanded={an} onClick={() => waehle(i)}>
+                <span className="ab-dot" aria-hidden="true" />
+                <span className="ab-station-label">
+                  <span className="ab-year">{st.year}</span>
+                  <span className="ab-degree">{st.text}</span>
+                </span>
+              </button>
+              {/* Handy: Details direkt bei der gewählten Station */}
+              {an && (
+                <div className="ab-edu-inline" aria-live="polite">
+                  <Details s={st} />
+                </div>
+              )}
             </div>
           );
         })}
       </div>
-      <div className="ab-edu-detail" aria-live="polite">
-        {s && (
-          <>
-            <span className="ab-edu-caption">{s.year}</span>
-            <div className="ab-edu-copy">
-              <p className="ab-edu-place">{s.place}</p>
-              {s.topic && <p className="ab-edu-topic">{s.topic}</p>}
+      {/* Desktop: Details unter dem Zeitstrahl; alle gestapelt, damit die Höhe beim Wechsel gleich bleibt */}
+      {aktiv >= 0 && (
+        <div className="ab-edu-detail" aria-live="polite">
+          {stations.map((st, i) => (
+            <div key={st.year} className={`ab-edu-panel${i === aktiv ? " on" : ""}`} aria-hidden={i !== aktiv}>
+              <span className="ab-edu-caption">{st.year}</span>
+              <div className="ab-edu-copy">
+                <Details s={st} />
+              </div>
             </div>
-          </>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

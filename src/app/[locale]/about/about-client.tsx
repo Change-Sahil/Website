@@ -87,26 +87,24 @@ export default function AboutClient() {
         <div className="ab-inner">
           <h2 id="ab-education-title">{t("education.title")}</h2>
           <div className="ab-edu-content">
-            <EducationJourney
-              stations={education}
-              label={t("education.stationsLabel")}
-              detailLabel={(st) => t("education.detailsFor", { year: st.year, text: st.text })}
-            />
+            <EducationJourney stations={education} label={t("education.stationsLabel")} />
             <article className="ab-research" aria-labelledby="ab-research-title">
               <p className="ab-research-since">{t("education.researchSince")}</p>
               <h3 id="ab-research-title">{t("education.researchTitle")}</h3>
               <p className="ab-degree">{t("education.degree")}</p>
               <p className="ab-university">{t("education.university")}</p>
               <p className="ab-research-text">{t("education.research")}</p>
-              <Link className="ab-textlink" href={href("/speaking")}>
-                {t("education.speaking")} <span aria-hidden="true">↗</span>
-              </Link>
             </article>
           </div>
-          <p className="ab-languages">
-            <span className="sr-only">{t("education.languagesLabel")}: </span>
-            {t("education.languages")}
-          </p>
+          <div className="ab-edu-footer">
+            <p className="ab-languages">
+              <span className="sr-only">{t("education.languagesLabel")}: </span>
+              {t("education.languages")}
+            </p>
+            <Link className="ab-textlink" href={href("/speaking")}>
+              {t("education.speaking")} <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
       </section>
 

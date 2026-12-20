@@ -17,7 +17,7 @@ function asArray<T = unknown>(value: unknown): T[] {
 }
 
 type Voice = { quote: string; role: string; context: string };
-type EducationItem = { year: string; text: string };
+type EducationItem = { year: string; text: string; detail?: string };
 
 export default function AboutClient() {
   const locale = useLocale();
@@ -91,7 +91,10 @@ export default function AboutClient() {
               {education.map((item) => (
                 <li key={item.year}>
                   <span>{item.year}</span>
-                  <p>{item.text}</p>
+                  <div>
+                    <p>{item.text}</p>
+                    {item.detail && <p className="ab-education-detail">{item.detail}</p>}
+                  </div>
                 </li>
               ))}
             </ul>

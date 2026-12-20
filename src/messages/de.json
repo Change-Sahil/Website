@@ -455,11 +455,13 @@
         },
         {
           "year": "2015",
-          "text": "B.A. Betriebswirtschaftslehre"
+          "text": "B.A. Betriebswirtschaftslehre",
+          "detail": "Vertiefung: Personal und Organisation"
         },
         {
           "year": "2018",
-          "text": "M.Sc. Wirtschaftspsychologie"
+          "text": "M.Sc. Wirtschaftspsychologie",
+          "detail": "Vertiefung: Organisationsgestaltung"
         }
       ],
       "researchTitle": "Woran ich aktuell forsche.",

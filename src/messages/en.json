@@ -296,11 +296,13 @@
         },
         {
           "year": "2015",
-          "text": "B.A. Business Administration"
+          "text": "B.A. Business Administration",
+          "detail": "Specialisation: Human Resources and Organisation"
         },
         {
           "year": "2018",
-          "text": "M.Sc. Business Psychology"
+          "text": "M.Sc. Business Psychology",
+          "detail": "Specialisation: Organisational Design"
         }
       ],
       "researchTitle": "What I am researching now.",

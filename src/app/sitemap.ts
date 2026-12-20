@@ -11,7 +11,6 @@ const staticPages = [
   "",
   "/services",
   "/interim-management",
-  "/approach",
   "/about",
   "/contact",
   "/speaking",

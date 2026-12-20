@@ -88,3 +88,6 @@
   .cw-home footer.endfoot{padding-top:30px;padding-bottom:16px;row-gap:22px}
   .cw-home footer.endfoot .preview-note{padding-top:16px}
 }
+
+/* Hauptnavigation: nach Wegfall von „Vorgehen“ großzügigere Abstände */
+.cw-home.cw-v header nav{gap:clamp(26px,2.4vw,40px)}

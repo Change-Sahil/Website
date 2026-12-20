@@ -5,6 +5,9 @@ const withNextIntl = require("next-intl/plugin")("./src/i18n/request.ts");
 const nextConfig = {
   async redirects() {
     return [
+      // Die Seite „Vorgehen“ ist entfallen; alte Adressen dauerhaft auf die Beratungsseite
+      { source: "/:locale(de|en)/approach", destination: "/:locale/services", permanent: true },
+      { source: "/approach", destination: "/de/services", permanent: true },
       // .com -> englische Startseite auf .de
       {
         source: "/",

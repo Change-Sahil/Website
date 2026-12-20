@@ -25,7 +25,6 @@ function useNav() {
   const items = [
     { path: "/services", label: nav("services") },
     { path: "/interim-management", label: nav("interim") },
-    { path: "/approach", label: nav("approach") },
     { path: "/about", label: nav("about") },
     { path: "/impulse", label: nav("impulse") },
     { path: "/speaking", label: nav("speaking") },
@@ -35,7 +34,7 @@ function useNav() {
 
 export function SiteHeader() {
   const t = useTranslations("start");
-  const { locale, href, items } = useNav();
+  const { locale, nav, href, items } = useNav();
   const pathname = usePathname() ?? "";
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -126,6 +125,9 @@ export function SiteHeader() {
           {menuOpen ? t("menuClose") : t("menu")}
         </button>
         <div id="cw-menu" className="menupanel" hidden={!menuOpen}>
+          <Link href={href("")} onClick={() => setMenuOpen(false)}>
+            {nav("home")}
+          </Link>
           {items.map((item) => (
             <Link key={item.path} href={href(item.path)} onClick={() => setMenuOpen(false)}>
               {item.label}
@@ -161,9 +163,9 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
+          <Link href={href("")}>{nav("home")}</Link> ·{" "}
           <Link href={href("/services")}>{nav("services")}</Link> ·{" "}
           <Link href={href("/interim-management")}>{nav("interim")}</Link> ·{" "}
-          <Link href={href("/approach")}>{nav("approach")}</Link> ·{" "}
           <Link href={href("/about")}>{nav("about")}</Link>
           <p>
             <Link href={href("/speaking")}>{nav("speaking")}</Link> ·{" "}

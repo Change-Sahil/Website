@@ -1,7 +1,35 @@
 // src/app/[locale]/impressum/page.tsx
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
 import "../rechtliches.css";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const en = locale === "en";
+  const title = en ? "Legal notice | Change-Werkstatt Sahil" : "Impressum | Change-Werkstatt Sahil";
+  const description = en
+    ? "Legal notice of Change-Werkstatt Sahil, Seref Sahil, Aalen, Germany: provider information, contact details, VAT identification number and person responsible for content."
+    : "Impressum der Change-Werkstatt Sahil, Seref Sahil, Aalen: Angaben gemäß § 5 DDG, Kontakt, Umsatzsteuer-Identifikationsnummer und Verantwortlicher für den Inhalt.";
+  const url = `${BASE_URL}/${en ? "en" : "de"}/impressum`;
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: { de: `${BASE_URL}/de/impressum`, en: `${BASE_URL}/en/impressum` },
+    },
+    openGraph: { title, description, url, siteName: "Change-Werkstatt Sahil", type: "website", locale: en ? "en_US" : "de_DE" },
+  };
+}
+
 
 export default async function ImpressumPage({
   params,

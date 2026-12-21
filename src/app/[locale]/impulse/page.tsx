@@ -19,7 +19,7 @@ export async function generateMetadata({
   };
 
   const description: Record<string, string> = {
-    de: "Beiträge aus der Beratungspraxis: Was die Umsetzungslücke ist, warum Führungskräfte im Meeting zustimmen und später bremsen — und was das für die Praxis im produzierenden Mittelstand bedeutet.",
+    de: "Beiträge aus der Beratungspraxis: Was die Umsetzungslücke ist, warum Führungskräfte im Meeting zustimmen und später bremsen, und was das für die Praxis im produzierenden Mittelstand bedeutet.",
     en: "Insights from industry, leadership and change: on the implementation gap, middle management, informal power and post-merger integration in manufacturing SMEs.",
     es: "Artículos de la práctica consultora: qué es la brecha de implementación y qué significa para las pymes industriales.",
     tr: "Danışmanlık pratiğinden makaleler: uygulama boşluğu nedir ve üretim KOBİ'leri için ne anlama gelir.",
@@ -57,7 +57,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
           width: 1200,
           height: 1600,
-          alt: "Seref Sahil – Change-Werkstatt Sahil",
+          alt: "Seref Sahil, Change-Werkstatt Sahil",
         },
       ],
     },

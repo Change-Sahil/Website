@@ -13,14 +13,14 @@ export async function generateMetadata({
 
   const title: Record<string, string> = {
     de: "Beratung für Entscheidungen, Organisation und Umsetzung | Mittelstand",
-    en: "Shop Floor Consulting & Workshops | Operational Execution for SMEs",
+    en: "Consulting for Decisions, Organisation and Implementation | SMEs",
     es: "Consultoría en planta & talleres | Ejecución operativa para pymes",
     tr: "Saha Danışmanlığı & Atölyeler | KOBİ'lerde Operasyonel Uygulama",
   };
 
   const description: Record<string, string> = {
-    de: "Beratung für Geschäftsführungen im Mittelstand: Entscheidungsklarheit, Klärungsworkshop und Umsetzungspartnerschaft, von einzelnen Arbeitssitzungen bis zur Begleitung über mehrere Monate.",
-    en: "When internal clarification no longer suffices: three formats from a first working session to months of direct shop floor partnership — for manufacturing SME leaders under pressure.",
+    de: "Beratung für den Mittelstand aus Technik, Wirtschaft und Psychologie: Prozesse und Leistung, Wachstum, Organisation, Führung und Zusammenarbeit sowie Transformation und M&A.",
+    en: "Consulting for SMEs combining engineering, business and psychology: processes and performance, growth, organisation, leadership and collaboration, transformation and M&A.",
     es: "Cuando la clarificación interna ya no basta: tres formatos desde la primera sesión hasta meses de acompañamiento en planta — para directivos de pymes industriales.",
     tr: "İç netleştirme artık yeterli olmadığında: ilk çalışma oturumundan aylarca süren saha ortaklığına kadar üç format — üretim KOBİ'lerindeki yöneticiler için.",
   };
@@ -51,7 +51,7 @@ export async function generateMetadata({
       siteName: "Change-Werkstatt Sahil",
       type: "website",
       locale: ogLocale[locale] ?? "de_DE",
-      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil – Change-Werkstatt Sahil" }],
+      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil, Change-Werkstatt Sahil" }],
     },
     twitter: {
       card: "summary_large_image",

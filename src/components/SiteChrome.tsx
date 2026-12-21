@@ -183,7 +183,7 @@ export function SiteFooter() {
         <div className="footseals">
           <a className="plate" href="https://www.bvmw.de" target="_blank" rel="noopener noreferrer">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/bvmw-mitgliedsunternehmen.jpg" alt="Mitgliedsunternehmen Der Mittelstand. BVMW e.V." width={657} height={373} />
+            <img src="/bvmw-mitgliedsunternehmen.jpg" alt={t("footer.sealMember")} width={657} height={373} />
           </a>
           <a
             className="seal"
@@ -194,7 +194,7 @@ export function SiteFooter() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png"
-              alt="Zertifizierter Berater für mittelständische Unternehmen, BVMW"
+              alt={t("footer.sealCertified")}
               width={641}
               height={641}
             />

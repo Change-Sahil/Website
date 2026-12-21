@@ -14,15 +14,15 @@ export async function generateMetadata({
   const { locale } = await params;
 
   const title: Record<string, string> = {
-    de: "Kontakt | Change-Beratung Aalen, Baden-Württemberg | Seref Sahil",
-    en: "Contact | Change Management Consulting | Seref Sahil",
+    de: "Kontakt | Unternehmensberatung & Interim Management Aalen | Seref Sahil",
+    en: "Contact | Management Consulting & Interim Management | Seref Sahil",
     es: "Contacto | Consultoría de cambio | Seref Sahil",
     tr: "İletişim | Değişim Yönetimi Danışmanlığı | Seref Sahil",
   };
 
   const description: Record<string, string> = {
-    de: "15-minütiges Orientierungsgespräch für Führungskräfte im produzierenden Mittelstand. Beratungsstandort: Aalen, Baden-Württemberg – deutschlandweit tätig.",
-    en: "15-minute orientation call for leaders in manufacturing SMEs. Advisory base: Aalen, Baden-Württemberg – active throughout Germany.",
+    de: "Kontakt zur Change-Werkstatt Sahil in Aalen: Nachricht senden oder direkt einen Termin für ein erstes unverbindliches Gespräch buchen. Rückmeldung in der Regel innerhalb von 24 Stunden.",
+    en: "Contact Change-Werkstatt Sahil in Aalen, Germany: send a message or book an initial no-obligation conversation directly. You will usually receive a response within 24 hours.",
     es: "Llamada de orientación de 15 minutos para directivos de pymes industriales. Base de consultoría: Aalen, Baden-Württemberg – activo en toda Alemania.",
     tr: "Üretim KOBİ'lerindeki liderler için 15 dakikalık oryantasyon görüşmesi. Danışmanlık merkezi: Aalen, Baden-Württemberg – Almanya genelinde aktif.",
   };
@@ -46,7 +46,7 @@ export async function generateMetadata({
       siteName: "Change-Werkstatt Sahil",
       type: "website",
       locale,
-      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil – Change-Werkstatt Sahil" }],
+      images: [{ url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`, width: 1200, height: 1600, alt: "Seref Sahil, Change-Werkstatt Sahil" }],
     },
     twitter: {
       card: "summary_large_image",

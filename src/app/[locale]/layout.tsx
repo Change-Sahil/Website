@@ -41,14 +41,14 @@ export async function generateMetadata({
 
   const titles: Record<string, string> = {
     de: "Unternehmensberatung & Interim Management | Seref Sahil · Change-Werkstatt",
-    en: "Hands-on Change Management & Shop Floor Execution | Manufacturing SMEs",
+    en: "Management Consulting & Interim Management | Seref Sahil · Change-Werkstatt",
     es: "Consultoría de cambio operativo en planta | Pymes industriales",
     tr: "Operasyonel Değişim Danışmanlığı & Saha Uygulaması | Üretim KOBİ'leri",
   };
 
   const descriptions: Record<string, string> = {
     de: "Beratung und Interim Management für den Mittelstand: Organisation weiterentwickeln, betriebliche Leistungsfähigkeit verbessern, Veränderungen umsetzen. Über 25 Jahre Industrie- und Managementerfahrung.",
-    en: "Post-merger integration stalling. Restructuring announced but not landing. Seref Sahil works directly with leadership teams on the shop floor — for manufacturing SMEs when execution fails.",
+    en: "Consulting and interim management for SMEs: developing organisations, improving operational performance and implementing change. More than 25 years of industry and management experience.",
     es: "La integración post-fusión no avanza. La reestructuración no aterriza. Seref Sahil acompaña a directivos en planta cuando la ejecución no funciona — pymes industriales.",
     tr: "Birleşme sonrası entegrasyon durdu. Yeniden yapılanma sonuç vermiyor. Seref Sahil, üretim KOBİ'lerinde uygulama işe yaramadığında doğrudan sahada yöneticilere eşlik ediyor.",
   };
@@ -91,7 +91,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
           width: 1200,
           height: 1600,
-          alt: "Seref Sahil – Change-Werkstatt Sahil",
+          alt: "Seref Sahil, Change-Werkstatt Sahil",
         },
       ],
     },
@@ -174,8 +174,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 image: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
                 founder: { "@id": `${BASE_URL}/#person` },
                 description: "Unternehmensberatung und Interim Management für den Mittelstand: Entscheidungen, Organisation und Umsetzung sowie operative Führung auf Zeit in Werk-, Produktions- und Operations-Leitung.",
-                slogan: "Wenn Umsetzung nicht greift",
-                priceRange: "€€€",
+                slogan: "Effizienz und Kultur im Einklang",
                 areaServed: [
                   { "@type": "Country", name: "Deutschland" },
                   { "@type": "Country", name: "Österreich" },
@@ -183,32 +182,24 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                   { "@type": "Continent", name: "Europe" },
                 ],
                 serviceType: [
-                  "Transformationsberatung",
-                  "M&A-Integrationsbegleitung",
-                  "Restrukturierungsbegleitung",
-                  "Führungskräfteentwicklung",
-                  "Executive Sparring",
-                  "Werkstatt-Workshops",
-                  "Umsetzungsbegleitung",
                   "Unternehmensberatung",
                   "Interim Management",
                 ],
                 knowsAbout: [
-                  "Transformationsberatung produzierender Mittelstand",
-                  "M&A-Integration Industrie",
-                  "Restrukturierung Fertigung",
-                  "Lean Management",
+                  "Prozesse und Leistung",
+                  "Wachstum und Strukturen",
+                  "Organisation und Strategie",
+                  "Führung und Zusammenarbeit",
+                  "Transformation und M&A",
                   "Operational Excellence",
-                  "Führungsentwicklung",
-                  "Post-Merger-Integration",
-                  "Shopfloor Management",
-                  "Unternehmensberatung Aalen",
+                  "Lean Management",
+                  "Unternehmensnachfolge",
                 ],
                 address: {
                   "@type": "PostalAddress",
-                  streetAddress: "Aalen",
+                  streetAddress: "Wiesendorfstraße 6",
                   addressLocality: "Aalen",
-                  postalCode: "73430",
+                  postalCode: "73433",
                   addressRegion: "Baden-Württemberg",
                   addressCountry: "DE",
                 },
@@ -229,66 +220,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 name: "Change-Werkstatt Sahil",
                 publisher: { "@id": `${BASE_URL}/#organization` },
                 inLanguage: ["de", "en"],
-                potentialAction: {
-                  "@type": "SearchAction",
-                  target: `${BASE_URL}/de/contact`,
-                  query: "Transformationsberatung Mittelstand",
-                },
-              },
-              // ── FAQPage ──────────────────────────────────────────────
-              {
-                "@type": "FAQPage",
-                "@id": `${BASE_URL}/#faq`,
-                mainEntity: [
-                  {
-                    "@type": "Question",
-                    name: "Wer hilft uns nach einem Merger, bevor die Leistungsträger das Unternehmen verlassen?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Seref Sahil begleitet Post-Merger-Integrationen im produzierenden Mittelstand direkt im Betrieb. Er arbeitet mit Führungsteams und Schlüsselpersonen an den konkreten Spannungen, die entstehen, wenn zwei Kulturen aufeinandertreffen — bevor die Leistungsträger innerlich kündigen oder das Unternehmen verlassen.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Wir restrukturieren seit Monaten, aber die Umsetzung greift nicht — was kann ein externer Berater tun?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Wenn Konzepte klar sind und die Umsetzung trotzdem scheitert, liegt das fast immer an ungelösten Führungsfragen oder Widerständen direkt im Betrieb. Seref Sahil arbeitet an dieser Lücke: nicht mit neuen Konzepten, sondern direkt am Shopfloor — an den Orten, an denen Entscheidungen in der Praxis Wirkung entfalten müssen.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Neuer Werksleiter nach einem Führungswechsel — wie sichert man die ersten 100 Tage im Betrieb ab?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Führungswechsel im produzierenden Mittelstand sind kritische Phasen. Seref Sahil begleitet neue Führungskräfte in den ersten Monaten: Er hilft, blinde Flecken früh zu erkennen, das Vertrauen der Teams zu gewinnen und operative Entscheidungen auf einem stabilen Fundament zu treffen.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Lean wird seit Monaten eingeführt, aber im Shopfloor-Alltag kommt es nicht an — warum?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Lean-Transformationen scheitern im Mittelstand selten am Werkzeug, fast immer an der Führungskultur im Betrieb. Seref Sahil begleitet Lean-Einführungen am Shopfloor und arbeitet an der Frage, warum Mitarbeitende und Führungskräfte die Methoden im Alltag nicht leben — und was sich konkret ändern muss.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Was unterscheidet Seref Sahil von einem klassischen Unternehmensberater?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Kein Konzept, das erklärt werden muss — sondern Begleitung, die wirkt. Seref Sahil arbeitet nicht im Besprechungsraum, sondern direkt im Betrieb: in Führungssituationen, in Abstimmungen, am Shopfloor. Mit 25+ Jahren eigener Praxiserfahrung als Führungskraft im produzierenden Mittelstand — nicht aus Fallstudien.",
-                    },
-                  },
-                  {
-                    "@type": "Question",
-                    name: "Wann macht ein Werkstattgespräch Sinn und was kostet es?",
-                    acceptedAnswer: {
-                      "@type": "Answer",
-                      text: "Ein Werkstattgespräch ist sinnvoll, wenn ein Thema intern seit Wochen oder Monaten nicht vorankommt: eine ungeklärte Führungsfrage, ein Organisationsthema das niemand anfasst, eine anstehende Entscheidung mit zu vielen Unbekannten. Zwei Stunden vor Ort, mit externem Blick — für 990 € zzgl. MwSt. inklusive Vor- und Nachbereitung.",
-                    },
-                  },
-                ],
               },
             ],
           }),

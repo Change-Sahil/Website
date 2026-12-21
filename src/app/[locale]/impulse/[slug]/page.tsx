@@ -51,7 +51,7 @@ export async function generateMetadata({
           url: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
           width: 1200,
           height: 1600,
-          alt: "Seref Sahil – Change-Werkstatt Sahil",
+          alt: "Seref Sahil, Change-Werkstatt Sahil",
         },
       ],
     },

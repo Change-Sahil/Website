@@ -16,14 +16,14 @@ export async function generateMetadata({
 
   const title: Record<string, string> = {
     de: "Unternehmensberatung & Interim Management | Seref Sahil · Change-Werkstatt",
-    en: "Hands-on Change Management & Shop Floor Execution | Manufacturing SMEs",
+    en: "Management Consulting & Interim Management | Seref Sahil · Change-Werkstatt",
     es: "Consultoría de cambio operativo en planta | Pymes industriales",
     tr: "Operasyonel Değişim Danışmanlığı & Saha Uygulaması | Üretim KOBİ'leri",
   };
 
   const description: Record<string, string> = {
     de: "Beratung und Interim Management für den Mittelstand: Organisation weiterentwickeln, betriebliche Leistungsfähigkeit verbessern, Veränderungen umsetzen. Über 25 Jahre Industrie- und Managementerfahrung.",
-    en: "When execution stalls: I work directly with leadership and teams on the shop floor – hands-on change management, post-merger integration and lean execution for manufacturing SMEs.",
+    en: "Consulting and interim management for SMEs: developing organisations, improving operational performance and implementing change. More than 25 years of industry and management experience.",
     es: "Cuando la ejecución no avanza: trabajo directamente con líderes y equipos en planta – gestión del cambio operativo, integración post-fusión y lean para pymes industriales.",
     tr: "Uygulama durduğunda: Liderlik ve ekiplerle doğrudan sahada çalışıyorum – üretim KOBİ'leri için operasyonel değişim yönetimi, birleşme sonrası entegrasyon ve lean uygulaması.",
   };

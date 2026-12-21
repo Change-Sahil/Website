@@ -195,6 +195,112 @@
     "cta": {
       "kicker": "15 minutes of orientation",
       "text": "Many mandates begin with a workshop or sparring session and, when impact is needed, transition into longer-term accompaniment. If you are unsure where your situation currently stands, we can clarify that in a brief conversation."
+    },
+    "page": {
+      "heroLabel": "Consulting",
+      "heroQuestion": "Your company after successful change.",
+      "hero": [
+        "Faster.",
+        "Better.",
+        "Leaner.",
+        "Simpler.",
+        "More satisfied."
+      ],
+      "photoAlt": "Seref Sahil with a notebook in an armchair",
+      "perspectives": {
+        "title": "Three perspectives on the operation.",
+        "items": [
+          {
+            "title": "Engineering",
+            "text": "Optimising machines, equipment and production processes with regard to downtime, quality and performance."
+          },
+          {
+            "title": "Business",
+            "text": "Assessing alternative solutions with regard to productivity, cost, use of resources and investment requirements."
+          },
+          {
+            "title": "Psychology",
+            "text": "Analysing leadership structures, communication and behaviour patterns and their influence on corporate culture and collaboration."
+          }
+        ]
+      },
+      "work": {
+        "title": "How I work.",
+        "label": "Explore my approach",
+        "visualAlt": "Loosely scattered glass and copper cubes.",
+        "items": [
+          {
+            "title": "Questioning",
+            "text": "I also question established processes, structures and past decisions. I examine which requirements are truly necessary and which can be changed."
+          },
+          {
+            "title": "Including perspectives",
+            "text": "I talk to people at every level of the hierarchy and observe work where it happens. This lets me compare different viewpoints with operational reality."
+          },
+          {
+            "title": "Developing alternatives",
+            "text": "Based on conversations, observations and operational data, I develop solution options together with those involved. I assess technical feasibility, economic consequences and the impact on the organisation."
+          },
+          {
+            "title": "Implementing change",
+            "text": "I support implementation at every level and check whether the intended improvements are achieved under real operating conditions."
+          }
+        ]
+      },
+      "fields": {
+        "title": "My consulting areas.",
+        "hint": "Select a topic",
+        "label": "Select a consulting area",
+        "items": [
+          {
+            "a": "Processes",
+            "b": "Performance",
+            "h1": "What I work on",
+            "p1": "Improving productivity and quality, reducing lead times and inventory. Depending on the task, with Lean, Six Sigma, REFA or automation.",
+            "h2": "From my own practice",
+            "p2": "Value stream optimisation, reducing set-up times and downtime, automating parts of production and quality control."
+          },
+          {
+            "a": "Growth",
+            "b": "Structures",
+            "h1": "What I work on",
+            "p1": "Planning capacity, assessing vertical integration and investments, aligning production and site structures for growth.",
+            "h2": "From my own practice",
+            "p2": "Setting up an additional production site and an in-house metal fabrication unit. Scaling production capacity."
+          },
+          {
+            "a": "Organisation",
+            "b": "Strategy",
+            "h1": "What I work on",
+            "p1": "Reorganising structures, decision-making paths and responsibilities. Developing operational strategies and aligning functions.",
+            "h2": "From my own practice",
+            "p2": "Redesigning a production organisation, standardising processes across sites and leading a matrix organisation."
+          },
+          {
+            "a": "Leadership",
+            "b": "Collaboration",
+            "h1": "What I work on",
+            "p1": "Examining leadership structures, resolving conflicts and improving collaboration across management levels, departments and sites.",
+            "h2": "From my own practice",
+            "p2": "Leading production areas and matrix organisations, developing managers, and designing, running and implementing operational improvement workshops."
+          },
+          {
+            "a": "Transformation",
+            "b": "M&A",
+            "h1": "What I work on",
+            "p1": "Shaping organisational change and, in M&A, taking into account the effects on identity, culture, leadership and collaboration.",
+            "h2": "Management practice and research",
+            "p2": "Redesigning operational structures. Ongoing doctoral research on managing corporate identity and corporate culture in M&A in the German Mittelstand."
+          }
+        ]
+      },
+      "contact": {
+        "title": "What is on\nyour agenda?",
+        "text": "In an initial conversation, we clarify where I can support you.",
+        "cta": "Request a conversation",
+        "interimText": "Do you need operational leadership responsibility for a limited period?",
+        "interimLink": "Interim Management"
+      }
     }
   },
   "approach": {
@@ -758,5 +864,120 @@
       "altText": "You need support without handing over leadership responsibility?",
       "altLink": "To consulting"
     }
+  },
+  "start": {
+    "logoAlt": "Change-Werkstatt Sahil. Efficiency and culture in harmony",
+    "navLabel": "Main navigation",
+    "skip": "Skip to content",
+    "hero": {
+      "kicker": "Management Consulting & Interim Management for SMEs",
+      "title": [
+        "Leading,",
+        "developing and",
+        "changing companies."
+      ],
+      "next": "Continue ↓"
+    },
+    "profile": {
+      "portraitAlt": "Portrait in an industrial setting",
+      "number": "25+",
+      "numberText": "years of industry and management experience",
+      "title": "Engineering, business and psychology.",
+      "text": "My career took me from mechanical engineering through a degree in business administration to business psychology. Today, all three disciplines form the professional foundation of my work. In my doctoral research at Middlesex University London, I study corporate identity and corporate culture in M&A in the German Mittelstand."
+    },
+    "offers": {
+      "label": "Consulting and interim management",
+      "consulting": {
+        "title": "Consulting",
+        "text": "For decisions, organisation and implementation. Responsibility remains with your management. I support you and your organisation through implementation."
+      },
+      "interim": {
+        "title": [
+          "Interim",
+          "Management"
+        ],
+        "text": "For vacancies, growth, new sites, performance improvement and transformation. I take on defined operational leadership and decision-making responsibility for a limited period."
+      }
+    },
+    "situations": {
+      "title": [
+        "If you are here",
+        "because …"
+      ],
+      "tabsLabel": "Situations",
+      "tabs": [
+        "Restructuring",
+        "M&A",
+        "Succession",
+        "Processes",
+        "Collaboration",
+        "Leadership vacancy",
+        "Growth"
+      ],
+      "texts": [
+        "you need to realign your company or adapt existing structures to changed conditions.",
+        "you are preparing an acquisition or want to bring together two companies, each with its own identity and culture.",
+        "succession is coming up, but part of the organisation still depends heavily on the current owner.",
+        "you want to increase productivity, improve quality and make operational processes more efficient and reliable.",
+        "collaboration between departments, management levels or sites is not working as it should.",
+        "an operational leadership position is vacant and management responsibility has to be covered for a while.",
+        "your company is growing and existing capacities, structures and processes are increasingly reaching their limits."
+      ],
+      "close": "Then you have come to the right place.",
+      "closeLink": "then we should talk.",
+      "prev": "Previous situation",
+      "next": "Next situation"
+    },
+    "check": {
+      "title": "How ready is your company for a handover?",
+      "text": "The free Übergabe-Check, currently available in German only, shows in about five minutes how well prepared your company is for a handover. You can also invite co-owners, managers or potential successors to a perspective comparison. The results are compared and evaluated automatically, so you can see where your assessments agree, where they differ and where action is needed.",
+      "dimensions": "dimensions",
+      "minutes": "minutes",
+      "free": "Free of charge",
+      "demoLabel": "Example question (in German)",
+      "legend": "Select an example answer",
+      "cta": "Start the check in German ↗"
+    },
+    "practice": {
+      "title": [
+        "Implementation, not",
+        "concept overload."
+      ],
+      "text": "I work with the people in the company, analyse processes, develop solutions and shape their implementation at every level.",
+      "points": [
+        {
+          "title": "Understanding the operation.",
+          "text": "Anyone who wants to change processes has to know them. That means talking to the people in the company as well as looking at figures, processes and structures."
+        },
+        {
+          "title": "Taking responsibility.",
+          "text": "As a consultant, I develop solutions together with those in charge. As an interim manager, I take on operational responsibility myself."
+        }
+      ]
+    },
+    "contact": {
+      "title": [
+        "Clarify briefly.",
+        "Decide soundly."
+      ],
+      "texts": [
+        "What remains unclear costs time, ties up resources and makes it harder to implement decisions.",
+        "In a no-obligation initial conversation, we clarify where you stand and whether working together makes sense."
+      ],
+      "cta": "Request a conversation ↗"
+    },
+    "footer": {
+      "name": "Change-Werkstatt Sahil",
+      "lines": [
+        "Management Consulting & Interim Management · SMEs",
+        "Aalen · Germany"
+      ],
+      "check": "Übergabe-Check",
+      "top": "Back to top ↑",
+      "sealMember": "Member company of Der Mittelstand. BVMW e.V.",
+      "sealCertified": "Certified consultant for SMEs, BVMW"
+    },
+    "menu": "Menu",
+    "menuClose": "Close"
   }
 }

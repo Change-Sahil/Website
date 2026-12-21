@@ -431,7 +431,7 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
             rel="noopener noreferrer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/bvmw-mitgliedsunternehmen.jpg" alt="Mitgliedsunternehmen Der Mittelstand. BVMW e.V." width={657} height={373} />
+            <img src="/bvmw-mitgliedsunternehmen.jpg" alt={t("footer.sealMember")} width={657} height={373} />
           </a>
           <a
             className="seal"
@@ -440,7 +440,7 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
             rel="noopener noreferrer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png" alt="Zertifizierter Berater für mittelständische Unternehmen, BVMW" width={641} height={641} />
+            <img src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png" alt={t("footer.sealCertified")} width={641} height={641} />
           </a>
         </div>
         <div className="preview-note">

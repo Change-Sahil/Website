@@ -15,7 +15,6 @@ const staticPages = [
   "/contact",
   "/speaking",
   "/impulse",
-  "/werkstattgespraech",
 ] as const;
 
 function buildAlternates(path: string) {

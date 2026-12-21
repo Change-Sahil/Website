@@ -13,7 +13,7 @@ import type { RespondentRole } from "@/lib/uebergabe-check/comparison";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Perspektivvergleich – Ihre Einschätzung",
+  title: "Perspektivvergleich | Ihre Einschätzung",
   robots: { index: false, follow: false, nocache: true },
 };
 

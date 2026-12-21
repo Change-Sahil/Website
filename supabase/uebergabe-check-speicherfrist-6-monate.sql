@@ -207,6 +207,10 @@ begin
 end;
 $$;
 
+-- Nur fuer den Server (Service-Rolle) und den Cron-Job, nicht ueber den
+-- oeffentlichen Schluessel aufrufbar.
+revoke execute on function public.uc_purge_expired() from public, anon, authenticated;
+
 comment on function public.uc_purge_expired() is
   'Speicherfrist sechs Monate: Einzelcheck ab Abschluss, Perspektivvergleich ab letzter inhaltlicher Aktivitaet. Vor dem Loeschen anonyme Quartalszaehlwerte.';
 
@@ -215,6 +219,11 @@ create or replace view public.uc_stats as
 select period, item_version, n, counts
   from public.uc_stats_quarterly
  where n >= 5;
+
+-- Sicht nur mit den Rechten des Aufrufers, kein Lesezugriff ueber den
+-- oeffentlichen Schluessel.
+alter view public.uc_stats set (security_invoker = on);
+revoke all on public.uc_stats from anon, authenticated;
 
 -- ── Vorschau, VOR dem Einspielen ausfuehren (liest nur) ─────────────────────
 --

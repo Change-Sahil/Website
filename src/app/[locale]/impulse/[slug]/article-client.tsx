@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ARTICLES, type Article } from "@/lib/articles";
+import ImpulseContact from "../impulse-contact";
 
 interface Props {
   article: Article;
@@ -15,7 +16,6 @@ interface Props {
 
 export default function ArticleClient({ article, locale }: Props) {
   const t = useTranslations("impulse");
-  const nav = useTranslations("nav");
   const isGerman = locale === "de";
   const related = (article.relatedSlugs ?? [])
     .map((slug) => ARTICLES.find((a) => a.slug === slug))
@@ -79,19 +79,7 @@ export default function ArticleClient({ article, locale }: Props) {
       )}
 
       {/* Gesprächsanfrage */}
-      <section className="s dark">
-        <div className="split end">
-          <h2 className="small">{t("ctaTitle")}</h2>
-          <div>
-            <p className="text">{t("ctaText")}</p>
-            <div className="actions">
-              <Link className="btn" href={`/${locale}/contact`}>
-                {nav("cta")} ↗
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImpulseContact white={related.length > 0} />
     </div>
   );
 }

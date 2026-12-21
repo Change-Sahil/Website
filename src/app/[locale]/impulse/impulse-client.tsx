@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { ARTICLES, type Article } from "@/lib/articles";
 import { ARTICLE_IMAGE, ARTICLE_TOPIC, TOPICS, type Topic } from "./impulse-topics";
+import ImpulseContact from "./impulse-contact";
 import "./impulse.css";
 
 type Filter = "all" | Topic;
@@ -28,7 +29,6 @@ export default function ImpulseClient() {
   const topicOf = (a: Article): Topic => ARTICLE_TOPIC[a.slug] ?? "change";
   const time = (a: Article) => (isGerman ? minutes(a) : t("germanOnlyShort"));
   const more = isGerman ? t("readMore") : t("germanOnlyShort");
-  const ctaTitle = o.raw("ctaTitle") as string[];
 
   const [lead, ...rest] = ARTICLES;
   const visible = rest.filter((a) => filter === "all" || topicOf(a) === filter);
@@ -148,21 +148,7 @@ export default function ImpulseClient() {
       </section>
 
       {/* Gesprächsanfrage */}
-      <section className="im-contact" id="kontakt">
-        <div className="im-inner">
-          <h2>
-            {ctaTitle.map((line) => (
-              <span key={line}>{line}</span>
-            ))}
-          </h2>
-          <div className="im-action">
-            <p>{o("ctaText")}</p>
-            <Link className="im-cta" href={`/${locale}/contact`}>
-              {o("cta")} <span aria-hidden>↗</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ImpulseContact />
     </div>
   );
 }

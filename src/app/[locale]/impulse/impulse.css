@@ -70,6 +70,7 @@
 
 /* Gesprächsanfrage */
 .pg-impulse .im-contact{background:var(--surface);scroll-margin-top:90px}
+.pg-impulse .im-contact-white{background:#fff}
 .pg-impulse .im-contact .im-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:10%;align-items:center;padding-block:66px}
 .pg-impulse .im-contact h2{font-size:clamp(43px,5.5vw,81px)}
 .pg-impulse .im-contact h2 span{display:block}
@@ -83,6 +84,13 @@
   .pg-impulse .im-feature-image{aspect-ratio:1.15}
   .pg-impulse .im-feature-sub{font-size:19px}
   .pg-impulse .im-archive-head{flex-direction:column;align-items:flex-start;gap:18px}
+}
+
+@media(max-width:900px){
+  .pg-impulse .im-feature .im-inner{display:block;padding-block:32px 48px}
+  .pg-impulse .im-feature-image{min-height:0;aspect-ratio:1.6}
+  .pg-impulse .im-feature-copy{padding:26px 0 0;max-width:640px}
+  .pg-impulse .im-feature h2{font-size:clamp(40px,7vw,60px)}
 }
 
 @media(max-width:650px){

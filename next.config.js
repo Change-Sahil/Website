@@ -22,6 +22,9 @@ const nextConfig = {
       // Die Seite „Vorgehen“ ist entfallen; alte Adressen dauerhaft auf die Beratungsseite
       { source: "/:locale(de|en)/approach", destination: "/:locale/services", permanent: true },
       { source: "/approach", destination: "/de/services", permanent: true },
+      // Die Seite „Werkstattgespräch“ ist entfallen; alte Adressen auf die Kontaktseite
+      { source: "/:locale(de|en|es|tr)/werkstattgespraech", destination: "/:locale/contact", permanent: true },
+      { source: "/werkstattgespraech", destination: "/de/contact", permanent: true },
       // Frühere englische Artikeladressen (deutsche Slugs) auf die englischen Fassungen
       { source: "/en/impulse/umsetzungsluecke", destination: "/en/impulse/the-implementation-gap", permanent: true },
       { source: "/en/impulse/fuehrung-meeting-bremsen", destination: "/en/impulse/invisible-resistance", permanent: true },

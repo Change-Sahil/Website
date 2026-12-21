@@ -42,7 +42,7 @@ export async function POST(req: Request) {
   const ip = forwarded ? forwarded.split(",")[0].trim() : "unknown";
   if (!checkRateLimit(ip)) {
     return NextResponse.json(
-      { ok: false, error: "Zu viele Anfragen – bitte versuche es in einer Minute erneut." },
+      { ok: false, code: "rate", error: "Zu viele Anfragen – bitte versuche es in einer Minute erneut." },
       { status: 429 }
     );
   }
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
     if (!parsed.success) {
       return NextResponse.json(
-        { ok: false, error: parsed.error.issues[0]?.message ?? "Ungültige Eingabe" },
+        { ok: false, code: "invalid", error: parsed.error.issues[0]?.message ?? "Ungültige Eingabe" },
         { status: 400 }
       );
     }

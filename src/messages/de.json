@@ -645,9 +645,11 @@
       "detailsPlaceholder": "Worum geht es bei Ihnen?",
       "submit": "Nachricht senden",
       "sending": "Wird gesendet …",
-      "consent": "Ich willige ein, dass meine Angaben zur Kontaktaufnahme gemäß der <privacy>Datenschutzerklärung</privacy> verarbeitet werden.",
+      "privacyNotice": "Ihre Angaben werden zur Bearbeitung Ihrer Anfrage verarbeitet. Weitere Informationen finden Sie in meiner <privacy>Datenschutzerklärung</privacy>.",
       "success": "Nachricht wurde gesendet. Vielen Dank!",
       "errorSend": "Senden fehlgeschlagen. Bitte später erneut versuchen.",
+      "errorInvalid": "Bitte prüfen Sie Name, E-Mail-Adresse und Nachricht.",
+      "errorRate": "Zu viele Anfragen. Bitte versuchen Sie es in einer Minute erneut.",
       "errorNetwork": "Netzwerkfehler. Bitte später erneut versuchen."
     },
     "direct": {

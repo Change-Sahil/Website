@@ -39,8 +39,7 @@
 .pg-contact .kt-field :is(input,textarea):focus{border-color:var(--petrol)}
 .pg-contact .kt-field textarea{min-height:126px;resize:vertical}
 .pg-contact .kt-full{grid-column:1/-1}
-.pg-contact .kt-privacy{display:flex;align-items:flex-start;gap:11px;margin-top:20px;font-size:13px;line-height:1.45;color:#444a49;cursor:pointer}
-.pg-contact .kt-privacy input{flex-shrink:0;width:18px;height:18px;margin:2px 0 0;accent-color:var(--petrol)}
+.pg-contact .kt-privacy{margin:20px 0 0;font-size:13px;line-height:1.45;color:#444a49}
 .pg-contact .kt-privacy a{color:var(--petrol);text-decoration:underline;text-underline-offset:3px}
 .pg-contact .kt-submit{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:23px}
 .pg-contact .kt-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-width:216px;min-height:50px;padding:14px 19px;border:0;border-radius:0;background:var(--petrol);color:#fff;font:inherit;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background .2s ease}

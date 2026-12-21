@@ -47,7 +47,10 @@ export default function ContactPage() {
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         setStatus("error");
-        setErrorMsg(data?.error || f("errorSend"));
+        // Texte immer in der Sprache der Seite, der Server liefert nur einen Code.
+        setErrorMsg(
+          data?.code === "invalid" ? f("errorInvalid") : data?.code === "rate" ? f("errorRate") : f("errorSend"),
+        );
         return;
       }
       setStatus("success");
@@ -124,18 +127,15 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <label className="kt-privacy">
-                <input type="checkbox" required />
-                <span>
-                  {f.rich("consent", {
-                    privacy: (chunks) => (
-                      <Link href={`/${locale}/datenschutz`} target="_blank" rel="noopener">
-                        {chunks}
-                      </Link>
-                    ),
-                  })}
-                </span>
-              </label>
+              <p className="kt-privacy">
+                {f.rich("privacyNotice", {
+                  privacy: (chunks) => (
+                    <Link href={`/${locale}/datenschutz`} target="_blank" rel="noopener">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </p>
 
               <div className="kt-submit">
                 <button type="submit" className="kt-cta" disabled={sending}>

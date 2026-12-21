@@ -486,9 +486,11 @@
       "detailsPlaceholder": "What would you like to discuss?",
       "submit": "Send message",
       "sending": "Sending …",
-      "consent": "I consent to my data being processed for the purpose of contacting me in accordance with the <privacy>Privacy Policy</privacy>.",
+      "privacyNotice": "Your information will be processed to respond to your enquiry. For further information, please see my <privacy>Privacy Policy</privacy>.",
       "success": "Message sent. Thank you!",
       "errorSend": "Sending failed. Please try again later.",
+      "errorInvalid": "Please check your name, email address and message.",
+      "errorRate": "Too many requests. Please try again in a minute.",
       "errorNetwork": "Network error. Please try again later."
     },
     "direct": {

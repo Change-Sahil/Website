@@ -25,8 +25,10 @@
 .cw-home .menupanel .lang{margin-top:22px;font-size:14px}
 .cw-home .menupanel .lang a{display:inline;font:inherit;border:0;padding:0;color:inherit}
 .cw-home .menupanel .lang a[aria-current=true]{color:#231f20;font-weight:bold}
-@media(max-width:1259px){.cw-home nav{display:none}.cw-home .menubtn{display:block}}
-@media(min-width:1260px){.cw-home .menupanel{display:none}}
+/* Unter 1366 px reicht der Platz für fünf Menüpunkte, Sprachwahl und Button nicht, ohne dass Punkte umbrechen. */
+@media(max-width:1365px){.cw-home nav{display:none}.cw-home .menubtn{display:block}}
+@media(min-width:1366px){.cw-home .menupanel{display:none}}
+.cw-home header nav a,.cw-home header .cta{white-space:nowrap}
 
 /* Siegel im Fußbereich */
 .cw-home .footseals{display:flex;align-items:center;gap:32px}

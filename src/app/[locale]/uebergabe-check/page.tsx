@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import CheckClient from "./check-client";
+import "./uebergabe-check.css";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
@@ -53,5 +54,9 @@ export default async function Page({
   // Formulierungen verändern.
   if (locale !== "de") redirect("/de/uebergabe-check");
 
-  return <CheckClient />;
+  return (
+    <div className="pg-uc">
+      <CheckClient />
+    </div>
+  );
 }

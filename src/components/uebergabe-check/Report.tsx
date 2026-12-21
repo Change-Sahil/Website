@@ -14,7 +14,12 @@
 //  2. „Auffällig in Ihren Antworten“: einzelne Antworten, die konkret benannt
 //     werden dürfen, weil sie direkt aus einem Item stammen. Sie verändern den
 //     Score nicht und stehen unmittelbar bei ihrer Dimension.
+//
+// Darstellung nach Entwurf A2: Profil und Werteliste oben, darunter die sechs
+// Dimensionen einzeln aufklappbar (Dimension 1 offen). Die Werteliste öffnet
+// per Klick den passenden Abschnitt. Im Ausdruck sind alle Abschnitte offen.
 
+import Accordion, { MoreBlock, type AccordionItem } from "./Accordion";
 import SpiderWeb, { SERIES_COLORS } from "./SpiderWeb";
 import {
   FLAGS_SECTION_HINT,
@@ -68,57 +73,30 @@ function selectPrimaryFlags(flags: FlagDefinition[]): Set<string> {
   return primary;
 }
 
-function LevelBadge({ level }: { level: MaturityLevel }) {
-  const meta = LEVEL_META[level];
-  return (
-    <span
-      className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-[12px] font-semibold"
-      style={{ background: `${meta.color}14`, color: meta.color }}
-      title={meta.meaning}
-    >
-      <span
-        aria-hidden
-        className="h-2 w-2 rounded-full"
-        style={{ background: meta.color }}
-      />
-      {meta.label}
-    </span>
-  );
-}
-
 function FlagCard({ flag }: { flag: FlagDefinition }) {
   return (
-    <div
-      className="uc-avoid-break rounded-2xl border border-slate-200 border-l-[3px] bg-white p-5"
-      style={{ borderLeftColor: "rgb(0,168,165)" }}
-    >
+    <div className="ck-flag uc-avoid-break">
       {/* Befund */}
-      <div className="text-[15px] font-semibold text-slate-900">
-        {flag.heading}
-      </div>
-      <p className="mt-2 text-[15px] leading-7 text-slate-600">{flag.text}</p>
+      <b>{flag.heading}</b>
+      <p>{flag.text}</p>
 
       {/* Deutlich abgesetzt: nichts davon ist eine Diagnose. */}
-      <div className="mt-4 grid gap-4 rounded-xl bg-slate-50/80 p-4 sm:grid-cols-2">
+      <div className="ck-flag-grid">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-            Prüfimpuls
-          </div>
-          <p className="mt-1.5 text-[14px] leading-6 text-slate-700">
-            {flag.check}
-          </p>
+          <span className="ck-label">Prüfimpuls</span>
+          <p>{flag.check}</p>
         </div>
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-            Möglicher nächster Schritt
-          </div>
-          <p className="mt-1.5 text-[14px] leading-6 text-slate-700">
-            {flag.approach}
-          </p>
+          <span className="ck-label">Möglicher nächster Schritt</span>
+          <p>{flag.approach}</p>
         </div>
       </div>
     </div>
   );
+}
+
+function hintCount(count: number): string {
+  return count === 1 ? "1 Hinweis" : `${count} Hinweise`;
 }
 
 export default function Report({
@@ -132,250 +110,162 @@ export default function Report({
   const flags = computeFlags(answers);
   const primaryIds = selectPrimaryFlags(flags);
 
+  const items: AccordionItem[] = scores.map((entry) => {
+    const content = dimensionContent(entry.dimension);
+    const text = content.levels[entry.level];
+    const meta = LEVEL_META[entry.level];
+
+    const dimensionFlags = flagsForDimension(flags, entry.dimension);
+    const primary = dimensionFlags.filter((flag) => primaryIds.has(flag.id));
+    const additional = dimensionFlags.filter((flag) => !primaryIds.has(flag.id));
+
+    return {
+      id: `dimension-${entry.dimension}`,
+      tone: meta.color,
+      head: (
+        <>
+          <span>
+            <span className="ck-acc-title">{content.title}</span>
+            <span className="ck-acc-status">
+              Dimension {entry.dimension} · {meta.label}
+              {dimensionFlags.length > 0 &&
+                ` · ${hintCount(dimensionFlags.length)} aus Ihren Antworten`}
+            </span>
+          </span>
+          <span className="ck-num" aria-label={`${formatScore(entry.score)} von 100`}>
+            {formatScore(entry.score)}
+          </span>
+        </>
+      ),
+      body: (
+        <>
+          <p>{content.explanation}</p>
+
+          {/* Bewusst umbrechbar: Dieser Block ist der längste im Bericht.
+              Fließtext über einen Seitenwechsel zu lesen ist unproblematisch. */}
+          <h4>Einordnung</h4>
+          <p>{text.interpretation}</p>
+          <h4>Handlungs- und Prüfimpuls</h4>
+          <p>{text.impulse}</p>
+
+          {/* Itembasierte Hinweise, direkt bei ihrer Dimension. Erscheinen
+              auch dann, wenn der Score insgesamt gut ausfällt. Der Erklärtext
+              steht bei jedem Block, weil die Abschnitte einzeln geöffnet werden. */}
+          {dimensionFlags.length > 0 && (
+            <div className="ck-flags">
+              <h4>{FLAGS_SECTION_TITLE}</h4>
+              <p className="ck-muted">{FLAGS_SECTION_HINT}</p>
+
+              {primary.map((flag) => (
+                <FlagCard key={flag.id} flag={flag} />
+              ))}
+
+              {additional.length > 0 && (
+                <MoreBlock label={`Weitere Auffälligkeiten anzeigen (${additional.length})`}>
+                  {additional.map((flag) => (
+                    <FlagCard key={flag.id} flag={flag} />
+                  ))}
+                </MoreBlock>
+              )}
+            </div>
+          )}
+        </>
+      ),
+    };
+  });
+
   return (
-    <div className="uc-report space-y-6 md:space-y-8">
+    <div className="uc-report">
       {/* Kein Disclaimer oberhalb des Diagramms. Der methodische Vorbehalt
           steht genau einmal, ganz am Ende (METHOD_NOTE). */}
 
-      {/* ── Diagramm und Stufenlegende ───────────────────────────────────── */}
-      <div className="panel">
-        <div className="uc-avoid-break grid gap-8 md:grid-cols-[minmax(0,1fr)_220px] md:items-center">
-          <div className="flex justify-center">
-            {/* Eine Serie. Der Perspektivvergleich reicht später weitere nach. */}
-            <SpiderWeb
-              series={[
-                {
-                  id: "self",
-                  label: "Ihre Einschätzung",
-                  scores,
-                  color: SERIES_COLORS[0],
-                },
-              ]}
-            />
-          </div>
+      {/* ── Diagramm, Stufenlegende und die sechs Werte ─────────────────── */}
+      <section className="ck-block">
+        <div className="ck-wide">
+          <h2 className="ck-h2">Ihr Profil im Überblick</h2>
+          <div className="ck-result-grid uc-avoid-break">
+            <div className="ck-radar">
+              {/* Eine Serie. Der Perspektivvergleich reicht weitere nach. */}
+              <SpiderWeb
+                series={[
+                  {
+                    id: "self",
+                    label: "Ihre Einschätzung",
+                    scores,
+                    color: SERIES_COLORS[0],
+                  },
+                ]}
+              />
+              <ul className="ck-legend" aria-label="Stufen">
+                {LEVEL_ORDER.map((level) => {
+                  const meta = LEVEL_META[level];
+                  return (
+                    <li
+                      key={level}
+                      style={{ "--tone": meta.color } as React.CSSProperties}
+                      title={meta.meaning}
+                    >
+                      {meta.range} {meta.label}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
 
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              Ihr Übergabeprofil
-            </h2>
-            <ul className="mt-4 space-y-2">
-              {LEVEL_ORDER.map((level) => {
-                const meta = LEVEL_META[level];
+            <div className="ck-scorelist">
+              {scores.map((entry) => {
+                const content = dimensionContent(entry.dimension);
+                const meta = LEVEL_META[entry.level];
+                const count = flagsForDimension(flags, entry.dimension).length;
                 return (
-                  <li key={level} className="flex items-start gap-2 text-[13px]">
-                    <span
-                      aria-hidden
-                      className="mt-[6px] h-2 w-2 shrink-0 rounded-full"
-                      style={{ background: meta.color }}
-                    />
-                    <span className="text-slate-600">
-                      <strong className="font-semibold text-slate-800">
-                        {meta.range}
-                      </strong>{" "}
-                      {meta.label}
+                  <a
+                    key={entry.dimension}
+                    href={`#dimension-${entry.dimension}`}
+                    data-ck-open={`dimension-${entry.dimension}`}
+                    className="ck-score"
+                    style={{ "--tone": meta.color } as React.CSSProperties}
+                  >
+                    <span className="ck-score-title">
+                      {content.title}
+                      <span className="ck-score-note">
+                        {meta.label}
+                        {count > 0 && ` · ${hintCount(count)}`}
+                      </span>
                     </span>
-                  </li>
+                    <span className="ck-num">{formatScore(entry.score)}</span>
+                    <span className="ck-meter" aria-hidden>
+                      <i style={{ width: `${entry.score}%` }} />
+                    </span>
+                  </a>
                 );
               })}
-            </ul>
+            </div>
+          </div>
+
+          {/* Kurze Lesehilfe, dann direkt in die Dimensionen. */}
+          <div className="ck-reading uc-avoid-break">
+            <h3>{PROFILE_READING_TITLE}</h3>
+            <p>{PROFILE_READING_TEXT}</p>
           </div>
         </div>
-      </div>
-
-      {/* ── Die sechs Werte auf einen Blick ──────────────────────────────── */}
-      <div className="uc-avoid-break grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {scores.map((entry) => {
-          const content = dimensionContent(entry.dimension);
-          const meta = LEVEL_META[entry.level];
-          const dimensionFlags = flagsForDimension(flags, entry.dimension);
-
-          return (
-            <a
-              key={entry.dimension}
-              href={`#dimension-${entry.dimension}`}
-              className="uc-topline rounded-2xl border border-slate-200 p-4 transition-colors duration-150 hover:border-slate-300"
-              style={{
-                // Sehr leichte Tönung in der Farbe der Reifegradstufe. Macht
-                // das Profil auf einen Blick lesbar, ohne bunt zu wirken.
-                background: `linear-gradient(180deg, ${meta.color}0A, rgba(255,255,255,0.9) 60%)`,
-                ["--uc-accent" as string]: meta.color,
-              }}
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                  Dimension {entry.dimension}
-                </span>
-                <span
-                  className="text-2xl font-bold tabular-nums"
-                  style={{ color: meta.color }}
-                >
-                  {formatScore(entry.score)}
-                </span>
-              </div>
-              <div className="mt-1 text-sm font-semibold text-slate-800">
-                {content.title}
-              </div>
-
-              <div
-                className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-slate-100"
-                aria-hidden
-              >
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: `${entry.score}%`, background: meta.color }}
-                />
-              </div>
-
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <LevelBadge level={entry.level} />
-                {dimensionFlags.length > 0 && (
-                  <span className="text-[12px] font-medium text-slate-500">
-                    {dimensionFlags.length === 1
-                      ? "1 Hinweis"
-                      : `${dimensionFlags.length} Hinweise`}
-                  </span>
-                )}
-              </div>
-            </a>
-          );
-        })}
-      </div>
-
-      {/* ── Kurze Lesehilfe, dann direkt in die Dimensionen ──────────────── */}
-      <div className="uc-avoid-break">
-        <h2 className="text-[15px] font-bold text-slate-900">
-          {PROFILE_READING_TITLE}
-        </h2>
-        <p className="mt-1.5 max-w-3xl text-[14px] leading-7 text-slate-600">
-          {PROFILE_READING_TEXT}
-        </p>
-      </div>
+      </section>
 
       {/* ── Detailauswertung je Dimension ────────────────────────────────── */}
-      <div className="space-y-4">
-        {scores.map((entry, index) => {
-          const content = dimensionContent(entry.dimension);
-          const text = content.levels[entry.level];
-          const meta = LEVEL_META[entry.level];
-
-          const dimensionFlags = flagsForDimension(flags, entry.dimension);
-          const primary = dimensionFlags.filter((flag) =>
-            primaryIds.has(flag.id)
-          );
-          const additional = dimensionFlags.filter(
-            (flag) => !primaryIds.has(flag.id)
-          );
-
-          // Der Erklärtext zu den Item-Hinweisen steht nur einmal im Bericht,
-          // beim ersten Block, der überhaupt Hinweise enthält.
-          const isFirstWithFlags =
-            scores.findIndex(
-              (candidate) =>
-                flagsForDimension(flags, candidate.dimension).length > 0
-            ) === index;
-
-          return (
-            <section
-              key={entry.dimension}
-              id={`dimension-${entry.dimension}`}
-              className="panel uc-topline scroll-mt-28"
-              style={{ ["--uc-accent" as string]: meta.color }}
-            >
-              {/* Als Einheit geschützt: sonst standen Titel und Punktwert am
-                  Seitenfuß und die Reifegradstufe erst auf der Folgeseite. */}
-              <div className="uc-avoid-break flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <div className="section-eyebrow">
-                    <span className="dot" />
-                    <span>Dimension {entry.dimension}</span>
-                  </div>
-                  <h3 className="mt-2 text-xl font-bold text-slate-900">
-                    {content.title}
-                  </h3>
-                </div>
-                <div className="text-right">
-                  <div
-                    className="text-3xl font-bold tabular-nums"
-                    style={{ color: meta.color }}
-                  >
-                    {formatScore(entry.score)}
-                    <span className="text-base font-medium text-slate-400">
-                      /100
-                    </span>
-                  </div>
-                  <div className="mt-1">
-                    <LevelBadge level={entry.level} />
-                  </div>
-                </div>
-              </div>
-
-              <p className="mt-5 text-[15px] leading-7 text-slate-600">
-                {content.explanation}
+      <section className="ck-block ck-paper">
+        <div className="ck-wide">
+          <Accordion
+            items={items}
+            defaultOpen={["dimension-1"]}
+            title={<h2 className="ck-h2">Einordnung und nächste Schritte</h2>}
+            intro={
+              <p className="ck-muted uc-no-print">
+                Wählen Sie eine Dimension, um Einordnung, Prüfimpuls und, wo
+                vorhanden, die Hinweise aus Ihren einzelnen Antworten zu lesen.
               </p>
-
-              {/* Bewusst umbrechbar: Dieser Block ist der längste im Bericht.
-                  Hält man ihn zusammen, rutscht er häufig komplett auf die
-                  nächste Seite und hinterlässt eine große Lücke. Fließtext
-                  über einen Seitenwechsel zu lesen ist unproblematisch,
-                  orphans/widows verhindern einzelne Restzeilen. */}
-              <div className="mt-5 space-y-4 rounded-2xl bg-slate-50/80 p-5">
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-                    Einordnung
-                  </div>
-                  <p className="mt-1.5 text-[15px] leading-7 text-slate-700">
-                    {text.interpretation}
-                  </p>
-                </div>
-                <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-400">
-                    Handlungs- und Prüfimpuls
-                  </div>
-                  <p className="mt-1.5 text-[15px] leading-7 text-slate-700">
-                    {text.impulse}
-                  </p>
-                </div>
-              </div>
-
-              {/* Itembasierte Hinweise, direkt bei ihrer Dimension. Erscheinen
-                  auch dann, wenn der Score insgesamt gut ausfällt. */}
-              {dimensionFlags.length > 0 && (
-                <div className="mt-6">
-                  <h4 className="text-[15px] font-bold text-slate-900">
-                    {FLAGS_SECTION_TITLE}
-                  </h4>
-                  {isFirstWithFlags && (
-                    <p className="mt-1.5 text-[13px] leading-6 muted">
-                      {FLAGS_SECTION_HINT}
-                    </p>
-                  )}
-
-                  {primary.length > 0 && (
-                    <div className="mt-4 space-y-3">
-                      {primary.map((flag) => (
-                        <FlagCard key={flag.id} flag={flag} />
-                      ))}
-                    </div>
-                  )}
-
-                  {additional.length > 0 && (
-                    <details className="mt-3">
-                      <summary className="cursor-pointer list-none text-[13px] font-medium text-teal-700 underline underline-offset-4 [&::-webkit-details-marker]:hidden">
-                        Weitere Auffälligkeiten anzeigen ({additional.length})
-                      </summary>
-                      <div className="mt-3 space-y-3">
-                        {additional.map((flag) => (
-                          <FlagCard key={flag.id} flag={flag} />
-                        ))}
-                      </div>
-                    </details>
-                  )}
-                </div>
-              )}
-            </section>
-          );
-        })}
-      </div>
+            }
+          />
+        </div>
+      </section>
     </div>
   );
 }

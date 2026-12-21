@@ -28,8 +28,6 @@ import {
   PERSPECTIVE_TITLE,
 } from "@/lib/uebergabe-check/report-blocks";
 
-const ACCENT = "rgb(0,168,165)";
-
 /**
  * Legt den Vergleich an und führt auf dessen Verwaltungsseite.
  *
@@ -90,63 +88,50 @@ export default function PerspectiveBlock({
 
   return (
     <>
-      <section
-        className="uc-avoid-break rounded-2xl border p-6 sm:p-8"
-        style={{
-          borderColor: "rgba(0,168,165,0.30)",
-          background: "rgba(0,168,165,0.05)",
-        }}
-      >
-        <h2 className="text-xl font-bold text-slate-900">{PERSPECTIVE_TITLE}</h2>
+      <section className="ck-block uc-avoid-break">
+        <div className="ck-wide ck-perspective">
+          <h2 className="ck-h2">{PERSPECTIVE_TITLE}</h2>
+          <p>{PERSPECTIVE_INTRO}</p>
+          <p className="ck-strong">{PERSPECTIVE_HOOK}</p>
 
-        <p className="mt-3 text-[15px] leading-7 text-slate-600">
-          {PERSPECTIVE_INTRO}
-        </p>
-        <p className="mt-3 text-[15px] font-semibold leading-7 text-slate-800">
-          {PERSPECTIVE_HOOK}
-        </p>
+          <div className="uc-no-print">
+            <div className="ck-actions">
+              <button
+                type="button"
+                onClick={() => {
+                  if (contactKnown) {
+                    void direct.start();
+                  } else {
+                    setFormOpen(true);
+                  }
+                }}
+                disabled={direct.pending}
+                aria-busy={direct.pending}
+                className="ck-btn"
+              >
+                {direct.pending ? "Wird angelegt …" : PERSPECTIVE_CTA}
+              </button>
+            </div>
 
-        <div className="uc-no-print mt-6">
-          <button
-            type="button"
-            onClick={() => {
-              if (contactKnown) {
-                void direct.start();
-              } else {
-                setFormOpen(true);
-              }
-            }}
-            disabled={direct.pending}
-            className="inline-flex items-center justify-center rounded-[5px] px-5 py-3 font-semibold text-white transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-            style={{ background: ACCENT }}
-          >
-            {direct.pending ? "Wird angelegt …" : PERSPECTIVE_CTA}
-          </button>
+            <p className="ck-notice">{PERSPECTIVE_CTA_HINT}</p>
 
-          <p className="mt-3 max-w-2xl text-[14px] leading-6 text-slate-600">
-            {PERSPECTIVE_CTA_HINT}
+            {/* Begründet die E-Mail-Adresse, bevor danach gefragt wird. Wer sie
+                schon hinterlassen hat, braucht den Hinweis nicht mehr. */}
+            {!contactKnown && <p className="ck-notice">{PERSPECTIVE_EMAIL_NOTE}</p>}
+
+            {direct.error && (
+              <p role="alert" className="ck-alert">
+                {direct.error}
+              </p>
+            )}
+          </div>
+
+          {/* Im Ausdruck ist ein Button sinnlos, der Hinweis bleibt nützlich. */}
+          <p className="uc-print-only">
+            {PERSPECTIVE_CTA_HINT} Den Vergleich starten Sie über den Link zu
+            Ihrem Ergebnis.
           </p>
-
-          {/* Begründet die E-Mail-Adresse, bevor danach gefragt wird. Wer sie
-              schon hinterlassen hat, braucht den Hinweis nicht mehr. */}
-          {!contactKnown && (
-            <p className="mt-2 max-w-2xl text-[13px] leading-6 text-slate-500">
-              {PERSPECTIVE_EMAIL_NOTE}
-            </p>
-          )}
-
-          {direct.error && (
-            <p role="alert" className="mt-3 text-[14px] font-medium text-red-600">
-              {direct.error}
-            </p>
-          )}
         </div>
-
-        {/* Im Ausdruck ist ein Button sinnlos, der Hinweis bleibt nützlich. */}
-        <p className="uc-print-only mt-4 text-[14px] leading-6 text-slate-600">
-          {PERSPECTIVE_CTA_HINT} Den Vergleich starten Sie über den Link zu
-          Ihrem Ergebnis.
-        </p>
       </section>
 
       {!contactKnown && (

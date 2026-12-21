@@ -21,8 +21,6 @@ import {
   type RespondentRole,
 } from "@/lib/uebergabe-check/comparison";
 
-const ACCENT = "rgb(0,168,165)";
-
 export type ManagedInvite = {
   id: string;
   token: string;
@@ -68,57 +66,40 @@ function InviteRow({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <span className="text-[15px] font-semibold text-slate-900">
-            {roleMeta(invite.respondent_role).singular}
-          </span>
-          {invite.note && (
-            <span className="ml-2 text-[14px] text-slate-500">{invite.note}</span>
-          )}
-        </div>
-        {invite.used_at ? (
-          <span
-            className="rounded-full px-3 py-1 text-[12px] font-semibold"
-            style={{ background: "rgba(0,168,165,0.12)", color: "rgb(0,112,125)" }}
-          >
-            Beantwortet
-          </span>
-        ) : (
-          <span className="rounded-full bg-slate-100 px-3 py-1 text-[12px] font-semibold text-slate-500">
-            Offen
-          </span>
-        )}
+    <div className="ck-invite">
+      <div>
+        <strong>{roleMeta(invite.respondent_role).singular}</strong>
+        {invite.note && <span>{invite.note}</span>}
       </div>
+      {invite.used_at ? (
+        <span className="ck-status">Beantwortet</span>
+      ) : (
+        <span className="ck-status is-open">Offen</span>
+      )}
 
       {!invite.used_at && (
-        <>
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <input
-              readOnly
-              value={url}
-              onFocus={(event) => event.currentTarget.select()}
-              className="min-w-0 flex-1 rounded-[5px] border border-slate-200 bg-slate-50 px-3 py-2 text-[13px] text-slate-600"
-            />
-            <button
-              type="button"
-              onClick={copy}
-              className="rounded-[5px] px-4 py-2 text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
-              style={{ background: ACCENT }}
-            >
-              {copied ? "Kopiert" : "Link kopieren"}
-            </button>
-          </div>
+        <div className="ck-copy-row">
+          <input
+            readOnly
+            value={url}
+            aria-label={`Einladungslink ${roleMeta(invite.respondent_role).singular}`}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+          <button type="button" onClick={copy} className="ck-btn">
+            {copied ? "Kopiert" : "Link kopieren"}
+          </button>
           <button
             type="button"
             onClick={revoke}
             disabled={busy}
-            className="mt-2 text-[13px] font-medium text-slate-500 underline underline-offset-4 hover:text-slate-800 disabled:opacity-50"
+            className="ck-textlink"
           >
             Einladung zurückziehen
           </button>
-        </>
+          <span className="ck-sr" aria-live="polite">
+            {copied ? "Link in die Zwischenablage kopiert" : ""}
+          </span>
+        </div>
       )}
     </div>
   );
@@ -167,49 +148,56 @@ export default function ComparisonManager({
   }
 
   return (
-    <div className="space-y-6">
-      {/* ── Bezeichnung ────────────────────────────────────────────────── */}
-      <section className="panel">
-        <h2 className="text-lg font-bold text-slate-900">Bezeichnung</h2>
-        <p className="mt-1.5 text-[14px] leading-6 muted">
-          Nur für Ihre eigene Orientierung, etwa wenn Sie mehrere Vergleiche
-          führen. Eingeladene Personen sehen sie ebenfalls.
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <input
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            placeholder="z. B. Übergabe-Check Muster GmbH"
-            maxLength={120}
-            className="min-w-0 flex-1 rounded-[5px] border border-slate-300 px-3 py-2 text-[15px]"
-          />
+    <section className="ck-block ck-subtle" id="einladen">
+      <div className="ck-wide">
+        <h2 className="ck-h2">Teilnehmer einladen und verwalten</h2>
+
+        {/* ── Bezeichnung ──────────────────────────────────────────────── */}
+        <div className="ck-invite-head">
+          <label className="ck-field">
+            Bezeichnung
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="z. B. Übergabe-Check Muster GmbH"
+              maxLength={120}
+            />
+          </label>
           <button
             type="button"
             onClick={() => name.trim() && post({ action: "rename", label: name.trim() })}
             disabled={busy || !name.trim()}
-            className="btn-secondary disabled:cursor-not-allowed disabled:opacity-50"
+            className="ck-btn is-secondary"
           >
             Speichern
           </button>
         </div>
-      </section>
+        <p className="ck-notice">
+          Nur für Ihre eigene Orientierung, etwa wenn Sie mehrere Vergleiche
+          führen. Eingeladene Personen sehen sie ebenfalls.
+        </p>
 
-      {/* ── Einladen ───────────────────────────────────────────────────── */}
-      <section className="panel">
-        <h2 className="text-lg font-bold text-slate-900">Teilnehmer einladen</h2>
-        <p className="mt-1.5 max-w-2xl text-[14px] leading-6 muted">
+        {/* ── Einladen ─────────────────────────────────────────────────── */}
+        <p className="ck-gap">
           Legen Sie je Person einen eigenen Link an und geben Sie ihn weiter.
           Jeder Link gilt für genau eine Teilnahme. Die Aussagen sind auf die
           jeweilige Rolle zugeschnitten, gemessen wird bei allen dasselbe.
         </p>
 
-        <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
-          <label className="block">
-            <span className="text-[13px] font-semibold text-slate-700">Rolle</span>
+        <form
+          className="ck-inv-form"
+          onSubmit={async (event) => {
+            event.preventDefault();
+            if (busy) return;
+            const done = await post({ action: "invite", role, note: note || undefined });
+            if (done) setNote("");
+          }}
+        >
+          <label className="ck-field">
+            Rolle
             <select
               value={role}
               onChange={(event) => setRole(event.target.value as RespondentRole)}
-              className="mt-1 w-full rounded-[5px] border border-slate-300 px-3 py-2 text-[15px]"
             >
               {RESPONDENT_ROLES.map((entry) => (
                 <option key={entry.id} value={entry.id}>
@@ -219,42 +207,29 @@ export default function ComparisonManager({
             </select>
           </label>
 
-          <label className="block">
-            <span className="text-[13px] font-semibold text-slate-700">
-              Notiz (optional)
-            </span>
+          <label className="ck-field">
+            Notiz (optional)
             <input
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder="z. B. Leitung Fertigung"
               maxLength={120}
-              className="mt-1 w-full rounded-[5px] border border-slate-300 px-3 py-2 text-[15px]"
             />
           </label>
 
-          <div className="flex items-end">
-            <button
-              type="button"
-              onClick={async () => {
-                const done = await post({ action: "invite", role, note: note || undefined });
-                if (done) setNote("");
-              }}
-              disabled={busy}
-              className="btn-primary disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Link erzeugen
-            </button>
-          </div>
-        </div>
+          <button type="submit" disabled={busy} aria-busy={busy} className="ck-btn">
+            Link erzeugen
+          </button>
+        </form>
 
         {error && (
-          <p role="alert" className="mt-4 text-[14px] font-medium text-red-600">
+          <p role="alert" className="ck-alert">
             {error}
           </p>
         )}
 
         {invites.length > 0 && (
-          <div className="mt-6 space-y-3">
+          <div className="ck-invite-list">
             {invites.map((invite) => (
               <InviteRow
                 key={invite.id}
@@ -267,13 +242,11 @@ export default function ComparisonManager({
           </div>
         )}
 
-        <div className="mt-6 rounded-2xl bg-slate-50/80 p-5 text-[13px] leading-6 muted">
-          <strong className="font-semibold text-slate-700">
-            Bitte beachten:
-          </strong>{" "}
-          {SMALL_GROUP_NOTE}
+        <div className="ck-hint">
+          <strong>Bitte beachten</strong>
+          <p>{SMALL_GROUP_NOTE}</p>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

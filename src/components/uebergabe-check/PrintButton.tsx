@@ -12,15 +12,19 @@
 export default function PrintButton({
   label,
   variant = "light",
+  className: override,
 }: {
   label: string;
+  /** Ersetzt die Standardgestaltung, etwa durch die Knöpfe des Übergabe-Checks. */
+  className?: string;
   /** "light" auf hellem Grund, "dark" innerhalb eines dunklen Blocks. */
   variant?: "light" | "dark";
 }) {
   const className =
-    variant === "dark"
+    override ??
+    (variant === "dark"
       ? "inline-flex items-center justify-center rounded-[5px] border border-white/25 px-5 py-3 font-semibold text-white transition-colors duration-150 hover:bg-white/10"
-      : "inline-flex items-center justify-center rounded-[5px] border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50";
+      : "inline-flex items-center justify-center rounded-[5px] border border-slate-300 px-5 py-3 font-semibold text-slate-800 transition-colors duration-150 hover:bg-slate-50");
 
   return (
     <button

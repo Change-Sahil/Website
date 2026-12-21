@@ -58,28 +58,28 @@ export const LEVEL_META: Record<MaturityLevel, LevelMeta> = {
   stable: {
     label: "Gut ausgeprägt",
     range: "75–100",
-    color: "rgb(0,168,165)",
+    color: "#00695E",
     meaning:
       "Die im Schnellcheck betrachteten Voraussetzungen in dieser Dimension sind insgesamt gut ausgeprägt.",
   },
   observe: {
     label: "Überwiegend ausgeprägt",
     range: "50–74",
-    color: "rgb(0,112,125)",
+    color: "#407E79",
     meaning:
       "Die Voraussetzungen sind überwiegend vorhanden. Einzelne Teilaspekte können unterschiedlich ausgeprägt sein und sollten im Hinblick auf die Übergabe geprüft werden.",
   },
   develop: {
     label: "Entwicklungsbedarf",
     range: "25–49",
-    color: "rgb(202,138,4)",
+    color: "#926C26",
     meaning:
       "Die Voraussetzungen sind nur teilweise ausgeprägt. Eine gezielte Betrachtung der einzelnen Teilaspekte ist ratsam.",
   },
   elevated: {
     label: "Deutlicher Entwicklungsbedarf",
     range: "0–24",
-    color: "rgb(185,28,28)",
+    color: "#983F36",
     meaning:
       "Die im Schnellcheck betrachteten Voraussetzungen in dieser Dimension sind insgesamt gering ausgeprägt. Eine vertiefte Betrachtung der einzelnen Teilaspekte ist im Hinblick auf die konkrete Übergabesituation sinnvoll.",
   },

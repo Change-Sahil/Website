@@ -21,6 +21,7 @@ import ResultCtas from "@/components/uebergabe-check/ResultCtas";
 import { METHOD_NOTE } from "@/lib/uebergabe-check/content";
 import { getAssessment, hasLead } from "@/lib/uebergabe-check/db";
 import { computeScores } from "@/lib/uebergabe-check/scoring";
+import "../../uebergabe-check.css";
 
 export const dynamic = "force-dynamic";
 
@@ -54,24 +55,22 @@ export default async function Page({
   const created = DATE_FORMAT.format(new Date(assessment.created_at));
 
   return (
-    <div className="relative space-y-6 md:space-y-8">
-      <div aria-hidden className="uc-wash" />
-
+    <div className="pg-uc">
       <PrintCover scores={scores} date={created} />
       <PrintHeader date={created} />
 
-      <header className="max-w-3xl">
-        <div className="page-eyebrow">Ergebnis vom {created}</div>
-        <h1 className="title mt-3">
-          Ihr persönlicher Ergebnis- und Arbeitsbericht
-        </h1>
-        <p className="mt-4 text-lg leading-8 muted">
-          Ihr Übergabeprofil über sechs Dimensionen, als Arbeitsgrundlage für die
-          weitere Nachfolgevorbereitung.
-        </p>
-      </header>
+      <section className="ck-band uc-no-print">
+        <div className="ck-wide">
+          <span className="ck-eyebrow">Ergebnis vom {created}</span>
+          <h1>Ihr persönlicher Ergebnis- und Arbeitsbericht.</h1>
+          <p className="ck-lead">
+            Ihr Übergabeprofil über sechs Dimensionen, als Arbeitsgrundlage für
+            die weitere Nachfolgevorbereitung.
+          </p>
+          <ReportContentsNote scores={scores} answers={assessment.answers} />
+        </div>
+      </section>
 
-      <ReportContentsNote scores={scores} answers={assessment.answers} />
       <Report scores={scores} answers={assessment.answers} />
       <PersonalReportExtras
         scores={scores}
@@ -83,23 +82,21 @@ export default async function Page({
 
       {/* Der einzige methodische Vorbehalt am Bildschirm. Im Ausdruck steht er
           am Fuß der Schlussseite, siehe PrintClosing. */}
-      <p className="uc-no-print text-[13px] leading-6 text-slate-500">
-        {METHOD_NOTE}
-      </p>
+      <section className="ck-block uc-no-print">
+        <div className="ck-wide">
+          <p className="ck-muted">{METHOD_NOTE}</p>
+          <p className="ck-muted ck-gap-s">
+            Dieser Link ist persönlich und nicht öffentlich auffindbar. Sie
+            können den{" "}
+            <Link href="/de/uebergabe-check" className="ck-textlink">
+              Check erneut durchführen
+            </Link>{" "}
+            oder die Löschung Ihrer Daten jederzeit formlos verlangen.
+          </p>
+        </div>
+      </section>
 
       <PrintClosing />
-
-      <p className="uc-no-print text-sm muted">
-        Dieser Link ist persönlich und nicht öffentlich auffindbar. Sie können
-        den{" "}
-        <Link
-          href="/de/uebergabe-check"
-          className="font-medium text-teal-700 underline underline-offset-2"
-        >
-          Check erneut durchführen
-        </Link>{" "}
-        oder die Löschung Ihrer Daten jederzeit formlos verlangen.
-      </p>
     </div>
   );
 }

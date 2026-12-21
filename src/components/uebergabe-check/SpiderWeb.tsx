@@ -23,10 +23,10 @@ export type ChartSeries = {
 
 /** Farbreihenfolge für künftige Perspektiven. Erste Farbe ist die Markenfarbe. */
 export const SERIES_COLORS = [
-  "rgb(0,168,165)",
-  "rgb(0,112,125)",
-  "rgb(202,138,4)",
-  "rgb(120,113,108)",
+  "#005D63",
+  "#A16B40",
+  "#768694",
+  "#4F4F4F",
 ] as const;
 
 // Die viewBox ist breiter als hoch, weil die vier seitlichen Achsen ihre
@@ -79,23 +79,17 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="w-full max-w-[560px]"
+        style={{ fontFamily: "var(--font-inter), Inter, Arial, sans-serif" }}
         role="img"
         aria-label={`Netzdiagramm der sechs Dimensionen. ${summary}.`}
       >
-        <defs>
-          <linearGradient id="uc-fill" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="rgb(0,168,165)" stopOpacity="0.30" />
-            <stop offset="100%" stopColor="rgb(0,112,125)" stopOpacity="0.16" />
-          </linearGradient>
-        </defs>
-
         {/* Ringe */}
         {RINGS.map((ring) => (
           <polygon
             key={ring}
             points={polygon(Array(6).fill(ring))}
             fill="none"
-            stroke="rgba(15,23,42,0.10)"
+            stroke="#c9cfcb"
             strokeWidth={ring === 100 ? 1.4 : 1}
           />
         ))}
@@ -110,7 +104,7 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
               y1={CY}
               x2={end.x}
               y2={end.y}
-              stroke="rgba(15,23,42,0.10)"
+              stroke="#c9cfcb"
               strokeWidth={1}
             />
           );
@@ -123,7 +117,7 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
             x={CX + 6}
             y={CY - (ring / 100) * RADIUS + 3}
             fontSize="9"
-            fill="rgba(15,23,42,0.30)"
+            fill="#626b66"
           >
             {ring}
           </text>
@@ -136,7 +130,8 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
             <g key={entry.id}>
               <polygon
                 points={polygon(values)}
-                fill={seriesIndex === 0 && single ? "url(#uc-fill)" : "none"}
+                fill={entry.color}
+                fillOpacity={seriesIndex === 0 && single ? 0.14 : 0.07}
                 stroke={entry.color}
                 strokeWidth={2}
                 strokeLinejoin="round"
@@ -179,7 +174,7 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
                 textAnchor={align}
                 fontSize="11.5"
                 fontWeight={600}
-                fill="rgba(14,20,32,0.74)"
+                fill="#242827"
               >
                 {dimension.axisLabel[0]}
               </text>
@@ -189,7 +184,7 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
                 textAnchor={align}
                 fontSize="11.5"
                 fontWeight={600}
-                fill="rgba(14,20,32,0.74)"
+                fill="#242827"
               >
                 {dimension.axisLabel[1]}
               </text>
@@ -200,7 +195,7 @@ export default function SpiderWeb({ series }: { series: ChartSeries[] }) {
                   textAnchor={align}
                   fontSize="12"
                   fontWeight={700}
-                  fill="rgb(0,112,125)"
+                  fill="#005D63"
                 >
                   {formatScore(primary.scores[index].score)}
                 </text>

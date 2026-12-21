@@ -59,17 +59,9 @@ export function ReportContentsNote({
   return (
     // Nicht im Druck: Der Kasten erklärt den Mehrwert gegenüber der freien
     // Ergebnisseite. Im ausgedruckten Bericht liegt dieser Mehrwert vor.
-    <div
-      className="uc-no-print rounded-2xl border p-5 sm:p-6"
-      style={{
-        borderColor: "rgba(0,168,165,0.30)",
-        background: "rgba(0,168,165,0.06)",
-      }}
-    >
-      <div className="text-[13px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-        Zusätzlich in diesem Bericht
-      </div>
-      <p className="mt-2 text-[15px] leading-7 text-slate-700">
+    <div className="uc-no-print ck-hint">
+      <strong>Zusätzlich in diesem Bericht</strong>
+      <p>
         Neben Ihrem Übergabeprofil enthält dieser Bericht {list}. Sie können ihn
         ausdrucken und als Grundlage für das Gespräch mit Ihrer Führungsebene
         verwenden.
@@ -97,7 +89,8 @@ export default function PersonalReportExtras({
   const discussion = buildDiscussionPoints(scores, flags);
 
   return (
-    <div className="uc-report space-y-6 md:space-y-8">
+    <div className="uc-report ck-extras">
+      <div className="ck-wide">
       {/* ── Profilzusammenfassung: genau drei beschriftete Absätze ───────── */}
       <section className="panel">
         <h2 className="text-xl font-bold text-slate-900">{SUMMARY_TITLE}</h2>
@@ -206,11 +199,15 @@ export default function PersonalReportExtras({
         </section>
       )}
 
+      </div>
+
       {/* ── Perspektivvergleich als nächster Schritt ─────────────────────── */}
       <PerspectiveBlock
         assessmentId={assessmentId}
         contactKnown={contactKnown}
       />
+
+      <div className="ck-wide">
 
       {/* ── Arbeitsseite ─────────────────────────────────────────────────── */}
       {/* Als Ganzes geschützt: aufgeteilt landete regelmäßig das letzte Feld
@@ -231,6 +228,7 @@ export default function PersonalReportExtras({
           ))}
         </div>
       </section>
+      </div>
     </div>
   );
 }

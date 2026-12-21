@@ -1,4 +1,4 @@
-﻿// src/components/uebergabe-check/LeadForm.tsx
+// src/components/uebergabe-check/LeadForm.tsx
 //
 // Erfassung der Kontaktdaten, für zwei Zwecke:
 //
@@ -19,7 +19,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -67,6 +67,7 @@ export default function LeadForm({
   open,
   purpose = "report",
   onSuccess,
+  onBack,
 }: {
   assessmentId: string | null;
   /**
@@ -78,6 +79,11 @@ export default function LeadForm({
   purpose?: LeadPurpose;
   /** Meldet, dass jetzt Kontaktdaten vorliegen. */
   onSuccess?: () => void;
+  /**
+   * Gesetzt, wenn das Formular als eigene Ansicht anstelle des Ergebnisses
+   * erscheint. Dann führt ein Link zurück, und der Titel ist die Seitenüberschrift.
+   */
+  onBack?: () => void;
 }) {
   const router = useRouter();
   const copy = COPY[purpose];
@@ -92,69 +98,97 @@ export default function LeadForm({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
+  /** Sperrt sofort, auch bevor der neue Status gezeichnet ist. */
+  const sendingRef = useRef(false);
 
-  // Beim Aufklappen zum Formular scrollen und den Fokus setzen, damit der
-  // Klick auf den Button spürbar etwas bewirkt.
+  // Beim Öffnen an den Anfang der Ansicht und den Fokus ins erste Feld, damit
+  // der Klick auf den Button spürbar etwas bewirkt.
   useEffect(() => {
     if (!open || status === "sent") return;
-    containerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    const timer = window.setTimeout(() => nameRef.current?.focus(), 400);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    containerRef.current?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
+    const timer = window.setTimeout(
+      () => nameRef.current?.focus({ preventScroll: true }),
+      reduce ? 0 : 400
+    );
     return () => window.clearTimeout(timer);
-  }, [open, status]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
 
   // Solange nichts angefordert wurde, bleibt nur der Sprunganker stehen.
   if (!open && status !== "sent") {
-    return <div id={`${prefix}-formular`} className="scroll-mt-28" />;
+    return <div id={`${prefix}-formular`} />;
   }
 
-  if (!assessmentId) {
+  const Title = onBack ? "h1" : "h2";
+
+  /** Kopf der Ansicht: Rückweg, Bezeichnung, Titel, Einleitung. */
+  function frame(children: ReactNode, title: string = copy.title, intro?: string) {
     return (
-      <div className="panel">
-        <h2 className="text-lg font-bold text-slate-900">
-          {purpose === "comparison"
-            ? "Perspektivvergleich nicht möglich"
-            : "Ergebnis per E-Mail"}
-        </h2>
-        <p className="mt-2 text-sm leading-6 muted">
-          Dieser Durchlauf konnte nicht gespeichert werden, deshalb lässt sich
-          weder etwas zusenden noch ein Vergleich daran knüpfen. Ihr Ergebnis
-          oben bleibt vollständig sichtbar. Sie können die Seite ausdrucken oder
-          als PDF sichern.
-        </p>
+      <div id={`${prefix}-formular`} ref={containerRef} className="ck-form uc-no-print">
+        <section className="ck-band">
+          <div className="ck-narrow">
+            {onBack && (
+              <button type="button" className="ck-textlink ck-back" onClick={onBack}>
+                ← Zurück zu Ihrem Ergebnis
+              </button>
+            )}
+            <span className="ck-eyebrow">{copy.eyebrow}</span>
+            <Title>{title}</Title>
+            {intro && <p className="ck-lead">{intro}</p>}
+          </div>
+        </section>
+        <section className="ck-block">
+          <div className="ck-narrow">{children}</div>
+        </section>
       </div>
     );
   }
 
+  if (!assessmentId) {
+    return frame(
+      <div className="ck-done">
+        <p>
+          Dieser Durchlauf konnte nicht gespeichert werden, deshalb lässt sich
+          weder etwas zusenden noch ein Vergleich daran knüpfen. Ihr Ergebnis
+          bleibt vollständig sichtbar. Sie können die Seite ausdrucken oder
+          als PDF sichern.
+        </p>
+      </div>,
+      purpose === "comparison"
+        ? "Perspektivvergleich nicht möglich"
+        : "Ergebnis per E-Mail"
+    );
+  }
+
   if (status === "sent") {
-    return (
-      <div className="panel">
-        <div className="flex items-start gap-3">
-          <span
-            aria-hidden
-            className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white"
-            style={{ background: "rgb(0,168,165)" }}
-          >
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" className="stroke-current">
-              <path strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </span>
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">Bericht ist unterwegs</h2>
-            <p className="mt-2 text-sm leading-6 muted">
-              Wir haben Ihnen den vollständigen Bericht an{" "}
-              <strong className="font-semibold text-slate-700">{email}</strong>{" "}
-              geschickt. Die Mail enthält einen dauerhaften Link zu diesem
-              Ergebnis. Falls sie nicht ankommt, prüfen Sie bitte den
-              Spam-Ordner.
-            </p>
+    return frame(
+      <div className="ck-done" role="status">
+        <h2>Bericht ist unterwegs</h2>
+        <p>
+          Wir haben Ihnen den vollständigen Bericht an <strong>{email}</strong>{" "}
+          geschickt. Die Mail enthält einen dauerhaften Link zu diesem
+          Ergebnis. Falls sie nicht ankommt, prüfen Sie bitte den Spam-Ordner.
+        </p>
+        {onBack && (
+          <div className="ck-actions">
+            <button type="button" className="ck-btn" onClick={onBack}>
+              Zurück zu Ihrem Ergebnis
+            </button>
           </div>
-        </div>
+        )}
       </div>
     );
   }
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
+    // Kein zweiter Versand, solange der erste läuft.
+    if (sendingRef.current) return;
+    sendingRef.current = true;
     setStatus("sending");
     setError("");
 
@@ -177,6 +211,7 @@ export default function LeadForm({
       if (!response.ok || !data.ok) {
         setError(data.error ?? "Der Versand hat nicht geklappt.");
         setStatus("error");
+        sendingRef.current = false;
         return;
       }
 
@@ -197,135 +232,110 @@ export default function LeadForm({
     } catch {
       setError("Verbindungsfehler. Bitte versuchen Sie es erneut.");
       setStatus("error");
+      sendingRef.current = false;
     }
   }
 
-  const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-[15px] text-slate-800 outline-none transition-colors duration-150 placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20";
-
-  return (
-    <div
-      id={`${prefix}-formular`}
-      ref={containerRef}
-      className="panel scroll-mt-28"
-    >
-      <div className="section-eyebrow">
-        <span className="dot" />
-        <span>{copy.eyebrow}</span>
-      </div>
-      <h2 className="mt-2 text-xl font-bold text-slate-900">{copy.title}</h2>
-      <p className="mt-2 max-w-2xl text-[15px] leading-7 muted">{copy.intro}</p>
-
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label htmlFor={`${prefix}-name`} className="mb-1.5 block text-sm font-medium text-slate-700">
-              Name <span className="text-slate-400">*</span>
-            </label>
-            <input
-              id={`${prefix}-name`}
-              ref={nameRef}
-              type="text"
-              required
-              autoComplete="name"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              className={inputClass}
-              placeholder="Vor- und Nachname"
-            />
-          </div>
-          <div>
-            <label htmlFor={`${prefix}-email`} className="mb-1.5 block text-sm font-medium text-slate-700">
-              E-Mail <span className="text-slate-400">*</span>
-            </label>
-            <input
-              id={`${prefix}-email`}
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className={inputClass}
-              placeholder="name@unternehmen.de"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor={`${prefix}-company`} className="mb-1.5 block text-sm font-medium text-slate-700">
-            Unternehmen
-          </label>
+  return frame(
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="ck-fields">
+        <label className="ck-field" htmlFor={`${prefix}-name`}>
+          Name *
+          <input
+            id={`${prefix}-name`}
+            ref={nameRef}
+            type="text"
+            required
+            aria-required="true"
+            autoComplete="name"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Vor- und Nachname"
+          />
+        </label>
+        <label className="ck-field" htmlFor={`${prefix}-email`}>
+          E-Mail *
+          <input
+            id={`${prefix}-email`}
+            type="email"
+            required
+            aria-required="true"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="name@unternehmen.de"
+          />
+        </label>
+        <label className="ck-field is-full" htmlFor={`${prefix}-company`}>
+          Unternehmen (optional)
           <input
             id={`${prefix}-company`}
             type="text"
             autoComplete="organization"
             value={company}
             onChange={(event) => setCompany(event.target.value)}
-            className={inputClass}
-            placeholder="Optional"
+            placeholder="Unternehmen"
           />
-        </div>
+        </label>
+      </div>
+      <p className="ck-muted">
+        * Erforderlich für die gewählte Funktion. Ihr Ergebnis bleibt auch ohne
+        diese Angaben sichtbar.
+      </p>
 
-        <div className="space-y-3 rounded-2xl bg-slate-50/80 p-4">
-          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-600">
-            <input
-              type="checkbox"
-              required
-              checked={consentReport}
-              onChange={(event) => setConsentReport(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-teal-600"
-            />
-            <span>
-              {/* Formulierung deckungsgleich mit der Datenschutzerklärung:
-                  „anonym“ wäre falsch, sobald die Verknüpfung erfolgt. */}
-              {copy.consent}{" "}
-              <Link
-                href="/de/datenschutz"
-                className="font-medium text-teal-700 underline underline-offset-2"
-              >
-                Datenschutzhinweise
-              </Link>
-              {/* Der Hinweis gehört unmittelbar an diesen Haken. Unter beiden
-                  Haken sah er aus, als gälte er für den freiwilligen. */}
-              <span className="mt-1 block text-[12px] text-slate-400">
-                {purpose === "comparison"
-                  ? "Pflichtangabe für den Perspektivvergleich"
-                  : "Pflichtangabe für den Versand"}
-              </span>
-            </span>
-          </label>
+      <label className="ck-check">
+        <input
+          type="checkbox"
+          required
+          checked={consentReport}
+          onChange={(event) => setConsentReport(event.target.checked)}
+        />
+        <span>
+          {/* Formulierung deckungsgleich mit der Datenschutzerklärung:
+              „anonym“ wäre falsch, sobald die Verknüpfung erfolgt. */}
+          {copy.consent}{" "}
+          <Link href="/de/datenschutz" target="_blank" rel="noopener">
+            Datenschutzhinweise
+          </Link>
+          <small>
+            {purpose === "comparison"
+              ? "Pflichtangabe für den Perspektivvergleich"
+              : "Pflichtangabe für den Versand"}
+          </small>
+        </span>
+      </label>
 
-          <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-6 text-slate-600">
-            <input
-              type="checkbox"
-              checked={consentMarketing}
-              onChange={(event) => setConsentMarketing(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 accent-teal-600"
-            />
-            <span>
-              Ich bin damit einverstanden, gelegentlich fachliche Impulse zur
-              Unternehmensnachfolge zu erhalten. Jederzeit widerrufbar.
-              <span className="mt-1 block text-[12px] text-slate-400">
-                Freiwillig
-              </span>
-            </span>
-          </label>
-        </div>
+      <label className="ck-check">
+        <input
+          type="checkbox"
+          checked={consentMarketing}
+          onChange={(event) => setConsentMarketing(event.target.checked)}
+        />
+        <span>
+          Ich bin damit einverstanden, gelegentlich fachliche Impulse zur
+          Unternehmensnachfolge zu erhalten. Jederzeit widerrufbar.
+          <small>Freiwillig</small>
+        </span>
+      </label>
 
-        {status === "error" && (
-          <p role="alert" className="text-sm font-medium text-red-600">
-            {error}
-          </p>
-        )}
+      {status === "error" && (
+        <p role="alert" className="ck-alert">
+          {error}
+        </p>
+      )}
 
+      <div className="ck-actions">
         <button
           type="submit"
           disabled={status === "sending" || !consentReport}
-          className="btn-primary disabled:cursor-not-allowed disabled:opacity-45"
+          aria-busy={status === "sending"}
+          className="ck-btn"
         >
           {status === "sending" ? copy.pending : copy.submit}
         </button>
-      </form>
-    </div>
+      </div>
+    </form>,
+    copy.title,
+    copy.intro
   );
 }

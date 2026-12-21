@@ -1,4 +1,9 @@
 // src/components/uebergabe-check/LikertScale.tsx
+//
+// Fünfstufige Antwortskala als native, sichtbare Radiobuttons. Die Gruppe
+// selbst ist das umgebende <fieldset> mit der Aussage als <legend>, siehe
+// check-client.tsx. Gewählt wird über die Beschriftung; die Auswahl erscheint
+// flach in Petrol, ohne Verlauf und ohne Richtig-falsch-Färbung.
 "use client";
 
 import { LIKERT_SCALE, type LikertValue } from "@/lib/uebergabe-check/items";
@@ -8,61 +13,25 @@ type Props = {
   name: string;
   value: LikertValue | undefined;
   onChange: (value: LikertValue) => void;
-  /** ID des Fragetextes, wird der Gruppe als Beschriftung zugeordnet. */
-  labelledBy: string;
 };
 
-export default function LikertScale({ name, value, onChange, labelledBy }: Props) {
+export default function LikertScale({ name, value, onChange }: Props) {
   return (
-    <div
-      role="radiogroup"
-      aria-labelledby={labelledBy}
-      className="grid grid-cols-1 gap-2 sm:grid-cols-5"
-    >
-      {LIKERT_SCALE.map((option) => {
-        const selected = value === option.value;
-        return (
-          <label
-            key={option.value}
-            className={[
-              "flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-sm transition-all duration-150",
-              "sm:min-h-[52px] sm:items-center sm:justify-center sm:px-2 sm:text-center",
-              selected
-                ? "border-transparent text-white shadow-sm"
-                : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50",
-            ].join(" ")}
-            style={
-              selected
-                ? {
-                    background:
-                      "linear-gradient(135deg, rgb(0,168,165), rgb(0,112,125))",
-                    boxShadow: "0 6px 18px rgba(0,168,165,0.22)",
-                  }
-                : undefined
-            }
-          >
-            <input
-              type="radio"
-              name={name}
-              value={option.value}
-              checked={selected}
-              onChange={() => onChange(option.value as LikertValue)}
-              className="sr-only"
-            />
-            {/* Bewusst ohne sichtbare Ziffer: die Zahlen verleiten dazu, in
-                „Punkten“ statt in Zustimmung zu denken. Gewählt wird über die
-                Beschriftung, die Skala ergibt sich aus der Reihenfolge. */}
-            <span
-              aria-hidden
-              className={[
-                "h-4 w-4 shrink-0 rounded-full border-2 transition-colors duration-150 sm:hidden",
-                selected ? "border-white bg-white/30" : "border-slate-300",
-              ].join(" ")}
-            />
-            <span className="leading-snug sm:text-[12.5px]">{option.label}</span>
-          </label>
-        );
-      })}
+    <div className="ck-choices">
+      {LIKERT_SCALE.map((option) => (
+        <label key={option.value} className="ck-choice">
+          <input
+            type="radio"
+            name={name}
+            value={option.value}
+            checked={value === option.value}
+            onChange={() => onChange(option.value as LikertValue)}
+          />
+          {/* Bewusst ohne sichtbare Ziffer: die Zahlen verleiten dazu, in
+              „Punkten“ statt in Zustimmung zu denken. */}
+          <span>{option.label}</span>
+        </label>
+      ))}
     </div>
   );
 }

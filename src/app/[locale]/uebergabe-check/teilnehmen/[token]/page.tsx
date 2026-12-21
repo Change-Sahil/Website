@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 
 import CheckClient from "../../check-client";
+import "../../uebergabe-check.css";
 import { getInviteByToken } from "@/lib/uebergabe-check/comparison-db";
 import type { RespondentRole } from "@/lib/uebergabe-check/comparison";
 
@@ -18,12 +19,19 @@ export const metadata: Metadata = {
 
 function Notice({ title, text }: { title: string; text: string }) {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-20">
-      <div className="panel">
-        <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-        <p className="mt-4 text-[15px] leading-7 muted">{text}</p>
-      </div>
-    </main>
+    <div className="pg-uc">
+      <section className="ck-band">
+        <div className="ck-narrow">
+          <span className="ck-eyebrow">Perspektivvergleich</span>
+          <h1>{title}</h1>
+        </div>
+      </section>
+      <section className="ck-block">
+        <div className="ck-narrow">
+          <p>{text}</p>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -54,7 +62,7 @@ export default async function TeilnehmenPage({
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
+    <div className="pg-uc">
       <CheckClient
         invite={{
           token,
@@ -62,6 +70,6 @@ export default async function TeilnehmenPage({
           label: context.label,
         }}
       />
-    </main>
+    </div>
   );
 }

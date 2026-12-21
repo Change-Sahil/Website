@@ -18,7 +18,6 @@ import {
   buildReportEmail,
   senderWithName,
 } from "@/lib/uebergabe-check/report-email";
-import { computeScores } from "@/lib/uebergabe-check/scoring";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL || "https://change-werkstatt-sahil.de";
@@ -96,7 +95,6 @@ export async function POST(req: Request) {
   }
 
   const resultUrl = `${BASE_URL}/de/uebergabe-check/ergebnis/${assessmentId}`;
-  const scores = computeScores(assessment.answers);
 
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -153,11 +151,7 @@ export async function POST(req: Request) {
       name,
       email,
       company,
-      consentMarketing,
-      assessmentId,
-      scores,
-      answers: assessment.answers,
-      resultUrl,
+      requestedAt: new Date(),
     });
     await resend.emails.send({
       from: fromEmail,

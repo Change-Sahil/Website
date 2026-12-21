@@ -440,7 +440,7 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
             rel="noopener noreferrer"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png" alt={t("footer.sealCertified")} width={641} height={641} />
+            <img src="/siegel-beratungsnetzwerk-mittelstand-weiss.png" alt={t("footer.sealCertified")} width={641} height={641} />
           </a>
         </div>
         <div className="preview-note">

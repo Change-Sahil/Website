@@ -193,7 +193,7 @@ export function SiteFooter() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/Siegel Beratungsnetzwerk Mittelstand Weiss@2x.png"
+              src="/siegel-beratungsnetzwerk-mittelstand-weiss.png"
               alt={t("footer.sealCertified")}
               width={641}
               height={641}

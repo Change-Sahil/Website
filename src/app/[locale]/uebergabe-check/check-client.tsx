@@ -253,8 +253,14 @@ export default function CheckClient({ invite }: { invite?: InviteContext }) {
     // Ausfall der Datenbank darf den Nutzer nicht um seine Auswertung bringen.
     try {
       const params = new URLSearchParams(window.location.search);
-      const source =
-        params.get("utm_source") ?? params.get("src") ?? document.referrer ?? "";
+      // Vom Referrer nur die Domain, nie die vollständige Adresse.
+      let referrerHost = "";
+      try {
+        referrerHost = document.referrer ? new URL(document.referrer).hostname : "";
+      } catch {
+        referrerHost = "";
+      }
+      const source = params.get("utm_source") ?? params.get("src") ?? referrerHost;
 
       const response = await fetch("/api/uebergabe-check/submit", {
         method: "POST",

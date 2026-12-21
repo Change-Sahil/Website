@@ -169,7 +169,7 @@ export async function POST(req: Request) {
     answers,
     scores: scoresToRecord(dimensionScores),
     flags,
-    source: source ?? null,
+    source: sourceDomainOnly(source),
   };
   if (invite) row.comparison_id = invite.comparisonId;
 
@@ -202,4 +202,21 @@ export async function POST(req: Request) {
     persisted: true,
     partOfComparison: Boolean(invite),
   });
+}
+
+/**
+ * Herkunftsangabe datensparsam speichern: Enthält sie eine Adresse, bleibt
+ * nur die Domain. Kampagnenkennungen wie „linkedin“ bleiben unverändert.
+ */
+function sourceDomainOnly(source: string | undefined): string | null {
+  const value = source?.trim();
+  if (!value) return null;
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) {
+    try {
+      return new URL(value).hostname || null;
+    } catch {
+      return null;
+    }
+  }
+  return value.split(/[/?#]/)[0].slice(0, 120) || null;
 }

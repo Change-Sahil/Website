@@ -5,7 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import Script from "next/script";
 import { Inter } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
+import AnalyticsRedacted from "@/components/AnalyticsRedacted";
 
 // latin-ext deckt türkische Sonderzeichen (ğ, ı, ş, ü …) ab.
 const inter = Inter({
@@ -230,7 +230,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
       <MainShell>{children}</MainShell>
       <Footer />
     </NextIntlClientProvider>
-    <Analytics />
+    <AnalyticsRedacted />
     </body>
     </html>
   );

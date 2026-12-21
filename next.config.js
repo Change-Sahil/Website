@@ -3,6 +3,20 @@ const withNextIntl = require("next-intl/plugin")("./src/i18n/request.ts");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Ergebnis-, Vergleichs- und Teilnahmeseiten des Übergabe-Checks: nicht
+  // indexieren (auch nicht durch Link-Vorschauen) und keine Herkunftsadresse
+  // an fremde Seiten weitergeben, weil die Adresse den Zugangslink enthält.
+  async headers() {
+    const privat = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      { key: "Referrer-Policy", value: "no-referrer" },
+    ];
+    return [
+      { source: "/:locale(de|en)/uebergabe-check/ergebnis/:path*", headers: privat },
+      { source: "/:locale(de|en)/uebergabe-check/vergleich/:path*", headers: privat },
+      { source: "/:locale(de|en)/uebergabe-check/teilnehmen/:path*", headers: privat },
+    ];
+  },
   async redirects() {
     return [
       // Die Seite „Vorgehen“ ist entfallen; alte Adressen dauerhaft auf die Beratungsseite

@@ -212,8 +212,9 @@ export default function ComparisonManager({
             <input
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              placeholder="z. B. Leitung Fertigung"
+              placeholder="z. B. Fertigung"
               maxLength={120}
+              aria-describedby="ck-inv-note-hint"
             />
           </label>
 
@@ -221,6 +222,11 @@ export default function ComparisonManager({
             Link erzeugen
           </button>
         </form>
+        <p id="ck-inv-note-hint" className="ck-inv-note">
+          Bitte tragen Sie hier keine Namen ein, sondern eine Rolle oder einen
+          Bereich, etwa „Fertigung“ oder „Vertrieb“. Die Notiz dient nur Ihrer
+          Übersicht.
+        </p>
 
         {error && (
           <p role="alert" className="ck-alert">

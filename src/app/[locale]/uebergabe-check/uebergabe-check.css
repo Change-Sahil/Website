@@ -194,6 +194,7 @@
 .pg-uc .ck-scale{font-size:13px;color:#3d4443;grid-column:1/-1;margin-top:-4px}
 .pg-uc .ck-invite-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;max-width:760px}
 .pg-uc .ck-inv-form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:8px}
+.pg-uc .ck-inv-note{font-size:13px;line-height:1.5;color:var(--muted);margin:10px 0 0;max-width:640px}
 .pg-uc .ck-invite-list{border-top:1px solid #b5bbb8;margin-top:22px}
 .pg-uc .ck-invite{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px 0;border-bottom:1px solid #b5bbb8;font-size:15px}
 .pg-uc .ck-invite strong{display:block;font-weight:600}

@@ -3,15 +3,8 @@
 // Deutsche Fassung der Datenschutzerklärung, bewusst NICHT über die
 // Message-Dateien, sondern als eigenständiger Inhalt.
 //
-// Grund: Diese Fassung deckt den Übergabe-Check mit Supabase, Resend, Microsoft 365 und den
-// Speicherfristen ab. Eine Übersetzung juristischer Texte ohne fachliche
-// Prüfung wäre riskanter als keine. Die Fassungen in en/tr/es stehen weiterhin
-// in src/messages/*.json und sind auf dem älteren Stand.
-//
-// VOR DEM ÖFFENTLICHEN MVP: die drei anderen Sprachen auf diesen Stand bringen
-// oder auf die deutsche Fassung verweisen. Solange der Übergabe-Check ein rein
-// deutschsprachiges Angebot ist und auf /de/datenschutz verlinkt, ist die
-// deutsche Fassung die einschlägige.
+// Die englische Fassung (privacy-en.tsx) ist eine inhaltsgleiche Übertragung
+// dieser Fassung. Jede Änderung hier muss dort nachgezogen werden.
 
 import PrivacyDocument, { type PrivacySection } from "./privacy-document";
 
@@ -111,7 +104,7 @@ const SECTIONS: PrivacySection[] = [
       "Der persönliche Ergebnis- und Arbeitsbericht kann neben den bereits angezeigten Ergebnissen weitere für die Bearbeitung bestimmte Inhalte enthalten, beispielsweise eine Zusammenfassung des Profils, ausgewählte Fragen für die interne Diskussion und Arbeitsimpulse für mögliche nächste Schritte.",
       "Für die Anforderung sind Name, E-Mail-Adresse und die Bestätigung der Datenschutzhinweise erforderlich. Ohne diese Angaben kann der Bericht nicht versendet werden. Die Angabe des Unternehmens ist freiwillig.",
       "Ihre Kontaktdaten werden verwendet, um den von Ihnen angeforderten Ergebnisbericht bereitzustellen und die damit unmittelbar zusammenhängende Kommunikation zu ermöglichen.",
-      "Die E-Mail mit dem Bericht enthält einen Link zu Ihrer Ergebnisseite. Wer diesen Link kennt, kann die Ergebnisse aufrufen. Bitte geben Sie ihn deshalb nur gezielt weiter.",
+      "Die E-Mail mit dem Bericht enthält einen Link zu Ihrer Ergebnisseite. Wer diesen Link kennt, kann die Ergebnisse aufrufen. Bitte geben Sie ihn deshalb nur gezielt weiter. Ergebnis-, Vergleichs- und Teilnahmeseiten sind für Suchmaschinen gesperrt, und beim Aufruf externer Links von diesen Seiten wird ihre Adresse nicht an die verlinkte Seite übermittelt. Mit dem Löschen der Daten nach den unter „Speicherdauer der Daten des Übergabe-Checks“ genannten Fristen wird auch der Link ungültig.",
       "Bei jeder Anforderung erhalte ich eine interne Benachrichtigung per E-Mail. Sie enthält ausschließlich Ihren Namen, Ihre E-Mail-Adresse, gegebenenfalls Ihr Unternehmen und den Zeitpunkt der Anforderung. Ihre Antworten, die berechneten Ergebnisse und der Link zur Ergebnisseite sind darin nicht enthalten. Die Benachrichtigung dient dazu, dass ich von der Anforderung erfahre und auf mögliche Rückfragen reagieren kann.",
       "Die Anforderung des Ergebnisberichts stellt keine Anmeldung zu einem Newsletter dar. Ihre E-Mail-Adresse wird dadurch nicht automatisch für Newsletter oder sonstige regelmäßige Werbe-E-Mails verwendet.",
       "Im Formular können Sie zusätzlich freiwillig einwilligen, gelegentlich fachliche Impulse zur Unternehmensnachfolge zu erhalten. In diesem Fall werden die Einwilligung und ihr Zeitpunkt gespeichert. Die Einwilligung ist keine Voraussetzung für den Bericht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, etwa per E-Mail an die oben genannte Adresse. Die Angabe wird zusammen mit Ihren Kontaktdaten nach den unter „Speicherdauer der Daten des Übergabe-Checks“ genannten Fristen gelöscht.",
@@ -122,7 +115,7 @@ const SECTIONS: PrivacySection[] = [
     paragraphs: [
       "Mit dem Perspektivvergleich können Einschätzungen mehrerer Personen zu einem gemeinsamen Unternehmen zusammengeführt und miteinander verglichen werden. Der Initiator des Perspektivvergleichs kann hierzu Einladungslinks für weitere Personen, beispielsweise Führungskräfte oder Schlüsselpersonen, erstellen und weitergeben.",
       "Zum Anlegen eines Perspektivvergleichs sind Name und E-Mail-Adresse des Initiators erforderlich. Die Kontaktdaten werden benötigt, um den Zugang zum Vergleich bereitzustellen und die zugehörigen Benachrichtigungen zu versenden. Mit dem Anlegen wird zugleich der persönliche Ergebnis- und Arbeitsbericht bereitgestellt.",
-      "Beim Erstellen einer Einladung kann der Initiator freiwillig eine kurze Notiz hinterlegen, beispielsweise eine Funktionsbezeichnung. Die Notiz ist nur in der Verwaltungsansicht des Initiators sichtbar und wird nicht an die eingeladene Person weitergegeben. Enthält sie Angaben zu einer bestimmten Person, stammen diese Daten nicht von der betroffenen Person selbst, sondern vom Initiator. Sie werden ausschließlich zur Zuordnung der Einladungen verwendet und mit dem Perspektivvergleich gelöscht.",
+      "Beim Erstellen einer Einladung kann der Initiator freiwillig eine kurze Notiz hinterlegen. Das Formular bittet ausdrücklich darum, keine Namen einzutragen, sondern eine Rolle oder einen Bereich, beispielsweise „Fertigung“. Die Notiz ist nur in der Verwaltungsansicht des Initiators sichtbar und wird nicht an die eingeladene Person weitergegeben. Enthält sie dennoch Angaben zu einer bestimmten Person, stammen diese Daten nicht von der betroffenen Person selbst, sondern vom Initiator. Sie werden ausschließlich zur Zuordnung der Einladungen verwendet und mit dem Perspektivvergleich gelöscht.",
       "Bei der Teilnahme werden insbesondere die über den Einladungslink zugeordnete Rolle, die Antworten auf den Übergabe-Check sowie die daraus berechneten Dimensionswerte verarbeitet und dem jeweiligen Perspektivvergleich zugeordnet.",
       "Die Vergleichsauswertung kann zusammengefasste Ergebnisse verschiedener Rollen sowie Unterschiede zwischen den Einschätzungen darstellen. Sie dient dazu, Übereinstimmungen und unterschiedliche Wahrnehmungen sichtbar zu machen.",
       "Die Ergebnisse werden nicht als vollständig anonym bezeichnet. Insbesondere bei kleinen Teilnehmergruppen kann es trotz zusammengefasster oder rollenbezogener Darstellung möglich sein, einzelne Einschätzungen einer bestimmten Person zuzuordnen. Teilnehmer werden hierauf vor der Teilnahme hingewiesen.",
@@ -141,7 +134,7 @@ const SECTIONS: PrivacySection[] = [
       "Antworten auf die Aussagen des Übergabe-Checks",
       "daraus berechnete Dimensionswerte",
       "aufgrund einzelner Antworten erzeugte Hinweise",
-      "technische Angaben zum Testdurchlauf",
+      "technische Angaben zum Testdurchlauf, darunter Zeitpunkt, Version der Aussagen und eine Herkunftsangabe (eine Kampagnenkennung oder nur die Domain der verweisenden Seite, nie deren vollständige Adresse)",
       "gegebenenfalls Name und E-Mail-Adresse, wenn Sie einen persönlichen Ergebnis- und Arbeitsbericht anfordern oder einen Perspektivvergleich anlegen",
       "gegebenenfalls Ihr Unternehmen sowie die freiwillige Einwilligung in fachliche Impulse und deren Zeitpunkt",
       "bei einem Perspektivvergleich zusätzlich dessen Bezeichnung, die zugeordnete Rolle je Teilnahme, der Bearbeitungsstand der Einladungen, optionale Notizen zu Einladungen sowie die technischen Zugangskennungen der Beteiligten",
@@ -154,10 +147,12 @@ const SECTIONS: PrivacySection[] = [
   {
     title: "Speicherdauer der Daten des Übergabe-Checks",
     paragraphs: [
-      "Testdurchläufe, die nicht mit personenbezogenen Kontaktdaten verknüpft wurden, werden grundsätzlich spätestens nach sechs Monaten gelöscht oder so anonymisiert, dass eine Zuordnung zu einer Person nicht mehr möglich ist.",
-      "Wenn Sie einen persönlichen Ergebnis- und Arbeitsbericht anfordern und dadurch Ihre Kontaktdaten mit dem Testdurchlauf verknüpft werden, werden die damit verbundenen Daten grundsätzlich spätestens nach zwölf Monaten gelöscht, sofern sich daraus keine weitere Geschäftsbeziehung entwickelt und keine gesetzlichen Aufbewahrungspflichten oder sonstigen rechtlichen Gründe einer Löschung entgegenstehen.",
-      "Die personenbezogenen Daten und Vergleichsdaten eines Perspektivvergleichs werden grundsätzlich für höchstens zwölf Monate nach der letzten Aktivität des jeweiligen Perspektivvergleichs gespeichert und anschließend gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten oder andere Rechtsgründe eine längere Speicherung erfordern. Als letzte Aktivität gilt das jüngste der folgenden Ereignisse: das Anlegen des Vergleichs, das Erstellen einer Einladung oder der Eingang einer Einschätzung.",
-      "Soweit Daten vollständig anonymisiert wurden und damit keinen Personenbezug mehr aufweisen, können sie darüber hinaus für statistische Auswertungen und zur Weiterentwicklung des Übergabe-Checks verwendet werden.",
+      "Für alle Daten des Übergabe-Checks gilt eine einheitliche Speicherdauer von sechs Monaten.",
+      "Ein einzelner Testdurchlauf wird sechs Monate nach seinem Abschluss vollständig gelöscht. Das gilt auch, wenn Sie einen persönlichen Ergebnis- und Arbeitsbericht angefordert haben: Ihre Kontaktdaten, Ihre Einwilligungen und eine etwaige Rückmeldung zum Check werden zusammen mit dem Testdurchlauf gelöscht.",
+      "Ein Perspektivvergleich wird sechs Monate nach seiner letzten inhaltlichen Aktivität vollständig gelöscht, zusammen mit allen Einladungen, Notizen und den Testdurchläufen der Beteiligten einschließlich der Kontaktdaten des Initiators. Als letzte inhaltliche Aktivität gilt das jüngste der folgenden Ereignisse: das Anlegen des Vergleichs, das Erstellen einer Einladung, das Einlösen einer Einladung oder der Eingang einer Einschätzung. Das bloße Aufrufen einer Seite verlängert diese Frist nicht.",
+      "Mit der Löschung werden die zugehörigen Ergebnis-, Verwaltungs- und Einladungslinks ungültig. Die Löschung erfolgt automatisiert durch eine täglich laufende Routine.",
+      "Vor der Löschung fließt jeder Testdurchlauf in eine zusammengefasste Statistik ein, die ich zur Weiterentwicklung des Übergabe-Checks nutze. Sie enthält ausschließlich Zählwerte je Quartal, etwa wie oft eine Antwortstufe gewählt wurde, und keine Kennungen, keine Freitexte, keine Kontaktdaten, keine Unternehmensbezeichnungen und keinen Bezug zu einem Perspektivvergleich. Quartale mit weniger als fünf Testdurchläufen werden mit dem folgenden Quartal zusammengefasst. Diese Statistik lässt keinen Rückschluss auf einzelne Personen oder Unternehmen zu.",
+      "Längere Speicherfristen gelten nur, soweit gesetzliche Aufbewahrungspflichten bestehen. E-Mails, die über mein Postfach ausgetauscht wurden, richten sich nach den Angaben unter „Geschäftliche E-Mail-Kommunikation / Microsoft 365“.",
     ],
   },
   {
@@ -188,7 +183,7 @@ const SECTIONS: PrivacySection[] = [
       "Beim Wechsel der Sprache wird die aktuelle Scrollposition kurz im Sitzungsspeicher Ihres Browsers (sessionStorage) abgelegt, damit die Seite in der anderen Sprache an derselben Stelle erscheint. Der Eintrag wird unmittelbar nach dem Seitenwechsel wieder entfernt.",
       "Das Speichern dieser Informationen auf Ihrem Endgerät und ihr Auslesen sind erforderlich, um die von Ihnen gewünschten Funktionen bereitzustellen (§ 25 Abs. 2 Nr. 2 TDDDG). Die weitere Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.",
       "Zur statistischen Auswertung der Nutzung meiner Website verwende ich Vercel Analytics. Dabei werden Nutzungsdaten verarbeitet, um beispielsweise Seitenaufrufe und die technische Nutzung der Website statistisch auszuwerten.",
-      "Vercel Analytics arbeitet ohne Cookies. Nach Angaben von Vercel werden Besuche über einen aus der Anfrage gebildeten Hashwert unterschieden, der nach 24 Stunden verworfen wird. Erfasst werden insbesondere die aufgerufene Seite, der Referrer, der ungefähre Standort, Betriebssystem, Browser und Gerätetyp. Im Übergabe-Check werden zusätzlich einzelne Schritte gezählt, etwa das Erreichen eines Bereichs oder das Absenden. Antworten oder Kontaktdaten werden dabei nicht übermittelt.",
+      "Vercel Analytics arbeitet ohne Cookies. Nach Angaben von Vercel werden Besuche über einen aus der Anfrage gebildeten Hashwert unterschieden, der nach 24 Stunden verworfen wird. Erfasst werden insbesondere die aufgerufene Seite, der Referrer, der ungefähre Standort, Betriebssystem, Browser und Gerätetyp. Im Übergabe-Check werden zusätzlich einzelne Schritte gezählt, etwa das Erreichen eines Bereichs oder das Absenden. Antworten oder Kontaktdaten werden dabei nicht übermittelt. Bei Ergebnis-, Vergleichs- und Teilnahmeseiten wird die in der Adresse enthaltene Kennung vor der Übermittlung entfernt, sodass Vercel Analytics nur die Art der Seite erfährt.",
       "Vercel Analytics wird nicht von mir eingesetzt, um personenbezogene Nutzerprofile für Werbezwecke zu erstellen oder Nutzer über verschiedene Websites hinweg zu verfolgen.",
       "Rechtsgrundlage ist, soweit keine Einwilligung erforderlich ist, Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in der technischen Optimierung und statistischen Auswertung meiner Website.",
       "Sollten künftig Dienste eingesetzt werden, für die eine vorherige Einwilligung erforderlich ist, werden diese erst nach entsprechender Einwilligung eingesetzt und diese Datenschutzerklärung entsprechend ergänzt.",
@@ -256,7 +251,7 @@ const SECTIONS: PrivacySection[] = [
     title: "Stand und Änderungen",
     paragraphs: [
       "Ich passe diese Datenschutzerklärung an, wenn Änderungen der eingesetzten Dienste, der Datenverarbeitung oder der rechtlichen Rahmenbedingungen dies erforderlich machen.",
-      "Stand: August 2026",
+      "Stand: Dezember 2026",
     ],
   },
 ];

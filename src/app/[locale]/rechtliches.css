@@ -1,0 +1,55 @@
+/* src/app/[locale]/rechtliches.css
+ * Impressum und Datenschutz in Gestaltung C2: Georgia für Überschriften,
+ * Inter für Text, schmale Lesespalte auf Weiß. Keine Bilder, Karten oder Effekte. */
+
+.pg-legal{
+  --surface:#EAEBEC;--ink:#171717;--petrol:#005D63;--copper:#946344;--linie:#d5d8d6;--grau-text:#454949;
+  background:#fff;color:var(--ink);
+  font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:17px;line-height:1.7
+}
+.pg-legal :is(h1,h2,h3,p,ul,ol){margin:0}
+.pg-legal .lg-inner{max-width:768px;margin:auto;padding:clamp(48px,6vw,96px) 24px clamp(72px,8vw,128px)}
+.pg-legal :is(h1,h2,h3){font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.043em;text-wrap:balance}
+.pg-legal h1{font-size:clamp(40px,3.9vw,54px);line-height:1.04}
+.pg-legal a{color:var(--petrol);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.pg-legal a:hover{color:#003e42}
+.pg-legal a:focus-visible,.pg-legal summary:focus-visible{outline:2px solid var(--petrol);outline-offset:4px}
+
+/* Impressum: Angaben als ruhige Blöcke mit kleiner Beschriftung */
+.pg-legal .lg-facts{margin-top:clamp(36px,4vw,56px)}
+.pg-legal .lg-fact + .lg-fact{margin-top:clamp(28px,3vw,40px)}
+.pg-legal .lg-label{font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;line-height:1.4;color:var(--copper);margin-bottom:8px}
+.pg-legal .lg-pre{white-space:pre-line}
+.pg-legal .lg-contact{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px}
+.pg-legal .lg-contact dt{color:var(--grau-text)}
+.pg-legal .lg-contact dd{margin:0}
+
+/* Datenschutz */
+.pg-legal .lg-intro{margin-top:clamp(28px,3vw,40px)}
+.pg-legal .lg-intro p + p,.pg-legal .lg-section p + p{margin-top:14px}
+.pg-legal .lg-toc{margin-top:clamp(28px,3vw,40px);border-top:1px solid var(--linie);border-bottom:1px solid var(--linie)}
+.pg-legal .lg-toc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:15px;font-weight:600;color:var(--petrol)}
+.pg-legal .lg-toc summary::-webkit-details-marker{display:none}
+.pg-legal .lg-toc summary::after{content:"+";font-size:22px;font-weight:400;line-height:1;color:var(--copper)}
+.pg-legal .lg-toc[open] summary::after{content:"−"}
+.pg-legal .lg-toc ol{list-style:none;padding:0 0 18px;columns:2;column-gap:32px;font-size:15px;line-height:1.5}
+.pg-legal .lg-toc li{break-inside:avoid;padding:4px 0}
+.pg-legal .lg-toc a{color:var(--ink);text-decoration:none}
+.pg-legal .lg-toc a:hover{color:var(--petrol);text-decoration:underline}
+.pg-legal .lg-section{margin-top:clamp(40px,4.4vw,64px);scroll-margin-top:24px}
+.pg-legal .lg-section h2{font-size:clamp(25px,2.1vw,30px);line-height:1.15;margin-bottom:16px}
+.pg-legal .lg-section h3{font-size:21px;line-height:1.2;margin:28px 0 12px}
+.pg-legal .lg-section ul{margin:14px 0;padding-left:20px;list-style:disc}
+.pg-legal .lg-section li + li{margin-top:6px}
+.pg-legal .lg-section li::marker{color:var(--copper)}
+
+@media (max-width:650px){
+  .pg-legal{font-size:16px;line-height:1.65}
+  .pg-legal h1{font-size:clamp(30px,8.6vw,40px);hyphens:auto}
+  .pg-legal .lg-inner{padding:36px 22px 56px}
+  .pg-legal .lg-toc ol{columns:1}
+  .pg-legal .lg-section{margin-top:34px;scroll-margin-top:12px}
+  .pg-legal .lg-section h2{margin-bottom:12px}
+  .pg-legal .lg-contact{grid-template-columns:1fr}
+  .pg-legal .lg-contact dt{margin-top:6px}
+}

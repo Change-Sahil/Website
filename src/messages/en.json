@@ -516,7 +516,7 @@
     },
     "controller": {
       "title": "Controller",
-      "text": "Seref Sahil (Change-Werkstatt Sahil)\nWiesendorfstraße 6\n73433 Aalen\nGermany\nEmail: seref.sahil@change-werkstatt-sahil.com\nPhone: +49 176 84076507"
+      "text": "Seref Sahil (Change-Werkstatt Sahil)\nWiesendorfstraße 6\n73433 Aalen\nGermany\nEmail: seref.sahil@change-werkstatt-sahil.com\nPhone: +49 176 840 765 07"
     },
     "purposes": {
       "title": "Purposes and legal bases",
@@ -596,20 +596,25 @@
       "title": "Status and changes",
       "p1": "I may adapt this Privacy Policy if the legal or factual situation changes or if I introduce new services.",
       "status": "Status: March 2026"
-    }
+    },
+    "toc": "Contents"
   },
   "imprint": {
     "title": "Legal Notice (Imprint)",
     "tmc": {
-      "title": "Information pursuant to § 5 TMG",
+      "title": "Information pursuant to § 5 DDG",
       "text": "Change-Werkstatt Sahil\nSeref Sahil\nWiesendorfstraße 6\n73433 Aalen\nGermany"
     },
     "contact": {
-      "text": "Phone: +49 176 84076507\nEmail: seref.sahil@change-werkstatt-sahil.com"
+      "title": "Contact",
+      "phoneLabel": "Phone",
+      "emailLabel": "Email",
+      "phone": "+49 176 840 765 07",
+      "email": "seref.sahil@change-werkstatt-sahil.com"
     },
     "activity": {
       "title": "Freelance activity",
-      "text": "Consulting on organizational development, leadership, and transformation processes."
+      "text": "Management consulting and interim management for small and medium-sized enterprises."
     },
     "vat": {
       "title": "VAT identification number pursuant to § 27a UStG",

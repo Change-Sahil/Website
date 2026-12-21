@@ -8,7 +8,7 @@
 import { useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 
-const C2_SEITEN = ["/services", "/interim-management", "/about", "/speaking", "/impulse", "/contact"];
+const C2_SEITEN = ["/services", "/interim-management", "/about", "/speaking", "/impulse", "/contact", "/impressum", "/datenschutz"];
 
 export default function MainShell({ children }: { children: React.ReactNode }) {
   const locale = useLocale();

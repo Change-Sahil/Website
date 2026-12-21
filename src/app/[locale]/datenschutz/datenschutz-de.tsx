@@ -13,22 +13,14 @@
 // deutschsprachiges Angebot ist und auf /de/datenschutz verlinkt, ist die
 // deutsche Fassung die einschlägige.
 
-type Section = {
-  title: string;
-  paragraphs?: string[];
-  list?: string[];
-  /** Absätze, die nach der Liste stehen. */
-  after?: string[];
-  /** Adressblock o. Ä., Zeilenumbrüche bleiben erhalten. */
-  block?: string;
-};
+import PrivacyDocument, { type PrivacySection } from "./privacy-document";
 
 const INTRO: string[] = [
   "Mit dieser Datenschutzerklärung informiere ich Sie über die Verarbeitung personenbezogener Daten bei der Nutzung meiner Website. Personenbezogene Daten sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.",
   "Diese Website dient der Information über meine Leistungen, der Kontaktaufnahme sowie der Bereitstellung digitaler Angebote wie des Schnellchecks zur organisationalen Übergabefähigkeit.",
 ];
 
-const SECTIONS: Section[] = [
+const SECTIONS: PrivacySection[] = [
   {
     title: "Verantwortlicher",
     block: [
@@ -39,7 +31,7 @@ const SECTIONS: Section[] = [
       "Deutschland",
       "",
       "E-Mail: seref.sahil@change-werkstatt-sahil.com",
-      "Telefon: +49 176 84076507",
+      "Telefon: +49 176 840 765 07",
     ].join("\n"),
   },
   {
@@ -234,46 +226,12 @@ const SECTIONS: Section[] = [
 
 export default function DatenschutzDe() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
-      <h1 className="text-2xl font-semibold text-slate-900">
-        Datenschutzerklärung
-      </h1>
-
-      <div className="mt-6 space-y-8 text-sm leading-7 text-slate-700">
-        <section className="space-y-3">
-          {INTRO.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-        </section>
-
-        {SECTIONS.map((section) => (
-          <section key={section.title} className="space-y-3">
-            <h2 className="text-base font-semibold text-slate-900">
-              {section.title}
-            </h2>
-
-            {section.block && (
-              <p className="whitespace-pre-line">{section.block}</p>
-            )}
-
-            {section.paragraphs?.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-
-            {section.list && (
-              <ul className="list-disc space-y-1 pl-5">
-                {section.list.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            )}
-
-            {section.after?.map((text) => (
-              <p key={text}>{text}</p>
-            ))}
-          </section>
-        ))}
-      </div>
-    </div>
+    <PrivacyDocument
+      lang="de"
+      title="Datenschutzerklärung"
+      tocLabel="Inhaltsverzeichnis"
+      intro={INTRO}
+      sections={SECTIONS}
+    />
   );
 }

@@ -738,20 +738,25 @@
       "title": "Stand und Änderungen",
       "p1": "Ich kann diese Datenschutzerklärung anpassen, wenn sich die Rechts- oder Faktenlage ändert oder wenn ich neue Dienste einsetze.",
       "status": "Stand: März 2026"
-    }
+    },
+    "toc": "Inhaltsverzeichnis"
   },
   "imprint": {
     "title": "Impressum",
     "tmc": {
-      "title": "Angaben gemäß § 5 TMG",
+      "title": "Angaben gemäß § 5 DDG",
       "text": "Change-Werkstatt Sahil\nSeref Sahil\nWiesendorfstraße 6\n73433 Aalen\nDeutschland"
     },
     "contact": {
-      "text": "Telefon: +49 176 84076507\nE-Mail: seref.sahil@change-werkstatt-sahil.com"
+      "title": "Kontakt",
+      "phoneLabel": "Telefon",
+      "emailLabel": "E-Mail",
+      "phone": "+49 176 840 765 07",
+      "email": "seref.sahil@change-werkstatt-sahil.com"
     },
     "activity": {
       "title": "Freiberufliche Tätigkeit",
-      "text": "Beratung zu Organisationsentwicklung, Führung und Transformationsprozessen."
+      "text": "Unternehmensberatung und Interim Management für den Mittelstand."
     },
     "vat": {
       "title": "Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG",

@@ -25,6 +25,7 @@ const contactSchema = z.object({
   name: z.string().min(1, "Name fehlt").max(200),
   email: z.email("Ungültige E-Mail-Adresse").max(320),
   company: z.string().max(200).optional().default(""),
+  phone: z.string().max(60).optional().default(""),
   details: z.string().min(1, "Nachricht fehlt").max(5000),
 });
 
@@ -52,6 +53,7 @@ export async function POST(req: Request) {
       name: String(raw.name ?? "").trim(),
       email: String(raw.email ?? "").trim(),
       company: String(raw.company ?? "").trim(),
+      phone: String(raw.phone ?? "").trim(),
       details: String(raw.details ?? "").trim(),
     });
 
@@ -62,7 +64,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const { name, email, company, details } = parsed.data;
+    const { name, email, company, phone, details } = parsed.data;
 
     const to = process.env.CONTACT_TO_EMAIL || "info@change-werkstatt-sahil.com";
     const from = process.env.CONTACT_FROM_EMAIL || "info@change-werkstatt-sahil.com";
@@ -81,6 +83,7 @@ export async function POST(req: Request) {
         `Name: ${name}\n` +
         `E-Mail: ${email}\n` +
         (company ? `Firma: ${company}\n` : "") +
+        (phone ? `Telefon: ${phone}\n` : "") +
         `\nNachricht:\n${details}\n`,
     });
 

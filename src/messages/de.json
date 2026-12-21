@@ -626,46 +626,35 @@
     }
   },
   "contact": {
-    "eyebrow": "Gespräch vereinbaren",
-    "title": "Kontakt",
-    "intro": "Ich kläre in einem unverbindlichen Gespräch, ob und wie eine Zusammenarbeit in Ihrer Situation sinnvoll ist. Schreiben Sie mir oder buchen Sie direkt einen Termin. Rückmeldung innerhalb von 24 Stunden.",
-    "formEyebrow": "Nachricht senden",
-    "formIntro": "Beschreiben Sie kurz Ihre Situation, ich melde mich zeitnah.",
+    "title": "Kontakt.",
+    "intro": "In einem ersten unverbindlichen Gespräch klären wir, ob und wie ich Sie unterstützen kann.",
+    "reply": "Sie erhalten in der Regel innerhalb von 24 Stunden eine Rückmeldung.",
+    "formTitle": "Nachricht senden.",
+    "formIntro": "Beschreiben Sie kurz Ihre Situation.",
     "responseHint": "Bitte keine vertraulichen Informationen über das Formular senden.",
-    "direct": {
-      "title": "Direktkontakt",
-      "text": "Alternativ erreichen Sie mich auch direkt:",
-      "email": "seref.sahil@change-werkstatt-sahil.com",
-      "phone": "+49 176 840 765 07"
-    },
+    "bookingTitle": "Termin buchen.",
+    "bookingIntro": "Wählen Sie direkt einen passenden Termin für unser erstes Gespräch.",
+    "bookingButton": "Termin buchen",
     "form": {
       "name": "Name",
-      "namePlaceholder": "Ihr Name",
       "email": "E-Mail",
-      "emailPlaceholder": "Ihre E-Mail-Adresse",
-      "company": "Unternehmen (optional)",
-      "companyPlaceholder": "Unternehmen",
+      "company": "Unternehmen",
+      "phone": "Telefon",
+      "optional": "(optional)",
       "details": "Nachricht",
-      "detailsPlaceholder": "Worum geht es konkret?\nAusgangssituation, aktueller Stand, Zielbild …",
-      "consent": "Ich willige ein, dass meine Angaben zur Kontaktaufnahme gemäß der <privacy>Datenschutzerklärung</privacy> verarbeitet werden.",
-      "submit": "Anfrage senden",
+      "detailsPlaceholder": "Worum geht es bei Ihnen?",
+      "submit": "Nachricht senden",
       "sending": "Wird gesendet …",
+      "consent": "Ich willige ein, dass meine Angaben zur Kontaktaufnahme gemäß der <privacy>Datenschutzerklärung</privacy> verarbeitet werden.",
       "success": "Nachricht wurde gesendet. Vielen Dank!",
       "errorSend": "Senden fehlgeschlagen. Bitte später erneut versuchen.",
       "errorNetwork": "Netzwerkfehler. Bitte später erneut versuchen."
     },
-    "stepsTitle": "So beginnt unsere Zusammenarbeit",
-    "steps": [
-      "Kurzes Orientierungsgespräch",
-      "Einordnung der Situation",
-      "Auswahl des passenden Formats",
-      "Start innerhalb weniger Tage"
-    ],
-    "tabMessage": "Nachricht schreiben",
-    "tabSchedule": "Termin buchen",
-    "scheduleHint": "Wählen Sie einen Termin für ein erstes Gespräch. Direkt und ohne Umwege.",
-    "scheduleButton": "Termin jetzt buchen",
-    "scheduleNote": "Terminbuchung in einem neuen Tab."
+    "direct": {
+      "title": "Direktkontakt",
+      "email": "seref.sahil@change-werkstatt-sahil.com",
+      "phone": "+49 176 840 765 07"
+    }
   },
   "privacy": {
     "title": "Datenschutzerklärung",

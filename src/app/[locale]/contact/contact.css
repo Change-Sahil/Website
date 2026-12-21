@@ -1,0 +1,82 @@
+/* src/app/[locale]/contact/contact.css
+ * Kontakt nach Entwurf A1 (Gestaltung C2): Graphit-Einstieg, Formular neben Terminbuchung.
+ * Georgia für Überschriften, Inter für Text, Petrol für Aktionen. */
+
+.pg-contact{
+  --ink:#171919;--graphit:#171717;--petrol:#005D63;--light:#9ecfcb;--muted:#464b4b;
+  --px:clamp(24px,5.2vw,87.36px);
+  overflow-x:clip;
+  font-family:var(--font-inter),Inter,Arial,sans-serif;font-size:17px;line-height:1.53;color:var(--ink)
+}
+.pg-contact :is(h1,h2,p){margin:0}
+.pg-contact :is(h1,h2){font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.04;letter-spacing:-.043em}
+.pg-contact .kt-inner{max-width:1680px;margin:auto;padding-inline:var(--px)}
+.pg-contact :is(a,button,input,textarea):focus-visible{outline:2px solid #a47755;outline-offset:4px}
+
+/* Einstieg */
+.pg-contact .kt-hero{background:var(--graphit);color:#fff}
+.pg-contact .kt-hero .kt-inner{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:center;padding-block:53px 60px}
+.pg-contact .kt-hero h1{font-size:clamp(78px,8.5vw,150px);line-height:.96;margin-bottom:26px}
+.pg-contact .kt-lead{max-width:620px;font-size:21px;line-height:1.47}
+.pg-contact .kt-direct{min-width:0;padding-top:10px}
+.pg-contact .kt-label{font-size:15px;font-weight:700;color:var(--light);margin-bottom:13px}
+.pg-contact .kt-direct a{display:block;width:fit-content;max-width:100%;color:#fff;font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,2.1vw,36px);letter-spacing:-.035em;line-height:1.2;text-decoration:none;overflow-wrap:anywhere}
+.pg-contact .kt-direct a + a{margin-top:12px}
+.pg-contact .kt-direct a:hover{text-decoration:underline;text-decoration-color:var(--light);text-underline-offset:4px}
+.pg-contact .kt-reply{color:#d8dcdc;font-size:15px;margin-top:27px}
+
+/* Formular und Terminbuchung */
+.pg-contact .kt-actions{background:#fff;scroll-margin-top:90px}
+.pg-contact .kt-actions .kt-inner{display:grid;grid-template-columns:1.55fr 1fr;gap:8%;align-items:start;padding-block:57px 67px}
+.pg-contact .kt-actions h2{font-size:clamp(39px,3.8vw,60px);margin-bottom:16px}
+.pg-contact .kt-intro{color:var(--muted);font-size:17px;margin-bottom:29px;max-width:500px}
+.pg-contact .kt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.pg-contact .kt-field{min-width:0}
+.pg-contact .kt-field label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.pg-contact .kt-field label small{font-size:13px;font-weight:400;color:#555}
+.pg-contact .kt-field :is(input,textarea){display:block;width:100%;min-height:49px;padding:11px 14px;border:1px solid #989e9d;border-radius:0;background:#fff;color:var(--ink);font:inherit;font-size:17px}
+.pg-contact .kt-field :is(input,textarea)::placeholder{color:#747b7a}
+.pg-contact .kt-field :is(input,textarea):focus{border-color:var(--petrol)}
+.pg-contact .kt-field textarea{min-height:126px;resize:vertical}
+.pg-contact .kt-full{grid-column:1/-1}
+.pg-contact .kt-privacy{display:flex;align-items:flex-start;gap:11px;margin-top:20px;font-size:13px;line-height:1.45;color:#444a49;cursor:pointer}
+.pg-contact .kt-privacy input{flex-shrink:0;width:18px;height:18px;margin:2px 0 0;accent-color:var(--petrol)}
+.pg-contact .kt-privacy a{color:var(--petrol);text-decoration:underline;text-underline-offset:3px}
+.pg-contact .kt-submit{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:23px}
+.pg-contact .kt-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;min-width:216px;min-height:50px;padding:14px 19px;border:0;border-radius:0;background:var(--petrol);color:#fff;font:inherit;font-size:15px;font-weight:600;line-height:1.4;text-decoration:none;cursor:pointer;transition:background .2s ease}
+.pg-contact .kt-cta:hover{background:#004a4f}
+.pg-contact .kt-cta:disabled{opacity:.6;cursor:default}
+.pg-contact .kt-hint{font-size:13px;color:#535a59}
+.pg-contact .kt-status{margin-top:18px;padding:12px 16px;font-size:15px;border-left:3px solid}
+.pg-contact .kt-ok{border-color:var(--petrol);background:#eef5f5;color:var(--ink)}
+.pg-contact .kt-err{border-color:#a3302a;background:#f7eeed;color:#6e1f1b}
+.pg-contact .kt-booking .kt-intro{margin-bottom:27px}
+.pg-contact .kt-booking .kt-cta{width:min(100%,390px)}
+
+@media (max-width:1100px){
+  .pg-contact .kt-hero .kt-inner{gap:5%}
+  .pg-contact .kt-lead{font-size:19px}
+  .pg-contact .kt-actions .kt-inner{grid-template-columns:1.35fr 1fr;gap:5%}
+}
+@media (max-width:900px){
+  .pg-contact .kt-actions .kt-inner{grid-template-columns:1fr;gap:43px}
+}
+@media (max-width:760px){
+  .pg-contact .kt-hero .kt-inner{display:block;padding-block:36px 39px}
+  .pg-contact .kt-hero h1{font-size:clamp(64px,12vw,90px);margin-bottom:20px}
+  .pg-contact .kt-lead{font-size:18px}
+  .pg-contact .kt-direct{padding-top:27px}
+  .pg-contact .kt-label{margin-bottom:9px}
+  .pg-contact .kt-direct a{font-size:clamp(22px,6.1vw,30px)}
+  .pg-contact .kt-reply{margin-top:19px;font-size:14px}
+  .pg-contact .kt-actions .kt-inner{gap:45px;padding-block:39px 48px}
+  .pg-contact .kt-actions h2{font-size:40px;margin-bottom:13px}
+  .pg-contact .kt-intro{font-size:16px;margin-bottom:22px}
+  .pg-contact .kt-fields{grid-template-columns:1fr;gap:16px}
+  .pg-contact .kt-full{grid-column:1}
+  .pg-contact .kt-submit{flex-direction:column;align-items:stretch;gap:11px}
+  .pg-contact .kt-submit .kt-cta,.pg-contact .kt-booking .kt-cta{width:100%;max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .pg-contact .kt-cta{transition:none}
+}

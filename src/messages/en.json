@@ -467,46 +467,35 @@
     }
   },
   "contact": {
-    "eyebrow": "Schedule a conversation",
-    "title": "Contact",
-    "intro": "In a non-binding conversation, I clarify whether and how collaboration makes sense in your situation. Write to me or book an appointment directly. I respond within 24 hours.",
-    "formEyebrow": "Send a message",
-    "formIntro": "Briefly describe your situation and I will get back to you promptly.",
+    "title": "Contact.",
+    "intro": "In an initial, no-obligation conversation, we will clarify whether and how I can support you.",
+    "reply": "You will usually receive a response within 24 hours.",
+    "formTitle": "Send a message.",
+    "formIntro": "Briefly describe your situation.",
     "responseHint": "Please do not send any confidential information via the form.",
-    "direct": {
-      "title": "Direct contact",
-      "text": "Alternatively, you can also reach me directly:",
-      "email": "seref.sahil@change-werkstatt-sahil.com",
-      "phone": "+49 176 840 765 07"
-    },
+    "bookingTitle": "Book an appointment.",
+    "bookingIntro": "Choose a convenient time for our first conversation.",
+    "bookingButton": "Book an appointment",
     "form": {
       "name": "Name",
-      "namePlaceholder": "Your name",
       "email": "Email",
-      "emailPlaceholder": "Your email address",
-      "company": "Company (optional)",
-      "companyPlaceholder": "Company",
+      "company": "Company",
+      "phone": "Phone",
+      "optional": "(optional)",
       "details": "Message",
-      "detailsPlaceholder": "What is it about specifically?\nStarting point, current status, target state …",
-      "consent": "I consent to my data being processed for the purpose of contacting me in accordance with the <privacy>Privacy Policy</privacy>.",
-      "submit": "Send request",
+      "detailsPlaceholder": "What would you like to discuss?",
+      "submit": "Send message",
       "sending": "Sending …",
+      "consent": "I consent to my data being processed for the purpose of contacting me in accordance with the <privacy>Privacy Policy</privacy>.",
       "success": "Message sent. Thank you!",
       "errorSend": "Sending failed. Please try again later.",
       "errorNetwork": "Network error. Please try again later."
     },
-    "stepsTitle": "How our collaboration begins",
-    "steps": [
-      "Brief orientation conversation",
-      "Assessment of the situation",
-      "Selection of the right format",
-      "Start within a few days"
-    ],
-    "tabMessage": "Write a message",
-    "tabSchedule": "Book an appointment",
-    "scheduleHint": "Choose a time for an initial conversation. Direct and straightforward.",
-    "scheduleButton": "Book an appointment now",
-    "scheduleNote": "Appointment booking opens in a new tab."
+    "direct": {
+      "title": "Direct contact",
+      "email": "seref.sahil@change-werkstatt-sahil.com",
+      "phone": "+49 176 840 765 07"
+    }
   },
   "privacy": {
     "title": "Privacy Policy",

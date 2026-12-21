@@ -1,8 +1,8 @@
 // src/app/[locale]/contact/contact-client.tsx
 //
-// Kontakt in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
-// Aufbau: Titel mit großem Direktkontakt, Formular neben Terminbuchung,
-// Ablauf der Zusammenarbeit. Formular und Terminlink unverändert in der Funktion.
+// Kontakt nach Entwurf A1 (Gestaltung C2): dunkler Einstieg mit Direktkontakt,
+// darunter Formular neben Terminbuchung. Formularversand über /api/contact und
+// Terminlink über @/lib/booking wie bisher.
 "use client";
 
 import React, { useState } from "react";
@@ -10,13 +10,13 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { bookingUrl as getBookingUrl } from "@/lib/booking";
 
+import "./contact.css";
+
 export default function ContactPage() {
   const locale = useLocale();
   const t = useTranslations("contact");
   const f = useTranslations("contact.form");
   const d = useTranslations("contact.direct");
-
-  const steps = (t.raw("steps") as string[]) ?? [];
 
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
@@ -34,6 +34,7 @@ export default function ContactPage() {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       company: String(fd.get("company") ?? ""),
+      phone: String(fd.get("phone") ?? ""),
       details: String(fd.get("details") ?? ""),
     };
 
@@ -68,59 +69,67 @@ export default function ContactPage() {
 
   return (
     <div className="pg-contact">
-      {/* Titel und Direktkontakt */}
-      <section className="s dark ct-head">
-        <span className="kicker">{t("eyebrow")}</span>
-        <h1>{t("title")}</h1>
-        <div className="ct-head-grid">
-          <p className="lead">{t("intro")}</p>
-          <div className="ct-direct">
-            <span className="ct-label">{d("title")}</span>
+      <section className="kt-hero">
+        <div className="kt-inner">
+          <div>
+            <h1>{t("title")}</h1>
+            <p className="kt-lead">{t("intro")}</p>
+          </div>
+          <div className="kt-direct">
+            <p className="kt-label">{d("title")}</p>
             <a href={`mailto:${email}`}>{email}</a>
             <a href={`tel:${phoneHref}`}>{phoneRaw}</a>
+            <p className="kt-reply">{t("reply")}</p>
           </div>
         </div>
       </section>
 
-      {/* Formular und Terminbuchung */}
-      <section className="s ct-main">
-        <div className="ct-grid">
-          <div>
-            <h2 className="small">{t("formEyebrow")}</h2>
-            <p className="text muted ct-sub">{t("formIntro")}</p>
+      <section className="kt-actions" id="kontakt">
+        <div className="kt-inner">
+          <article className="kt-write">
+            <h2>{t("formTitle")}</h2>
+            <p className="kt-intro">{t("formIntro")}</p>
 
-            <form onSubmit={onSubmit} className="ct-form">
-              <div className="ct-two">
-                <label className="field">
-                  <span>{f("name")}</span>
-                  <input name="name" required autoComplete="name" placeholder={f("namePlaceholder")} />
-                </label>
-                <label className="field">
-                  <span>{f("email")}</span>
-                  <input
-                    name="email"
-                    type="email"
+            <form onSubmit={onSubmit}>
+              <div className="kt-fields">
+                <div className="kt-field">
+                  <label htmlFor="kt-name">{f("name")}</label>
+                  <input id="kt-name" name="name" required autoComplete="name" maxLength={200} />
+                </div>
+                <div className="kt-field">
+                  <label htmlFor="kt-email">{f("email")}</label>
+                  <input id="kt-email" name="email" type="email" required autoComplete="email" maxLength={320} />
+                </div>
+                <div className="kt-field">
+                  <label htmlFor="kt-company">
+                    {f("company")} <small>{f("optional")}</small>
+                  </label>
+                  <input id="kt-company" name="company" autoComplete="organization" maxLength={200} />
+                </div>
+                <div className="kt-field">
+                  <label htmlFor="kt-phone">
+                    {f("phone")} <small>{f("optional")}</small>
+                  </label>
+                  <input id="kt-phone" name="phone" type="tel" autoComplete="tel" maxLength={60} />
+                </div>
+                <div className="kt-field kt-full">
+                  <label htmlFor="kt-details">{f("details")}</label>
+                  <textarea
+                    id="kt-details"
+                    name="details"
                     required
-                    autoComplete="email"
-                    placeholder={f("emailPlaceholder")}
+                    maxLength={5000}
+                    placeholder={f("detailsPlaceholder")}
                   />
-                </label>
+                </div>
               </div>
-              <label className="field">
-                <span>{f("company")}</span>
-                <input name="company" autoComplete="organization" placeholder={f("companyPlaceholder")} />
-              </label>
-              <label className="field">
-                <span>{f("details")}</span>
-                <textarea name="details" required placeholder={f("detailsPlaceholder")} />
-              </label>
 
-              <label className="ct-consent">
+              <label className="kt-privacy">
                 <input type="checkbox" required />
                 <span>
                   {f.rich("consent", {
                     privacy: (chunks) => (
-                      <Link href={`/${locale}/datenschutz`} className="ct-inline">
+                      <Link href={`/${locale}/datenschutz`} target="_blank" rel="noopener">
                         {chunks}
                       </Link>
                     ),
@@ -128,52 +137,35 @@ export default function ContactPage() {
                 </span>
               </label>
 
+              <div className="kt-submit">
+                <button type="submit" className="kt-cta" disabled={sending}>
+                  {sending ? f("sending") : f("submit")} <span aria-hidden="true">↗</span>
+                </button>
+                <span className="kt-hint">{t("responseHint")}</span>
+              </div>
+
               {status === "success" && (
-                <p className="ct-status ok" role="status">
+                <p className="kt-status kt-ok" role="status">
                   {f("success")}
                 </p>
               )}
               {status === "error" && (
-                <p className="ct-status err" role="alert">
+                <p className="kt-status kt-err" role="alert">
                   {errorMsg}
                 </p>
               )}
-
-              <div className="actions ct-actions">
-                <button type="submit" className="btn" disabled={sending}>
-                  {sending ? f("sending") : f("submit")}
-                </button>
-                <span className="small muted">{t("responseHint")}</span>
-              </div>
             </form>
-          </div>
+          </article>
 
-          <aside className="ct-book">
-            <h2 className="small">{t("tabSchedule")}</h2>
-            <p className="text">{t("scheduleHint")}</p>
-            <div className="actions">
-              <a className="btn petrol" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-                {t("scheduleButton")} ↗
-              </a>
-            </div>
-            <p className="small ct-note">{t("scheduleNote")}</p>
-          </aside>
+          <article className="kt-booking">
+            <h2>{t("bookingTitle")}</h2>
+            <p className="kt-intro">{t("bookingIntro")}</p>
+            <a className="kt-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              {t("bookingButton")} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
         </div>
       </section>
-
-      {/* So beginnt die Zusammenarbeit */}
-      {steps.length > 0 && (
-        <section className="s grey">
-          <h2 className="small head-gap">{t("stepsTitle")}</h2>
-          <ol className="steps" style={{ ["--steps" as string]: steps.length }}>
-            {steps.map((step, i) => (
-              <li key={i}>
-                <h3>{step}</h3>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
     </div>
   );
 }

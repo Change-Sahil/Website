@@ -1,12 +1,12 @@
 // src/app/[locale]/impulse/[slug]/article-client.tsx
 //
-// Einzelner Impuls in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
+// Einzelner Beitrag (Impulse/Insights) in der Gestaltung C2 (DESIGN.md, Bausteine in seiten.css).
 // Aufbau: Titel mit Angaben, Lesetext in Lesebreite, weiterführende Beiträge, Gesprächsanfrage.
 "use client";
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ARTICLES, type Article } from "@/lib/articles";
+import { getLocalizedArticle, type LocalizedArticle as Article } from "@/lib/article-i18n";
 import ImpulseContact from "../impulse-contact";
 
 interface Props {
@@ -16,9 +16,8 @@ interface Props {
 
 export default function ArticleClient({ article, locale }: Props) {
   const t = useTranslations("impulse");
-  const isGerman = locale === "de";
   const related = (article.relatedSlugs ?? [])
-    .map((slug) => ARTICLES.find((a) => a.slug === slug))
+    .map((slug) => getLocalizedArticle(locale, slug))
     .filter((a): a is Article => !!a);
 
   return (
@@ -41,26 +40,21 @@ export default function ArticleClient({ article, locale }: Props) {
 
       {/* Lesetext */}
       <section className="s ar-body-wrap">
-        {isGerman ? (
-          <div className="article-body ar-body" dangerouslySetInnerHTML={{ __html: article.bodyHtml }} />
-        ) : (
-          <div className="ar-body ar-de-only">
-            <p>{t("germanOnly")}</p>
-            <Link className="link" href={`/de/impulse/${article.slug}`}>
-              Zum deutschen Artikel →
-            </Link>
-          </div>
-        )}
+        <div
+          className="article-body ar-body"
+          lang={locale === "en" ? "en-GB" : "de"}
+          dangerouslySetInnerHTML={{ __html: article.bodyHtml }}
+        />
       </section>
 
       {/* Weiterführende Impulse */}
       {related.length > 0 && (
         <section className="s grey tight">
-          <span className="kicker">Weiterführende Impulse</span>
+          <span className="kicker">{t("relatedKicker")}</span>
           <ul className="ip-list ar-related">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link href={isGerman ? `/${locale}/impulse/${r.slug}` : `/de/impulse/${r.slug}`}>
+                <Link href={`/${locale}/impulse/${r.slug}`}>
                   <span className="ip-titles">
                     <span className="ip-title">{r.title}</span>
                     <span className="ip-sub">{r.subtitle}</span>

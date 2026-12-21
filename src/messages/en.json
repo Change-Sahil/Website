@@ -6,7 +6,7 @@
     "services": "Services",
     "approach": "Approach",
     "about": "About",
-    "impulse": "Impulse",
+    "impulse": "Insights",
     "speaking": "Speaking & Teaching",
     "contact": "Contact",
     "menuOpen": "Open menu",
@@ -15,10 +15,10 @@
   },
   "impulse": {
     "eyebrow": "Articles",
-    "title": "Impulse",
+    "title": "Insights",
     "intro": "Articles on industry, leadership, and change: on the implementation gap, leadership dynamics, and what actually stalls change in manufacturing SMEs.",
     "readMore": "Read more",
-    "back": "All articles",
+    "back": "All insights",
     "by": "Seref Sahil",
     "germanOnly": "This article is currently only available in German. English version available on request.",
     "germanOnlyShort": "Available in German only",
@@ -26,7 +26,7 @@
     "ctaTitle": "A topic in your organisation that isn't moving forward?",
     "ctaText": "A working session gives you clarity in two hours: an outside perspective, a concrete assessment, next steps.",
     "overview": {
-      "title": "Impulse.",
+      "title": "Insights.",
       "introLead": "Articles on industry, leadership and change. On",
       "introHi": "what actually holds change back in manufacturing SMEs.",
       "moreTitle": "More articles.",
@@ -51,7 +51,8 @@
         "fuehrung-meeting-bremsen": "Detail of industrial machine mechanics with partly hidden connections",
         "integration-nach-uebernahmen": "Two separate industrial metal components aligned with each other"
       }
-    }
+    },
+    "relatedKicker": "Related insights"
   },
   "footer": {
     "location": "Aalen · Germany",

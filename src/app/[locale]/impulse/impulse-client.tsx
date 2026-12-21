@@ -9,14 +9,12 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { ARTICLES, type Article } from "@/lib/articles";
+import { getArticles, type LocalizedArticle as Article } from "@/lib/article-i18n";
 import { ARTICLE_IMAGE, ARTICLE_TOPIC, TOPICS, type Topic } from "./impulse-topics";
 import ImpulseContact from "./impulse-contact";
 import "./impulse.css";
 
 type Filter = "all" | Topic;
-
-const minutes = (a: Article) => a.readingTime;
 
 export default function ImpulseClient() {
   const locale = useLocale();
@@ -24,16 +22,17 @@ export default function ImpulseClient() {
   const o = useTranslations("impulse.overview");
   const [filter, setFilter] = useState<Filter>("all");
 
-  const isGerman = locale === "de";
-  const href = (slug: string) => (isGerman ? `/${locale}/impulse/${slug}` : `/de/impulse/${slug}`);
-  const topicOf = (a: Article): Topic => ARTICLE_TOPIC[a.slug] ?? "change";
-  const time = (a: Article) => (isGerman ? minutes(a) : t("germanOnlyShort"));
-  const more = isGerman ? t("readMore") : t("germanOnlyShort");
+  const href = (slug: string) => `/${locale}/impulse/${slug}`;
+  const topicOf = (a: Article): Topic => ARTICLE_TOPIC[a.slugDe] ?? "change";
+  const image = (a: Article) => ARTICLE_IMAGE[a.slugDe];
+  const alt = (a: Article) => (o.has(`alt.${a.slugDe}`) ? o(`alt.${a.slugDe}`) : "");
+  const time = (a: Article) => a.readingTime;
+  const more = t("readMore");
 
-  const [lead, ...rest] = ARTICLES;
+  const [lead, ...rest] = getArticles(locale);
   const visible = rest.filter((a) => filter === "all" || topicOf(a) === filter);
-  const featured = visible.filter((a) => ARTICLE_IMAGE[a.slug]);
-  const listed = visible.filter((a) => !ARTICLE_IMAGE[a.slug]);
+  const featured = visible.filter((a) => image(a));
+  const listed = visible.filter((a) => !image(a));
   const groups = TOPICS.map((topic) => ({ topic, items: listed.filter((a) => topicOf(a) === topic) })).filter(
     (g) => g.items.length > 0,
   );
@@ -56,8 +55,8 @@ export default function ImpulseClient() {
           <div className="im-inner">
             <Link href={href(lead.slug)} className="im-feature-image" aria-label={`${o("readAbout")} ${lead.title}`}>
               <Image
-                src={ARTICLE_IMAGE[lead.slug]}
-                alt={o.has(`alt.${lead.slug}`) ? o(`alt.${lead.slug}`) : ""}
+                src={image(lead)}
+                alt={alt(lead)}
                 fill
                 priority
                 sizes="(max-width: 650px) 100vw, 52vw"
@@ -100,7 +99,7 @@ export default function ImpulseClient() {
               {featured.map((a) => (
                 <article key={a.slug} className="im-highlight">
                   <Link href={href(a.slug)} className="im-highlight-image" aria-label={`${o("readAbout")} ${a.title}`}>
-                    <Image src={ARTICLE_IMAGE[a.slug]} alt={o.has(`alt.${a.slug}`) ? o(`alt.${a.slug}`) : ""} fill sizes="(max-width: 650px) 100vw, 45vw" unoptimized />
+                    <Image src={image(a)} alt={alt(a)} fill sizes="(max-width: 650px) 100vw, 45vw" unoptimized />
                   </Link>
                   <p className="im-meta">
                     {o(`topics.${topicOf(a)}`)} · {time(a)}

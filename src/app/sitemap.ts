@@ -1,6 +1,6 @@
 // src/app/sitemap.ts
 import type { MetadataRoute } from "next";
-import { ARTICLES } from "@/lib/articles";
+import { getArticles, translateArticleSlug } from "@/lib/article-i18n";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://change-werkstatt-sahil.de";
@@ -58,15 +58,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Article pages – canonical German; other locales have lower priority
-  for (const article of ARTICLES) {
-    const path = `/impulse/${article.slug}`;
-    for (const locale of locales) {
+  // Article pages – each language under its own slug, linked via hreflang
+  for (const locale of locales) {
+    for (const article of getArticles(locale)) {
+      const languages: Record<string, string> = {};
+      for (const l of locales) {
+        const slug = translateArticleSlug(article.slug, l);
+        if (slug) languages[l] = `${BASE_URL}/${l}/impulse/${slug}`;
+      }
+      if (languages.de) languages["x-default"] = languages.de;
       entries.push({
-        url:             `${BASE_URL}/${locale}${path}`,
+        url:             `${BASE_URL}/${locale}/impulse/${article.slug}`,
         changeFrequency: "monthly",
-        priority:        locale === "de" ? 0.7 : 0.3,
-        alternates:      buildAlternates(path),
+        priority:        0.7,
+        alternates:      { languages },
       });
     }
   }

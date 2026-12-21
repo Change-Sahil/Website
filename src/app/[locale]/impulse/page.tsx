@@ -13,21 +13,21 @@ export async function generateMetadata({
 
   const title: Record<string, string> = {
     de: "Impulse | Beiträge zur Umsetzungspraxis im Mittelstand",
-    en: "Impulse | Articles on Implementation in Practice",
+    en: "Insights | Articles on Implementation, Leadership and M&A",
     es: "Impulse | Artículos sobre implementación práctica",
     tr: "Impulse | Uygulamada Pratik Makaleler",
   };
 
   const description: Record<string, string> = {
     de: "Beiträge aus der Beratungspraxis: Was die Umsetzungslücke ist, warum Führungskräfte im Meeting zustimmen und später bremsen — und was das für die Praxis im produzierenden Mittelstand bedeutet.",
-    en: "Articles from consulting practice: what the implementation gap is, why leaders agree in meetings and stall later — and what this means for manufacturing SMEs.",
+    en: "Insights from industry, leadership and change: on the implementation gap, middle management, informal power and post-merger integration in manufacturing SMEs.",
     es: "Artículos de la práctica consultora: qué es la brecha de implementación y qué significa para las pymes industriales.",
     tr: "Danışmanlık pratiğinden makaleler: uygulama boşluğu nedir ve üretim KOBİ'leri için ne anlama gelir.",
   };
 
   const ogLocale: Record<string, string> = {
     de: "de_DE",
-    en: "en_US",
+    en: "en_GB",
     es: "es_ES",
     tr: "tr_TR",
   };
@@ -42,6 +42,7 @@ export async function generateMetadata({
       languages: {
         de: `${BASE_URL}/de/impulse`,
         en: `${BASE_URL}/en/impulse`,
+        "x-default": `${BASE_URL}/de/impulse`,
       },
     },
     openGraph: {

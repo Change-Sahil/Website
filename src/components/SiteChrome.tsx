@@ -15,6 +15,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
+import { localizePath } from "@/lib/article-i18n";
 
 const CHROME = "cw-home cw-v cw-v-c cw-v-c2 cw-chrome";
 
@@ -81,7 +82,7 @@ export function SiteHeader() {
         <span key={code}>
           {i > 0 && "· "}
           <Link
-            href={`/${code}${rest}`}
+            href={`/${code}${localizePath(rest, code)}`}
             hrefLang={code}
             lang={code}
             aria-current={locale === code ? "true" : undefined}

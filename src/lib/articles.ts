@@ -91,7 +91,7 @@ export const ARTICLES: Article[] = [
 <p class="ref-item">Feldman, M. S., &amp; Pentland, B. T. (2003). Reconceptualizing organizational routines as a source of flexibility and change. <em>Administrative Science Quarterly</em>, 48, 94-118.</p>
 <p class="ref-heading">Zur Verstetigung und der dauerhaften Verankerung des neuen Zustands</p>
 <p>Die Notwendigkeit einer bewussten Stabilisierungsphase nach erfolgten Veränderungen geht auf dieses klassische Phasenmodell zurück:</p>
-<p class="ref-item">Lewin, K. (1947). Frontiers in group dynamics: Social equilibria and social change. <em>Human Relations</em>, 1, 5-41.</p>
+<p class="ref-item">Lewin, K. (1947). Frontiers in group dynamics: Concept, method and reality in social science; social equilibria and social change. <em>Human Relations</em>, 1(1), 5–41. https://doi.org/10.1177/001872674700100103</p>
 </div>
 `,
   },
@@ -145,7 +145,7 @@ export const ARTICLES: Article[] = [
 <p class="ref-item">Balogun, J., &amp; Johnson, G. (2004). Organizational restructuring and middle manager sensemaking. <em>Academy of Management Journal</em>, 47(4), 523-549.</p>
 <p class="ref-heading">Zum Loyalitätskonflikt und dem psychologischen Vertrag</p>
 <p>Die duale Rolle von Managern zwischen Topmanagement und den eigenen Mitarbeitern sowie die Auswirkungen auf den psychologischen Vertrag werden hier exzellent analysiert:</p>
-<p class="ref-item">Bligh, M. C., &amp; Carsten, J. M. (2005). Post-merger psychological contracts: Exploring a "multiple foci" conceptualization. <em>Employee Relations</em>, 18(5), 494-510.</p>
+<p class="ref-item">Bligh, M. C., &amp; Carsten, M. K. (2005). Post-merger psychological contracts: Exploring a “multiple foci” conceptualization. <em>Employee Relations</em>, 27(5), 495–510. https://doi.org/10.1108/01425450510612022</p>
 <p class="ref-heading">Zur organisatorischen Heuchelei in Entscheidungsprozessen</p>
 <p>Die Diskrepanz zwischen offizieller Zustimmung in Meetings und der fehlenden operativen Umsetzung wird in dieser Analyse zu Integrationsprozessen eindrucksvoll aufgezeigt:</p>
 <p class="ref-item">Vaara, E. (2003). Post-acquisition integration as sensemaking: Glimpses of ambiguity, confusion, hypocrisy, and politicization. <em>Journal of Management Studies</em>, 40(4), 859-894.</p>
@@ -306,7 +306,7 @@ export const ARTICLES: Article[] = [
 <p class="ref-item">Kübler-Ross, E. (1969). <em>On death and dying</em>. New York, Macmillan.</p>
 <p class="ref-heading">Zum Verlernen und Festigen von Verhalten</p>
 <p>Die Notwendigkeit, bestehende Gewohnheiten zunächst aufzubrechen und das neue Verhalten am Ende aktiv zu stabilisieren, wird in diesem klassischen Drei-Phasen-Modell der Organisationstheorie fundiert dargelegt:</p>
-<p class="ref-item">Lewin, K. (1947). Frontiers in group dynamics: Social equilibria and social change. <em>Human Relations</em>, 1(2), 5-41.</p>
+<p class="ref-item">Lewin, K. (1947). Frontiers in group dynamics: Concept, method and reality in social science; social equilibria and social change. <em>Human Relations</em>, 1(1), 5–41. https://doi.org/10.1177/001872674700100103</p>
 <p class="ref-heading">Zum emotionalen Aspekt von Wandel</p>
 <p>Dass reine Analysen für eine echte Transformation an der Basis nicht ausreichen und stattdessen Emotionen und Anschauungsmaterial im Mittelpunkt stehen müssen, belegt dieses Standardwerk zum Change Management eindrucksvoll:</p>
 <p class="ref-item">Kotter, J. P., &amp; Cohen, D. S. (2002). <em>The heart of change: Real-life stories of how people change their organizations</em>. Boston, Harvard Business Press.</p>

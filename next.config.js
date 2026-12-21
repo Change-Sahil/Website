@@ -19,6 +19,17 @@ const nextConfig = {
       { source: "/en/impulse/zielkonflikte-operative-umsetzung", destination: "/en/impulse/when-objectives-collide", permanent: true },
       { source: "/en/impulse/gewohnheiten-schlagen-strategien", destination: "/en/impulse/habits-beat-strategies", permanent: true },
       { source: "/en/impulse/integration-nach-uebernahmen", destination: "/en/impulse/why-post-merger-integration-fails", permanent: true },
+      // Englische Artikeladressen unter /de auf die deutschen Fassungen
+      { source: "/de/impulse/the-implementation-gap", destination: "/de/impulse/umsetzungsluecke", permanent: true },
+      { source: "/de/impulse/invisible-resistance", destination: "/de/impulse/fuehrung-meeting-bremsen", permanent: true },
+      { source: "/de/impulse/the-role-of-informal-power", destination: "/de/impulse/informelle-macht", permanent: true },
+      { source: "/de/impulse/why-communication-is-rarely-the-real-problem", destination: "/de/impulse/kommunikation-alibi", permanent: true },
+      { source: "/de/impulse/decisions-versus-behavioural-change", destination: "/de/impulse/entscheidung-vs-verhalten", permanent: true },
+      { source: "/de/impulse/why-employees-wait-for-initiatives-to-fade", destination: "/de/impulse/abwarten-thema-verschwindet", permanent: true },
+      { source: "/de/impulse/middle-management-caught-in-the-middle", destination: "/de/impulse/sandwichposition-mittleres-management", permanent: true },
+      { source: "/de/impulse/when-objectives-collide", destination: "/de/impulse/zielkonflikte-operative-umsetzung", permanent: true },
+      { source: "/de/impulse/habits-beat-strategies", destination: "/de/impulse/gewohnheiten-schlagen-strategien", permanent: true },
+      { source: "/de/impulse/why-post-merger-integration-fails", destination: "/de/impulse/integration-nach-uebernahmen", permanent: true },
       // Den Übergabe-Check gibt es nur auf Deutsch
       { source: "/en/uebergabe-check/:path*", destination: "/de/uebergabe-check/:path*", permanent: false },
       // .com -> englische Startseite auf .de

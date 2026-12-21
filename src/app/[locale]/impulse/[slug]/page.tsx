@@ -8,6 +8,10 @@ const BASE_URL =
 
 const locales = ["de", "en"];
 
+// Nur bekannte Artikel; unbekannte Adressen liefern echtes 404.
+// Adressen in der jeweils anderen Sprache leitet next.config.js weiter.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return locales.flatMap((locale) => getArticles(locale).map((article) => ({ locale, slug: article.slug })));
 }

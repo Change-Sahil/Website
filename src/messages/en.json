@@ -24,7 +24,34 @@
     "germanOnlyShort": "Available in German only",
     "relatedTitle": "Related article",
     "ctaTitle": "A topic in your organisation that isn't moving forward?",
-    "ctaText": "A working session gives you clarity in two hours: an outside perspective, a concrete assessment, next steps."
+    "ctaText": "A working session gives you clarity in two hours: an outside perspective, a concrete assessment, next steps.",
+    "overview": {
+      "title": "Impulse.",
+      "introLead": "Articles on industry, leadership and change. On",
+      "introHi": "what actually holds change back in manufacturing SMEs.",
+      "moreTitle": "More articles.",
+      "filterLabel": "Filter articles by topic",
+      "filterAll": "All",
+      "topics": {
+        "change": "Implementation & Change",
+        "leadership": "Leadership & Organisation",
+        "ma": "M&A"
+      },
+      "readAbout": "Read article:",
+      "count": "{count, plural, one {# article shown} other {# articles shown}}",
+      "empty": "No further articles in this topic.",
+      "ctaTitle": [
+        "Does this sound",
+        "familiar?"
+      ],
+      "ctaText": "If you recognise one of these situations from your own organisation, let's talk about it.",
+      "cta": "Request a conversation",
+      "alt": {
+        "umsetzungsluecke": "Empty marked floor areas next to material placed outside the markings in a production hall",
+        "fuehrung-meeting-bremsen": "Detail of industrial machine mechanics with partly hidden connections",
+        "integration-nach-uebernahmen": "Two separate industrial metal components aligned with each other"
+      }
+    }
   },
   "footer": {
     "location": "Aalen · Germany",

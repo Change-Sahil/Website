@@ -24,7 +24,34 @@
     "germanOnlyShort": "Nur auf Deutsch verfügbar",
     "relatedTitle": "Weiterer Beitrag",
     "ctaTitle": "Ein Thema, das in Ihrem Betrieb gerade nicht vorankommt?",
-    "ctaText": "Ein Werkstattgespräch gibt in zwei Stunden Klarheit: externer Blick, konkrete Einschätzung, nächste Schritte."
+    "ctaText": "Ein Werkstattgespräch gibt in zwei Stunden Klarheit: externer Blick, konkrete Einschätzung, nächste Schritte.",
+    "overview": {
+      "title": "Impulse.",
+      "introLead": "Fachbeiträge aus Industrie, Führung und Veränderung. Zu dem,",
+      "introHi": "was Veränderung im produzierenden Mittelstand tatsächlich aufhält.",
+      "moreTitle": "Weitere Beiträge.",
+      "filterLabel": "Beiträge nach Themen filtern",
+      "filterAll": "Alle",
+      "topics": {
+        "change": "Umsetzung & Veränderung",
+        "leadership": "Führung & Organisation",
+        "ma": "M&A"
+      },
+      "readAbout": "Beitrag lesen:",
+      "count": "{count, plural, one {# Beitrag angezeigt} other {# Beiträge angezeigt}}",
+      "empty": "Keine weiteren Beiträge in diesem Themenbereich.",
+      "ctaTitle": [
+        "Kommt Ihnen das",
+        "bekannt vor?"
+      ],
+      "ctaText": "Wenn Sie eine dieser Situationen aus Ihrem Betrieb kennen, lassen Sie uns darüber sprechen.",
+      "cta": "Gespräch anfragen",
+      "alt": {
+        "umsetzungsluecke": "Leere markierte Stellflächen neben außerhalb der Markierungen abgestelltem Material in einer Produktionshalle",
+        "fuehrung-meeting-bremsen": "Detail einer industriellen Maschinenmechanik mit teilweise verdeckten Verbindungen",
+        "integration-nach-uebernahmen": "Zwei getrennte industrielle Metallbauteile, die aufeinander ausgerichtet sind"
+      }
+    }
   },
   "footer": {
     "location": "Aalen · Deutschland",

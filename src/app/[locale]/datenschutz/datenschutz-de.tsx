@@ -3,7 +3,7 @@
 // Deutsche Fassung der Datenschutzerklärung, bewusst NICHT über die
 // Message-Dateien, sondern als eigenständiger Inhalt.
 //
-// Grund: Diese Fassung deckt den Übergabe-Check mit Supabase, Resend und den
+// Grund: Diese Fassung deckt den Übergabe-Check mit Supabase, Resend, Microsoft 365 und den
 // Speicherfristen ab. Eine Übersetzung juristischer Texte ohne fachliche
 // Prüfung wäre riskanter als keine. Die Fassungen in en/tr/es stehen weiterhin
 // in src/messages/*.json und sind auf dem älteren Stand.
@@ -61,7 +61,7 @@ const SECTIONS: PrivacySection[] = [
     paragraphs: [
       "Meine Website wird über Vercel bereitgestellt. Anbieter ist die Vercel Inc., USA.",
       "Beim Aufruf der Website werden technisch notwendige Daten verarbeitet, um die Website auszuliefern und ihren sicheren Betrieb zu gewährleisten. Hierzu können insbesondere IP-Adresse, Datum und Uhrzeit des Zugriffs, aufgerufene Seite, Referrer-URL, Browser, Betriebssystem und weitere technische Verbindungsdaten gehören.",
-      "Diese Daten können in Server-Logfiles verarbeitet werden und dienen insbesondere der Bereitstellung, Stabilität, Fehleranalyse und Sicherheit der Website.",
+      "Diese Daten können in Server-Logfiles verarbeitet werden und dienen insbesondere der Bereitstellung, Stabilität, Fehleranalyse und Sicherheit der Website. Nach Angaben von Vercel werden die Laufzeitprotokolle (Runtime Logs) bei dem derzeit genutzten Tarif eine Stunde lang vorgehalten.",
       "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb meines Internetangebots.",
       "Im Rahmen der Nutzung von Vercel kann eine Verarbeitung personenbezogener Daten außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, stattfinden. Für entsprechende Datenübermittlungen werden die datenschutzrechtlich vorgesehenen Garantien eingesetzt.",
     ],
@@ -71,7 +71,7 @@ const SECTIONS: PrivacySection[] = [
     paragraphs: [
       "Wenn Sie mich über das Kontaktformular, per E-Mail oder telefonisch kontaktieren, verarbeite ich die von Ihnen übermittelten Angaben, beispielsweise Ihren Namen, Ihre E-Mail-Adresse, Ihr Unternehmen, Ihre Telefonnummer und den Inhalt Ihrer Nachricht.",
       "Im Kontaktformular sind Name, E-Mail-Adresse und Nachricht Pflichtangaben. Ohne diese Angaben kann die Anfrage nicht übermittelt werden. Die Angabe von Unternehmen und Telefonnummer ist freiwillig.",
-      "Die Angaben aus dem Kontaktformular werden nicht in einer Datenbank der Website gespeichert. Sie werden über den unter „Versand von E-Mails / Resend“ beschriebenen Dienst als E-Mail an mein Postfach übermittelt.",
+      "Die Angaben aus dem Kontaktformular werden nicht in einer Datenbank der Website gespeichert. Sie werden über den unter „Versand von E-Mails / Resend“ beschriebenen Dienst als E-Mail an mein geschäftliches Postfach übermittelt, das unter „Geschäftliche E-Mail-Kommunikation / Microsoft 365“ beschrieben ist.",
       "Zum Schutz vor automatisierten Massenanfragen wird beim Absenden Ihre IP-Adresse kurzzeitig im Arbeitsspeicher des Servers verarbeitet, um die Zahl der Anfragen pro Minute zu begrenzen. Eine Speicherung in einer Datenbank erfolgt dabei nicht.",
       "Die Verarbeitung erfolgt, um Ihre Anfrage zu bearbeiten und mit Ihnen zu kommunizieren.",
       "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage auf eine mögliche Zusammenarbeit oder einen Vertrag gerichtet ist. Im Übrigen erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in der effizienten Bearbeitung eingehender Anfragen.",
@@ -112,7 +112,7 @@ const SECTIONS: PrivacySection[] = [
       "Für die Anforderung sind Name, E-Mail-Adresse und die Bestätigung der Datenschutzhinweise erforderlich. Ohne diese Angaben kann der Bericht nicht versendet werden. Die Angabe des Unternehmens ist freiwillig.",
       "Ihre Kontaktdaten werden verwendet, um den von Ihnen angeforderten Ergebnisbericht bereitzustellen und die damit unmittelbar zusammenhängende Kommunikation zu ermöglichen.",
       "Die E-Mail mit dem Bericht enthält einen Link zu Ihrer Ergebnisseite. Wer diesen Link kennt, kann die Ergebnisse aufrufen. Bitte geben Sie ihn deshalb nur gezielt weiter.",
-      "Bei jeder Anforderung erhalte ich eine interne Benachrichtigung per E-Mail. Sie enthält Ihren Namen, Ihre E-Mail-Adresse, gegebenenfalls Ihr Unternehmen, Ihre Antworten, die berechneten Ergebnisse, den Link zur Ergebnisseite und die Angabe, ob Sie in fachliche Impulse eingewilligt haben. Die Benachrichtigung dient der Vorbereitung einer möglichen Rückfrage oder eines Gesprächs.",
+      "Bei jeder Anforderung erhalte ich eine interne Benachrichtigung per E-Mail. Sie enthält ausschließlich Ihren Namen, Ihre E-Mail-Adresse, gegebenenfalls Ihr Unternehmen und den Zeitpunkt der Anforderung. Ihre Antworten, die berechneten Ergebnisse und der Link zur Ergebnisseite sind darin nicht enthalten. Die Benachrichtigung dient dazu, dass ich von der Anforderung erfahre und auf mögliche Rückfragen reagieren kann.",
       "Die Anforderung des Ergebnisberichts stellt keine Anmeldung zu einem Newsletter dar. Ihre E-Mail-Adresse wird dadurch nicht automatisch für Newsletter oder sonstige regelmäßige Werbe-E-Mails verwendet.",
       "Im Formular können Sie zusätzlich freiwillig einwilligen, gelegentlich fachliche Impulse zur Unternehmensnachfolge zu erhalten. In diesem Fall werden die Einwilligung und ihr Zeitpunkt gespeichert. Die Einwilligung ist keine Voraussetzung für den Bericht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO. Sie können die Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, etwa per E-Mail an die oben genannte Adresse. Die Angabe wird zusammen mit Ihren Kontaktdaten nach den unter „Speicherdauer der Daten des Übergabe-Checks“ genannten Fristen gelöscht.",
     ],
@@ -167,6 +167,16 @@ const SECTIONS: PrivacySection[] = [
       "Dabei werden die für die Zustellung erforderlichen Daten verarbeitet. Hierzu können insbesondere Ihre E-Mail-Adresse, Ihr Name, der Inhalt der jeweiligen Nachricht sowie technische Informationen über den Versand gehören.",
       "Die Verarbeitung erfolgt zur Bereitstellung der von Ihnen angeforderten Kommunikation bzw. Leistung sowie zur zuverlässigen technischen Zustellung der E-Mail.",
       "Im Rahmen der Nutzung von Resend kann eine Verarbeitung personenbezogener Daten in den USA stattfinden. Für entsprechende internationale Datenübermittlungen werden die hierfür vorgesehenen datenschutzrechtlichen Garantien eingesetzt.",
+    ],
+  },
+  {
+    title: "Geschäftliche E-Mail-Kommunikation / Microsoft 365",
+    paragraphs: [
+      "Mein geschäftliches E-Mail-Postfach wird über Microsoft 365 (Outlook) betrieben. Dort gehen E-Mails ein, die Sie mir direkt schreiben, sowie die über die Website ausgelösten Nachrichten an mich, insbesondere Anfragen aus dem Kontaktformular und die interne Benachrichtigung über die Anforderung eines Ergebnisberichts. Auch E-Mails, die ich Ihnen schreibe, werden über dieses Postfach versendet und dort gespeichert.",
+      "Dabei werden die Angaben verarbeitet, die in der jeweiligen E-Mail enthalten sind, beispielsweise Ihr Name, Ihre E-Mail-Adresse, der Inhalt der Nachricht sowie technische Informationen über Versand und Empfang.",
+      "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Kommunikation auf eine mögliche Zusammenarbeit oder einen Vertrag gerichtet ist. Im Übrigen erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in einer zuverlässigen geschäftlichen Kommunikation.",
+      "E-Mails bewahre ich so lange auf, wie dies zur Bearbeitung und Dokumentation des jeweiligen Anliegens erforderlich ist. Soweit gesetzliche Aufbewahrungspflichten bestehen, bleiben diese unberührt.",
+      "Bei der Nutzung von Microsoft-Diensten kann eine Verarbeitung personenbezogener Daten außerhalb des Europäischen Wirtschaftsraums, insbesondere in den USA, nicht ausgeschlossen werden. Für entsprechende Datenübermittlungen werden die datenschutzrechtlich vorgesehenen Garantien eingesetzt.",
     ],
   },
   {

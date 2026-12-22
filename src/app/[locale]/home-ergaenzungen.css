@@ -93,3 +93,9 @@
 
 /* Hauptnavigation: nach Wegfall von „Vorgehen“ großzügigere Abstände */
 .cw-home.cw-v header nav{gap:clamp(26px,2.4vw,40px)}
+
+/* Handy: Scrollsequenz im Einstieg, das Foto zieht langsamer mit und öffnet sich leicht, der Text hebt sich */
+@media (max-width:850px) and (prefers-reduced-motion:no-preference){
+  .cw-home .photo{transform:translateY(calc(var(--p)*12%)) scale(calc(1.04 + var(--p)*.12));transform-origin:center top}
+  .cw-home .copy{opacity:calc(1 - var(--p)*.5)}
+}

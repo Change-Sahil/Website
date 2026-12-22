@@ -152,6 +152,36 @@ export function initPracticeField(
     mouse.target = 1;
     wake();
   };
+  // Ohne Maus (Handy, Tablet): Der Anziehungspunkt wandert beim Scrollen durch den sichtbaren
+  // Bildausschnitt, Antippen setzt ihn für einen Moment an die Fingerstelle.
+  const coarse = matchMedia("(hover: none)");
+  let holdUntil = 0;
+  const onScroll = () => {
+    if (!coarse.matches || reduced.matches || !W || performance.now() < holdUntil) return;
+    const r = canvas.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const t = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+    const { s, ox, oy } = map();
+    const vx = -ox / s, vy = -oy / s, vw = W / s, vh = H / s;
+    mouse.tx = vx + vw * (0.3 + 0.4 * Math.sin(t * Math.PI));
+    mouse.ty = vy + vh * (0.12 + 0.76 * t);
+    if (mouse.target === 0) {
+      mouse.x = mouse.tx;
+      mouse.y = mouse.ty;
+    }
+    mouse.target = 0.85;
+    wake();
+  };
+  const onTap = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" || reduced.matches) return;
+    const r = canvas.getBoundingClientRect();
+    const { s, ox, oy } = map();
+    mouse.tx = (e.clientX - r.left - ox) / s;
+    mouse.ty = (e.clientY - r.top - oy) / s;
+    mouse.target = 1;
+    holdUntil = performance.now() + 1400;
+    wake();
+  };
   const onLeave = () => {
     mouse.target = 0;
     wake();
@@ -164,6 +194,8 @@ export function initPracticeField(
   });
   section.addEventListener("pointermove", onMove);
   section.addEventListener("pointerleave", onLeave);
+  section.addEventListener("pointerdown", onTap);
+  window.addEventListener("scroll", onScroll, { passive: true });
   reduced.addEventListener("change", wake);
 
   fetch("/images/practice-field.svg")
@@ -187,6 +219,8 @@ export function initPracticeField(
     io.disconnect();
     section.removeEventListener("pointermove", onMove);
     section.removeEventListener("pointerleave", onLeave);
+    section.removeEventListener("pointerdown", onTap);
+    window.removeEventListener("scroll", onScroll);
     reduced.removeEventListener("change", wake);
   };
 }

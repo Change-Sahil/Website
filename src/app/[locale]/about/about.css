@@ -53,6 +53,7 @@
 .pg-about .ab-leit{stroke:#005D63;stroke-width:1.15;opacity:.7}
 .pg-about .ab-progress{fill:none;stroke:#b07a52;stroke-width:2.2;stroke-linecap:round;opacity:0;transition:stroke-dasharray .7s cubic-bezier(.2,.8,.2,1),stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .pg-about .ab-progress.on{opacity:1}
+.pg-about .ab-vprogress{display:none}
 
 /* Station: ein Knopf für Punkt, Jahreszahl und Abschluss */
 .pg-about .ab-station{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
@@ -174,7 +175,9 @@
   .pg-about .ab-education h2{margin-bottom:25px;font-size:40px}
   .pg-about .ab-stage{height:auto;display:grid;gap:22px;padding:8px 0 7px}
   .pg-about .ab-wave{display:none}
-  .pg-about .ab-stage::before{content:"";position:absolute;top:24px;bottom:30px;left:14px;width:1px;background:linear-gradient(#679091,#b88b69)}
+  .pg-about .ab-stage::before{content:"";position:absolute;top:24px;bottom:30px;left:14px;width:1px;background:#679091;opacity:.75}
+  .pg-about .ab-vprogress{display:block;position:absolute;top:24px;left:13.5px;width:2px;background:#b07a52;border-radius:1px;opacity:0;transition:height .7s cubic-bezier(.2,.8,.2,1),opacity .3s;z-index:1;pointer-events:none}
+  .pg-about .ab-vprogress.on{opacity:1}
   .pg-about .ab-station{position:relative;left:auto;top:auto;width:auto;height:auto;padding-left:52px}
   .pg-about .ab-station>button{position:relative;display:block;width:100%;height:auto;min-height:56px}
   .pg-about .ab-dot{left:-55px;top:-3px}
@@ -189,7 +192,7 @@
 }
 
 @media(prefers-reduced-motion:reduce){
-  .pg-about .ab-cta,.pg-about .ab-progress,.pg-about .ab-year,.pg-about .ab-degree,.pg-about .ab-dot::before,.pg-about .ab-dot::after,.pg-about .ab-edu-panel{transition:none}
+  .pg-about .ab-cta,.pg-about .ab-progress,.pg-about .ab-vprogress,.pg-about .ab-year,.pg-about .ab-degree,.pg-about .ab-dot::before,.pg-about .ab-dot::after,.pg-about .ab-edu-panel{transition:none}
 }
 
 /* Desktop: Forschung beginnt auf Höhe der Überschrift, damit unter dem Zeitstrahl kein Leerraum entsteht */

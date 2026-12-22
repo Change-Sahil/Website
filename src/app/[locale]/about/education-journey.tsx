@@ -7,7 +7,7 @@
 // ein Klick an beliebiger Stelle der Seite oder Escape schließt sie wieder.
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 export type Station = {
   year: string;
@@ -100,6 +100,14 @@ export default function EducationJourney({ stations, label }: { stations: Statio
     };
   }, [aktiv]);
 
+  // Handy: senkrechte Linie, Kupfer vom Anfang bis zum Punkt der gewählten Station
+  const [senkrecht, setSenkrecht] = useState(0);
+  useLayoutEffect(() => {
+    const el = buehne.current;
+    const st = aktiv >= 0 ? (el?.querySelectorAll<HTMLElement>(".ab-station")[aktiv] ?? null) : null;
+    setSenkrecht(st ? Math.max(0, st.offsetTop + 15 - 24) : 0);
+  }, [aktiv, breite]);
+
   const basis = useMemo(grundlinie, []);
 
   const { straenge, leit, anteile } = useMemo(() => {
@@ -149,6 +157,7 @@ export default function EducationJourney({ stations, label }: { stations: Statio
             style={{ strokeDasharray: `${Math.max(0, bis - von)} 200`, strokeDashoffset: -von }}
           />
         </svg>
+        <span className={`ab-vprogress${aktiv >= 0 ? " on" : ""}`} style={{ height: senkrecht }} aria-hidden="true" />
         {STATIONEN.map((pos, i) => {
           const st = stations[i];
           if (!st) return null;

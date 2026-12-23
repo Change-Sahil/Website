@@ -849,7 +849,8 @@
       "number": "25+",
       "numberText": "Jahre Industrie- und Managementerfahrung",
       "title": "Technik, Wirtschaft und Psychologie.",
-      "text": "Meine berufliche Entwicklung führte mich von der Maschinentechnik über das Studium der Betriebswirtschaftslehre zur Wirtschaftspsychologie. Alle drei Disziplinen bilden heute die fachliche Grundlage meiner Arbeit. In meiner Promotion an der Middlesex University London befasse ich mich mit Unternehmensidentität und Unternehmenskultur bei M&A im Mittelstand."
+      "text": "Meine berufliche Entwicklung führte mich von der Maschinentechnik über das Studium der Betriebswirtschaftslehre zur Wirtschaftspsychologie. Alle drei Disziplinen bilden heute die fachliche Grundlage meiner Arbeit. In meiner Promotion an der Middlesex University London befasse ich mich mit Unternehmensidentität und Unternehmenskultur bei M&A im Mittelstand.",
+      "textShort": "Meine berufliche Entwicklung führte mich von der Maschinentechnik über das Studium der Betriebswirtschaftslehre zur Wirtschaftspsychologie. Alle drei Disziplinen bilden heute die fachliche Grundlage meiner Arbeit."
     },
     "offers": {
       "label": "Beratung und Interim Management",
@@ -902,7 +903,8 @@
       "free": "Kostenlos",
       "demoLabel": "Beispielfrage",
       "legend": "Beispielantwort auswählen",
-      "cta": "Jetzt Schnellcheck starten ↗"
+      "cta": "Jetzt Schnellcheck starten ↗",
+      "textShort": "Machen Sie den kostenlosen Schnellcheck und laden Sie Mitgesellschafter, Führungskräfte oder potenzielle Nachfolger zum Perspektivvergleich ein."
     },
     "practice": {
       "title": [

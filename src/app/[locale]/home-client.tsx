@@ -254,7 +254,8 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
               <p>{t("profile.numberText")}</p>
             </div>
             <h2>{t("profile.title")}</h2>
-            <p>{t("profile.text")}</p>
+            <p className="txt-long">{t("profile.text")}</p>
+            <p className="txt-short">{t("profile.textShort")}</p>
           </div>
         </section>
 
@@ -345,7 +346,7 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
             {points.map((point) => (
               <article key={point.title}>
                 <h3>{point.title}</h3>
-                <p>{point.text}</p>
+                <p className="txt-long">{point.text}</p>
               </article>
             ))}
           </div>
@@ -354,7 +355,8 @@ export default function HomeClient({ variant, className }: { variant?: "a" | "b"
         <section className="ed check check9" id="check">
           <div>
             <h2>{t("check.title")}</h2>
-            <p>{t("check.text")}</p>
+            <p className="txt-long">{t("check.text")}</p>
+            <p className="txt-short">{t("check.textShort")}</p>
             <div className="checkfacts">
               <span>
                 <b>{DIMENSIONS.length}</b> {t("check.dimensions")}

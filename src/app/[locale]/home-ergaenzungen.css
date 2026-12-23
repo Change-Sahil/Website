@@ -99,3 +99,11 @@
   .cw-home .photo{transform:translateY(calc(var(--p)*12%)) scale(calc(1.04 + var(--p)*.12));transform-origin:center top}
   .cw-home .copy{opacity:calc(1 - var(--p)*.5)}
 }
+
+/* Handy: kürzere Textfassungen, Desktop unverändert */
+.cw-home .txt-short{display:none}
+@media (max-width:700px){
+  .cw-home .txt-long{display:none}
+  .cw-home .txt-short{display:block}
+  .cw-home .practice-points article h3{margin-bottom:0}
+}

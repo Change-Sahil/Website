@@ -722,7 +722,8 @@
       "number": "25+",
       "numberText": "years of industry and management experience",
       "title": "Engineering, business and psychology.",
-      "text": "My career took me from mechanical engineering through a degree in business administration to business psychology. Today, all three disciplines form the professional foundation of my work. In my doctoral research at Middlesex University London, I study corporate identity and corporate culture in M&A in the German Mittelstand."
+      "text": "My career took me from mechanical engineering through a degree in business administration to business psychology. Today, all three disciplines form the professional foundation of my work. In my doctoral research at Middlesex University London, I study corporate identity and corporate culture in M&A in the German Mittelstand.",
+      "textShort": "My career took me from mechanical engineering through a degree in business administration to business psychology. Today, all three disciplines form the professional foundation of my work."
     },
     "offers": {
       "label": "Consulting and interim management",
@@ -775,7 +776,8 @@
       "free": "Free of charge",
       "demoLabel": "Example question (in German)",
       "legend": "Select an example answer",
-      "cta": "Start the check in German ↗"
+      "cta": "Start the check in German ↗",
+      "textShort": "Take the free Übergabe-Check, currently available in German only, and invite co-owners, managers or potential successors to a perspective comparison."
     },
     "practice": {
       "title": [

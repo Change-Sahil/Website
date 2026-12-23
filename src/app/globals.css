@@ -22,6 +22,7 @@
 }
 
 /* ========= BASE ========= */
+html { color-scheme: only light; }
 html, body { overflow-x: hidden; }
 
 body {

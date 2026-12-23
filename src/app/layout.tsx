@@ -16,6 +16,9 @@ const BASE_URL = getBaseUrl();
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
+  // Die Gestaltung ist nur hell angelegt. Verhindert, dass Handy-Browser im Dunkelmodus
+  // Flächen zwangsweise abdunkeln (Würfelvideos behalten sonst ihren hellen Hintergrund).
+  colorScheme: "only light",
 };
 
 export const metadata: Metadata = {

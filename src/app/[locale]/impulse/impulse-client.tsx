@@ -71,7 +71,11 @@ export default function ImpulseClient() {
                 <Link href={href(lead.slug)}>{lead.title}.</Link>
               </h2>
               <p className="im-feature-sub">{lead.subtitle}</p>
-              <p className="im-feature-teaser">{lead.teaser}</p>
+              <p className="im-feature-teaser im-long">{lead.teaser}</p>
+              {/* Handy: nur die ersten beiden Sätze */}
+              <p className="im-feature-teaser im-short">
+                {(lead.teaser.match(/[^.!?]+[.!?]+/g) ?? [lead.teaser]).slice(0, 2).join("").trim()}
+              </p>
               <Link href={href(lead.slug)} className="im-read">
                 {more} <span aria-hidden>→</span>
               </Link>

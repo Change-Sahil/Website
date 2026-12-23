@@ -122,3 +122,7 @@
 @media(prefers-reduced-motion:reduce){
   .pg-impulse *{transition:none!important}
 }
+
+/* Handy: Anreißer des Leitbeitrags gekürzt */
+.pg-impulse .im-short{display:none}
+@media (max-width:700px){.pg-impulse .im-long{display:none}.pg-impulse .im-short{display:block}}

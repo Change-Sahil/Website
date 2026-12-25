@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { ORG_ID, PERSON_ID, SCHEMA_BASE } from "@/lib/schema";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getArticles, getLocalizedArticle, translateArticleSlug } from "@/lib/article-i18n";
 import ArticleClient from "./article-client";
@@ -82,5 +84,25 @@ export default async function Page({
     notFound();
   }
 
-  return <ArticleClient article={article} locale={locale} />;
+  const url = `${SCHEMA_BASE}/${locale}/impulse/${slug}`;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.seoTitle ?? article.title,
+          alternativeHeadline: article.subtitle,
+          description: article.metaDescription ?? article.teaser,
+          url,
+          mainEntityOfPage: url,
+          inLanguage: locale === "en" ? "en" : "de",
+          image: `${SCHEMA_BASE}/seref-sahil-change-werkstatt.jpg`,
+          author: { "@type": "Person", "@id": PERSON_ID, name: "Seref Sahil" },
+          publisher: { "@id": ORG_ID },
+        }}
+      />
+      <ArticleClient article={article} locale={locale} />
+    </>
+  );
 }

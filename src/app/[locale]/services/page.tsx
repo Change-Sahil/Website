@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { ORG_ID, SCHEMA_BASE } from "@/lib/schema";
 import ServicesClient from "./services-client";
 
 const BASE_URL =
@@ -62,6 +64,28 @@ export async function generateMetadata({
   };
 }
 
-export default function Page() {
-  return <ServicesClient />;
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const en = locale === "en";
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": `${SCHEMA_BASE}/${en ? "en" : "de"}/services#service`,
+          name: en ? "Management consulting for SMEs" : "Unternehmensberatung für den Mittelstand",
+          serviceType: en ? "Management consulting" : "Unternehmensberatung",
+          description: en
+            ? "Consulting for SMEs combining engineering, business and psychology: processes and performance, growth, organisation, leadership and collaboration, transformation and M&A."
+            : "Beratung für den Mittelstand aus Technik, Wirtschaft und Psychologie: Prozesse und Leistung, Wachstum, Organisation, Führung und Zusammenarbeit sowie Transformation und M&A.",
+          url: `${SCHEMA_BASE}/${en ? "en" : "de"}/services`,
+          provider: { "@id": ORG_ID },
+          areaServed: { "@type": "Country", name: en ? "Germany" : "Deutschland" },
+          inLanguage: en ? "en" : "de",
+        }}
+      />
+      <ServicesClient />
+    </>
+  );
 }

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { PERSON_ID, SCHEMA_BASE } from "@/lib/schema";
 import { Suspense } from "react";
 import AboutClient from "./about-client";
 
@@ -59,10 +61,23 @@ export async function generateMetadata({
   };
 }
 
-export default function Page() {
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const en = locale === "en";
   return (
-    <Suspense fallback={null}>
-      <AboutClient />
-    </Suspense>
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: `${SCHEMA_BASE}/${en ? "en" : "de"}/about`,
+          inLanguage: en ? "en" : "de",
+          mainEntity: { "@id": PERSON_ID },
+        }}
+      />
+      <Suspense fallback={null}>
+        <AboutClient />
+      </Suspense>
+    </>
   );
 }

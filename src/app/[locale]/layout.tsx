@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
 import { Inter } from "next/font/google";
 import AnalyticsRedacted from "@/components/AnalyticsRedacted";
 
@@ -124,12 +124,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
     <body>
     <NextIntlClientProvider locale={locale} messages={messages}>
       {/* Schema.org (unsichtbar) */}
-      <Script
-        id="schema-org"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
+      <JsonLd
+        data={{
             "@context": "https://schema.org",
             "@graph": [
               // ── Person ──────────────────────────────────────────────
@@ -137,11 +133,17 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 "@type": "Person",
                 "@id": `${BASE_URL}/#person`,
                 name: "Seref Sahil",
-                url: `${BASE_URL}/de/about`,
+                url: `${BASE_URL}/${locale === "en" ? "en" : "de"}/about`,
                 image: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
                 jobTitle: "Unternehmensberater und Interim Manager",
                 description: "Unternehmensberater und Interim Manager mit über 25 Jahren Industrie- und Managementerfahrung. Beratung zu Entscheidungen, Organisation und Umsetzung sowie operative Führung auf Zeit, mit Schwerpunkt Unternehmensnachfolge und M&A im Mittelstand.",
                 worksFor: { "@id": `${BASE_URL}/#organization` },
+                alumniOf: [
+                  { "@type": "EducationalOrganization", name: "Technische Schule Aalen" },
+                  { "@type": "CollegeOrUniversity", name: "Hochschule Aalen" },
+                  { "@type": "CollegeOrUniversity", name: "FOM Hochschule für Oekonomie & Management" },
+                ],
+                affiliation: { "@type": "CollegeOrUniversity", name: "Middlesex University London" },
                 knowsAbout: [
                   "Transformationsberatung",
                   "Interim Management",
@@ -173,6 +175,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 logo: `${BASE_URL}/apple-touch-icon.png`,
                 image: `${BASE_URL}/seref-sahil-change-werkstatt.jpg`,
                 founder: { "@id": `${BASE_URL}/#person` },
+                email: "seref.sahil@change-werkstatt-sahil.com",
+                telephone: "+4917684076507",
+                memberOf: { "@type": "Organization", name: "Der Mittelstand. BVMW" },
                 description: "Unternehmensberatung und Interim Management für den Mittelstand: Entscheidungen, Organisation und Umsetzung sowie operative Führung auf Zeit in Werk-, Produktions- und Operations-Leitung.",
                 slogan: "Effizienz und Kultur im Einklang",
                 areaServed: [
@@ -222,7 +227,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
                 inLanguage: ["de", "en"],
               },
             ],
-          }),
         }}
       />
 
